@@ -1,0 +1,49 @@
+{
+  "app": {
+    "name": "Bag Store ERP",
+    "tagline": "Business management"
+  },
+  "nav": {
+    "label": "Main menu",
+    "dashboard": "Dashboard",
+    "system": "System status"
+  },
+  "shell": {
+    "toggleSidebar": "Open or close the menu",
+    "closeMenu": "Close the menu",
+    "language": "Language",
+    "theme": "Theme",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "themeSystem": "Match device"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "subtitle": "Today's business at a glance",
+    "emptyTitle": "Nothing to show yet",
+    "emptyBody": "Once sales begin, today's sales, profit and stock will appear here."
+  },
+  "system": {
+    "title": "System status",
+    "subtitle": "Whether each part of the software is running",
+    "component": "Component",
+    "status": "Status",
+    "detail": "Detail",
+    "api": "API server",
+    "database": "Database",
+    "up": "Running",
+    "down": "Down",
+    "version": "Version {version}",
+    "uptime": "Running for {duration}",
+    "apiUnreachable": "The API server cannot be reached",
+    "databaseUnknown": "Unknown while the API is down",
+    "databaseOk": "Connection is healthy",
+    "databaseDown": "The API cannot reach the database",
+    "checkedAt": "Last checked: {time}"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "The address may be wrong, or the page may have been removed.",
+    "back": "Back to the dashboard"
+  }
+}

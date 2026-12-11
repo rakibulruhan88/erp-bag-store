@@ -1,0 +1,21 @@
+// Database schema. Every change goes through `pnpm db:migrate`, never by hand.
+// Conventions: snake_case tables and columns, UUID v7 keys, timestamptz in UTC,
+// money as NUMERIC(14,2). See docs/DEVELOPMENT-PLAN.md section 4 and 5.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// Company-wide settings, one row per key (receipt language, cash rounding, ...).
+model Setting {
+  key       String   @id @db.VarChar(100)
+  value     Json
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@map("settings")
+}

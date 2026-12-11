@@ -1,0 +1,49 @@
+{
+  "app": {
+    "name": "Bag Store ERP",
+    "tagline": "ব্যবসা পরিচালনা"
+  },
+  "nav": {
+    "label": "মূল মেনু",
+    "dashboard": "ড্যাশবোর্ড",
+    "system": "সিস্টেমের অবস্থা"
+  },
+  "shell": {
+    "toggleSidebar": "মেনু খুলুন বা বন্ধ করুন",
+    "closeMenu": "মেনু বন্ধ করুন",
+    "language": "ভাষা",
+    "theme": "থিম",
+    "themeLight": "লাইট",
+    "themeDark": "ডার্ক",
+    "themeSystem": "ডিভাইস অনুযায়ী"
+  },
+  "dashboard": {
+    "title": "ড্যাশবোর্ড",
+    "subtitle": "আজকের ব্যবসার সারসংক্ষেপ",
+    "emptyTitle": "এখনো কোনো হিসাব নেই",
+    "emptyBody": "বিক্রি শুরু হলে আজকের বিক্রি, লাভ আর stock-এর হিসাব এখানে দেখা যাবে।"
+  },
+  "system": {
+    "title": "সিস্টেমের অবস্থা",
+    "subtitle": "Software-এর প্রতিটা অংশ ঠিকমতো চলছে কি না",
+    "component": "অংশ",
+    "status": "অবস্থা",
+    "detail": "বিস্তারিত",
+    "api": "API server",
+    "database": "Database",
+    "up": "চালু",
+    "down": "বন্ধ",
+    "version": "Version {version}",
+    "uptime": "{duration} ধরে চলছে",
+    "apiUnreachable": "API server-এ পৌঁছানো যাচ্ছে না",
+    "databaseUnknown": "API বন্ধ থাকায় জানা যাচ্ছে না",
+    "databaseOk": "সংযোগ ঠিক আছে",
+    "databaseDown": "API database-এ পৌঁছাতে পারছে না",
+    "checkedAt": "শেষ যাচাই: {time}"
+  },
+  "notFound": {
+    "title": "পাতাটা পাওয়া যায়নি",
+    "body": "ঠিকানাটা ভুল হতে পারে, অথবা পাতাটা সরিয়ে ফেলা হয়েছে।",
+    "back": "ড্যাশবোর্ডে ফিরে যান"
+  }
+}
