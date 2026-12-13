@@ -16,20 +16,28 @@
     "db:deploy": "prisma migrate deploy",
     "db:seed": "prisma db seed",
     "db:studio": "prisma studio",
-    "openapi": "nest build && node dist/openapi/generate.js"
+    "openapi": "nest build && JOBS_ENABLED=false node dist/openapi/generate.js",
+    "test:load": "vitest run --config ./vitest.config.load.ts"
   },
   "dependencies": {
     "@bag-erp/shared": "workspace:*",
+    "@nestjs/authentication": "1.0.0",
     "@nestjs/common": "12.6.3",
     "@nestjs/config": "12.1.1",
     "@nestjs/core": "12.6.3",
     "@nestjs/platform-express": "12.6.3",
     "@nestjs/swagger": "12.1.3",
     "@nestjs/throttler": "6.8.0",
+    "@node-rs/argon2": "2.2.2",
     "@prisma/adapter-pg": "7.10.1",
     "@prisma/client": "7.10.1",
+    "fflate": "0.8.4",
+    "pg-boss": "12.41.0",
+    "read-excel-file": "9.3.26",
     "reflect-metadata": "0.2.2",
     "rxjs": "7.8.2",
+    "sharp": "0.35.6",
+    "write-excel-file": "4.1.13",
     "zod": "4.6.7"
   },
   "devDependencies": {

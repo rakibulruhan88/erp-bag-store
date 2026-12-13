@@ -14,8 +14,29 @@ function keysOf(value: unknown, prefix = ''): string[] {
   );
 }
 
+/**
+ * The names a message expects, e.g. `count` in `{count, plural, one {# day} other {# days}}`.
+ * Only braces at the top level name an argument: the ones nested inside a
+ * plural hold translated text, which rightly differs between languages.
+ */
 function placeholdersOf(message: string): string[] {
-  return [...message.matchAll(/\{(\w+)/g)].map((match) => match[1] ?? '').sort();
+  const names = new Set<string>();
+  let depth = 0;
+  for (let index = 0; index < message.length; index += 1) {
+    const char = message[index];
+    if (char === '{') {
+      if (depth === 0) {
+        const name = /^\s*(\w+)/.exec(message.slice(index + 1))?.[1];
+        if (name) {
+          names.add(name);
+        }
+      }
+      depth += 1;
+    } else if (char === '}') {
+      depth -= 1;
+    }
+  }
+  return [...names].sort();
 }
 
 function lookup(catalog: unknown, key: string): unknown {

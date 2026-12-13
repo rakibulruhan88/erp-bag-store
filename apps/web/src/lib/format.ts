@@ -31,6 +31,40 @@ export function formatMoney(amount: number | string, locale: Locale): string {
   return formatter.format(amount as Intl.StringNumericLiteral);
 }
 
+const wholeMoneyFormatters = new Map<Locale, Intl.NumberFormat>();
+const compactFormatters = new Map<Locale, Intl.NumberFormat>();
+
+/** Taka rounded to whole taka, for headline figures: ৳12,50,000. */
+export function formatWholeMoney(amount: number | string, locale: Locale): string {
+  let formatter = wholeMoneyFormatters.get(locale);
+  if (!formatter) {
+    formatter = new Intl.NumberFormat(NUMBER_LOCALE[locale], {
+      style: 'currency',
+      currency: 'BDT',
+      currencyDisplay: 'narrowSymbol',
+      maximumFractionDigits: 0,
+    });
+    wholeMoneyFormatters.set(locale, formatter);
+  }
+  return formatter.format(amount as Intl.StringNumericLiteral);
+}
+
+/** Short taka for chart axes, in lakh and crore as Bangladesh counts: ৳12.5K, ৳1.2L. */
+export function formatCompactMoney(amount: number, locale: Locale): string {
+  let formatter = compactFormatters.get(locale);
+  if (!formatter) {
+    formatter = new Intl.NumberFormat(NUMBER_LOCALE[locale], {
+      style: 'currency',
+      currency: 'BDT',
+      currencyDisplay: 'narrowSymbol',
+      notation: 'compact',
+      maximumFractionDigits: 1,
+    });
+    compactFormatters.set(locale, formatter);
+  }
+  return formatter.format(amount);
+}
+
 export function formatNumber(value: number, locale: Locale): string {
   let formatter = numberFormatters.get(locale);
   if (!formatter) {
@@ -68,4 +102,12 @@ export function formatDuration(totalSeconds: number, locale: Locale): string {
       }).format(value),
     )
     .join(' ');
+}
+
+/** "340 KB", "12.4 MB": a file's size the way a person reads it. */
+export function formatFileSize(bytes: number, locale: Locale): string {
+  const megabytes = bytes / (1024 * 1024);
+  return megabytes >= 1
+    ? `${formatNumber(Math.round(megabytes * 10) / 10, locale)} MB`
+    : `${formatNumber(Math.max(1, Math.round(bytes / 1024)), locale)} KB`;
 }

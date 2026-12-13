@@ -1,0 +1,215 @@
+import { hasPermission, PERMISSIONS } from '@bag-erp/shared';
+import { CalendarDays, ReceiptText, ShoppingBag } from 'lucide-react';
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { getFormatter, getLocale, getTranslations } from 'next-intl/server';
+import { AccessDenied } from '@/components/ui/access-denied';
+import { Button } from '@/components/ui/button';
+import { ButtonLink } from '@/components/ui/button-link';
+import { Card, CardNotice } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { PageHeader } from '@/components/ui/page-header';
+import { Pagination } from '@/components/ui/pagination';
+import { Select } from '@/components/ui/select';
+import { StatusBadge } from '@/components/ui/status-badge';
+import { Table, TableHead, Td, Th, Tr } from '@/components/ui/table';
+import { serverApi } from '@/lib/api';
+import { formatMoney, formatNumber } from '@/lib/format';
+import { requireUser } from '@/lib/session';
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('salesList');
+  return { title: t('title') };
+}
+
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+const UUID = /^[0-9a-f-]{36}$/i;
+
+export default async function SalesPage({
+  searchParams,
+}: {
+  searchParams: Promise<{
+    page?: string;
+    locationId?: string;
+    from?: string;
+    to?: string;
+    search?: string;
+    customerId?: string;
+  }>;
+}) {
+  const [t, format, locale, me, params] = await Promise.all([
+    getTranslations(),
+    getFormatter(),
+    getLocale(),
+    requireUser(),
+    searchParams,
+  ]);
+  if (!hasPermission(me, PERMISSIONS.SALE_VIEW)) {
+    return <AccessDenied />;
+  }
+  const page = Math.max(1, Number.parseInt(params.page ?? '1', 10) || 1);
+  const filters = {
+    locationId: params.locationId || undefined,
+    from: params.from && DATE.test(params.from) ? params.from : undefined,
+    to: params.to && DATE.test(params.to) ? params.to : undefined,
+    search: params.search?.trim() || undefined,
+    customerId: params.customerId && UUID.test(params.customerId) ? params.customerId : undefined,
+  };
+  const api = await serverApi();
+  const [{ data }, { data: places }] = await Promise.all([
+    api.GET('/api/v1/sales', { params: { query: { page, ...filters } } }),
+    api.GET('/api/v1/locations'),
+  ]);
+  const rows = data?.items ?? [];
+  const stores = (places?.locations ?? []).filter((place) => place.type === 'STORE');
+  const filtered = Object.values(filters).some(Boolean);
+
+  return (
+    <>
+      <PageHeader
+        title={t('salesList.title')}
+        subtitle={t('salesList.subtitle')}
+        actions={
+          <>
+            <ButtonLink href="/sales/day">
+              <CalendarDays aria-hidden />
+              {t('salesList.daySummary')}
+            </ButtonLink>
+            {hasPermission(me, PERMISSIONS.SALE_CREATE) ? (
+              <ButtonLink href="/pos" variant="primary">
+                <ShoppingBag aria-hidden />
+                {t('salesList.openPos')}
+              </ButtonLink>
+            ) : null}
+          </>
+        }
+      />
+      <Card className="overflow-hidden">
+        <form action="/sales" className="flex flex-wrap items-end gap-2 border-b border-border p-3">
+          {filters.customerId ? (
+            <input type="hidden" name="customerId" value={filters.customerId} />
+          ) : null}
+          <label className="block space-y-1">
+            <span className="block text-xs text-muted-foreground">
+              {t('salesList.searchNumber')}
+            </span>
+            <Input
+              name="search"
+              defaultValue={filters.search}
+              placeholder="INV-"
+              className="w-36"
+            />
+          </label>
+          {stores.length > 1 ? (
+            <label className="block space-y-1">
+              <span className="block text-xs text-muted-foreground">{t('salesList.store')}</span>
+              <Select name="locationId" defaultValue={filters.locationId ?? ''} className="w-40">
+                <option value="">{t('salesList.allStores')}</option>
+                {stores.map((place) => (
+                  <option key={place.id} value={place.id}>
+                    {place.name}
+                  </option>
+                ))}
+              </Select>
+            </label>
+          ) : null}
+          <label className="block space-y-1">
+            <span className="block text-xs text-muted-foreground">{t('salesList.from')}</span>
+            <Input type="date" name="from" defaultValue={filters.from} className="w-40" />
+          </label>
+          <label className="block space-y-1">
+            <span className="block text-xs text-muted-foreground">{t('salesList.to')}</span>
+            <Input type="date" name="to" defaultValue={filters.to} className="w-40" />
+          </label>
+          <Button type="submit">{t('common.filter')}</Button>
+        </form>
+        {rows.length === 0 ? (
+          <CardNotice
+            flat
+            icon={<ReceiptText aria-hidden />}
+            title={t('salesList.emptyTitle')}
+            action={
+              !filtered && hasPermission(me, PERMISSIONS.SALE_CREATE) ? (
+                <ButtonLink href="/pos" variant="primary">
+                  <ShoppingBag aria-hidden />
+                  {t('salesList.openPos')}
+                </ButtonLink>
+              ) : null
+            }
+          >
+            {t('salesList.emptyBody')}
+          </CardNotice>
+        ) : (
+          <Table>
+            <TableHead>
+              <Th>{t('salesList.sale')}</Th>
+              <Th>{t('salesList.store')}</Th>
+              <Th>{t('salesList.items')}</Th>
+              <Th>{t('salesList.paidBy')}</Th>
+              <Th className="text-right">{t('salesList.total')}</Th>
+            </TableHead>
+            <tbody>
+              {rows.map((row) => (
+                <Tr key={row.id} className="transition-colors duration-150 hover:bg-surface-muted">
+                  <Td className="whitespace-nowrap">
+                    <span className="flex items-center gap-2">
+                      <Link
+                        href={`/sales/${row.id}`}
+                        lang="en"
+                        className="font-medium tabular-nums hover:underline"
+                      >
+                        {row.number}
+                      </Link>
+                      {row.status === 'VOIDED' ? (
+                        <StatusBadge tone="neutral">
+                          {t('purchasing.documentStatuses.VOIDED')}
+                        </StatusBadge>
+                      ) : null}
+                    </span>
+                    <span className="block text-xs text-muted-foreground tabular-nums">
+                      {format.dateTime(new Date(row.createdAt), {
+                        dateStyle: 'medium',
+                        timeStyle: 'short',
+                      })}
+                    </span>
+                  </Td>
+                  <Td className="whitespace-nowrap">
+                    {row.location.name}
+                    <span className="block text-xs text-muted-foreground">
+                      {row.cashier?.fullName ?? '—'}
+                    </span>
+                  </Td>
+                  <Td className="max-w-56 truncate">
+                    {row.firstItem}
+                    {row.lineCount > 1 ? (
+                      <span className="text-muted-foreground">
+                        {' '}
+                        +{formatNumber(row.lineCount - 1, locale)}
+                      </span>
+                    ) : null}
+                  </Td>
+                  <Td className="text-muted-foreground">
+                    {row.methods.map((method) => t(`pos.methods.${method}`)).join(', ')}
+                    {row.customer ? (
+                      <Link
+                        href={`/customers/${row.customer.id}`}
+                        className="block text-xs text-link hover:underline"
+                      >
+                        {row.customer.name}
+                      </Link>
+                    ) : null}
+                  </Td>
+                  <Td className="text-right font-medium whitespace-nowrap tabular-nums">
+                    {formatMoney(row.total, locale)}
+                  </Td>
+                </Tr>
+              ))}
+            </tbody>
+          </Table>
+        )}
+        {data ? <Pagination meta={data.meta} path="/sales" params={filters} /> : null}
+      </Card>
+    </>
+  );
+}

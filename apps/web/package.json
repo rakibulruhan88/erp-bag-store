@@ -14,10 +14,11 @@
   "dependencies": {
     "@bag-erp/api-client": "workspace:*",
     "@bag-erp/shared": "workspace:*",
-    "@fontsource/hind-siliguri": "5.3.1",
-    "@fontsource/ibm-plex-sans": "5.3.1",
+    "@fontsource-variable/inter": "5.3.1",
+    "@fontsource-variable/noto-sans-bengali": "5.3.1",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
+    "jsbarcode": "3.12.3",
     "lucide-react": "1.90.0",
     "next": "16.5.1",
     "next-intl": "4.17.2",
@@ -25,8 +26,11 @@
     "radix-ui": "1.8.4",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "react-is": "19.3.1",
+    "recharts": "3.11.3",
     "server-only": "0.0.1",
-    "tailwind-merge": "3.7.3"
+    "tailwind-merge": "3.7.3",
+    "uqr": "0.1.3"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "4.3.5",

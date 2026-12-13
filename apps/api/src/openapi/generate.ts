@@ -12,6 +12,8 @@ import { buildOpenApiDocument } from './openapi.js';
  * needed: the document is built from route metadata alone.
  */
 process.env.DATABASE_URL ??= 'postgresql://unused:unused@127.0.0.1:5432/unused';
+process.env.MFA_ENCRYPTION_KEY ??= 'unused-unused-unused-unused-unused-unused';
+process.env.DATA_ENCRYPTION_KEY ??= 'unused-unused-unused-unused-unused-unused';
 
 const moduleRef = await Test.createTestingModule({ imports: [AppModule] })
   .overrideProvider(PrismaService)

@@ -20,3 +20,6 @@ apps/api/src/generated
 
 # Local agent state
 .claude/.cc-writes
+
+# Uploaded pictures and videos (local development)
+apps/api/storage/

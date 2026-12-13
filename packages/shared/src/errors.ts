@@ -23,6 +23,11 @@ export const apiErrorSchema = z.object({
   statusCode: z.number().int(),
   code: z.enum(ERROR_CODES),
   message: z.string(),
+  /**
+   * A finer, machine-readable cause the web app can translate, such as
+   * `INVALID_CREDENTIALS` or `PASSWORD_CHANGE_REQUIRED`.
+   */
+  reason: z.string().optional(),
   /** One entry per invalid field, e.g. `email: Invalid email address`. */
   details: z.array(z.string()).optional(),
   requestId: z.string(),

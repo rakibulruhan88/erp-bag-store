@@ -29,6 +29,8 @@ jobs:
           --health-retries 30
     env:
       DATABASE_URL: postgresql://bagerp:bagerp_ci@localhost:5432/bagerp_ci?schema=public
+      # The e2e tests erase this database between cases. It exists only for this job.
+      TEST_DATABASE_URL: postgresql://bagerp:bagerp_ci@localhost:5432/bagerp_ci?schema=public
       API_URL: http://localhost:4000
     steps:
       - uses: actions/checkout@v4

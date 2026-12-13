@@ -18,14 +18,14 @@ const THEMES = [
   { value: 'system', labelKey: 'themeSystem', icon: Monitor },
 ] as const;
 
-export function ThemeMenu() {
+export function ThemeMenu({ tone = 'ghost' }: { tone?: 'ghost' | 'topbar' }) {
   const t = useTranslations('shell');
   const { theme, setTheme } = useTheme();
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon" aria-label={t('theme')}>
+        <Button variant={tone} size="icon" aria-label={t('theme')}>
           {/* Both icons are rendered and CSS picks one, so the server and the
               browser agree on the markup whatever the stored theme is. */}
           <Sun className="dark:hidden" aria-hidden />

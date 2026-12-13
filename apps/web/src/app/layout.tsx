@@ -1,9 +1,5 @@
-import '@fontsource/ibm-plex-sans/400.css';
-import '@fontsource/ibm-plex-sans/500.css';
-import '@fontsource/ibm-plex-sans/600.css';
-import '@fontsource/hind-siliguri/400.css';
-import '@fontsource/hind-siliguri/500.css';
-import '@fontsource/hind-siliguri/600.css';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/noto-sans-bengali';
 import './globals.css';
 
 import type { Metadata, Viewport } from 'next';
@@ -23,8 +19,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#1a1a18' },
+    { media: '(prefers-color-scheme: light)', color: '#1a1a1a' },
+    { media: '(prefers-color-scheme: dark)', color: '#0a0a0a' },
   ],
 };
 

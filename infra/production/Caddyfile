@@ -1,0 +1,25 @@
+# SITE_ADDRESS is the domain, e.g. erp.example.com. Caddy fetches and renews
+# its certificate by itself; ports 80 and 443 must be open to the internet.
+{$SITE_ADDRESS} {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+
+	# The API directly: uploads (videos up to 256 MB) and the live
+	# transfer notices, which must not be buffered.
+	handle /api/* {
+		request_body {
+			max_size 270MB
+		}
+		reverse_proxy api:4000 {
+			flush_interval -1
+		}
+	}
+
+	handle {
+		reverse_proxy web:3000
+	}
+}

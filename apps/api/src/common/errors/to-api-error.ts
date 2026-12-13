@@ -37,10 +37,17 @@ export function toApiError(exception: unknown, context: Context): ApiError {
     return internalError(base);
   }
 
-  const { message, details } = readResponse(exception);
+  const { message, details, reason } = readResponse(exception);
   const code = CODE_BY_STATUS[statusCode] ?? (details ? 'VALIDATION_FAILED' : 'BAD_REQUEST');
 
-  return { statusCode, code, message, ...(details ? { details } : {}), ...base };
+  return {
+    statusCode,
+    code,
+    message,
+    ...(reason ? { reason } : {}),
+    ...(details ? { details } : {}),
+    ...base,
+  };
 }
 
 function internalError(base: Pick<ApiError, 'requestId' | 'timestamp' | 'path'>): ApiError {
@@ -52,17 +59,44 @@ function internalError(base: Pick<ApiError, 'requestId' | 'timestamp' | 'path'>)
   };
 }
 
-function readResponse(exception: HttpException): { message: string; details?: string[] } {
+interface ReadResponse {
+  message: string;
+  details?: string[];
+  reason?: string;
+}
+
+function readResponse(exception: HttpException): ReadResponse {
   const response = exception.getResponse();
   if (typeof response === 'object' && response !== null && 'message' in response) {
     const { message } = response;
+    const reason = reasonOf(response);
     // Validation pipes report one message per invalid field.
     if (Array.isArray(message) && message.every((item) => typeof item === 'string')) {
       return { message: 'Request validation failed', details: message };
     }
     if (typeof message === 'string') {
-      return { message };
+      const details =
+        'details' in response &&
+        Array.isArray(response.details) &&
+        response.details.every((item) => typeof item === 'string')
+          ? (response.details as string[])
+          : undefined;
+      return { message, ...(reason ? { reason } : {}), ...(details ? { details } : {}) };
     }
   }
   return { message: exception.message };
+}
+
+/**
+ * Our own `reason`, or the `errorCode` @nestjs/authentication puts on its
+ * refusals (`mfa_required`, ...), in the same upper-case form.
+ */
+function reasonOf(response: object): string | undefined {
+  if ('reason' in response && typeof response.reason === 'string') {
+    return response.reason;
+  }
+  if ('errorCode' in response && typeof response.errorCode === 'string') {
+    return response.errorCode.toUpperCase();
+  }
+  return undefined;
 }

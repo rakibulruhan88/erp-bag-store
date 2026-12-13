@@ -158,46 +158,48 @@ bag-store-erp/
 
 প্রস্তাবনার Security section-এর প্রতিটা কথা এখানে বাস্তবায়নের রূপে:
 
-| প্রতিশ্রুতি           | বাস্তবায়ন                                                                                                                                                                                                 |
-| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| শক্ত password, hash | Argon2id; ন্যূনতম দৈর্ঘ্য ও ফাঁস হওয়া password-এর তালিকা যাচাই                                                                                                                                                |
-| 2FA                | Owner, manager, accountant-এর জন্য বাধ্যতামূলক TOTP (authenticator app); recovery code                                                                                                                      |
-| Session            | ১৫ মিনিটের access token + ঘুরতে থাকা refresh token, দুটোই `HttpOnly`, `Secure`, `SameSite` cookie-তে; refresh token database-এ hash করে রাখা; নিষ্ক্রিয় থাকলে logout; owner যেকোনো session বাতিল করতে পারবেন |
-| Permission         | প্রতিটা endpoint-এ guard; permission role-এ, role user-এ, location ধরে                                                                                                                                    |
-| Device             | POS শুধু নিবন্ধিত device থেকে; নতুন device-এ login হলে owner-কে notification                                                                                                                                 |
-| ঝুঁকির কাজে approval | দাম বদল, সীমার বেশি discount, void, stock adjustment: manager-এর PIN বা approval request                                                                                                                 |
-| HTTPS              | Cloudflare + Nginx, TLS 1.3, HSTS                                                                                                                                                                        |
-| Data encrypt       | Server-এর disk encrypt করা; backup আলাদা key দিয়ে encrypt; customer-এর phone number field-level AES-256-GCM, খোঁজার জন্য HMAC blind index                                                                  |
-| OWASP Top 10       | Prisma-র parameterized query, zod validation, React-এর escaping + CSP, CSRF-এর জন্য SameSite cookie ও custom header, Helmet                                                                               |
-| আক্রমণ ঠেকানো       | Rate limit, ভুল password-এ lockout, Cloudflare WAF                                                                                                                                                        |
-| Server             | শুধু 80/443 খোলা, SSH key, database বাইরে থেকে বন্ধ, স্বয়ংক্রিয় security update                                                                                                                               |
-| Audit log          | `audit_logs` append-only; application-এর database user-এর এই table-এ UPDATE/DELETE-এর অধিকার থাকবে না                                                                                                    |
-| Backup             | প্রতি রাতে encrypted `pg_dump`, আলাদা জায়গায় (object storage), ৬০ দিন; মাসে একবার restore করে দেখা                                                                                                        |
-| Testing            | প্রতি release-এ dependency scan; চালুর আগে security test                                                                                                                                                   |
+| প্রতিশ্রুতি           | বাস্তবায়ন                                                                                                                                                                                                                                                                                                                                                          |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| শক্ত password, hash | Argon2id; কমপক্ষে ১০ অক্ষর, username থাকা চলবে না, বহুল ব্যবহৃত password বাতিল; ৫ বার ভুলে ১৫ মিনিট account বন্ধ                                                                                                                                                                                                                                                         |
+| 2FA                | Owner, Head Office Manager, Store Manager, Accountant-এর জন্য বাধ্যতামূলক TOTP (authenticator app); ১০টা recovery code; গোপন key AES-256-GCM দিয়ে encrypt করা; ৫ বার ভুলে ১৫ মিনিট বন্ধ                                                                                                                                                                                |
+| Session            | Server-এ রাখা session (`@nestjs/authentication`); browser-এ শুধু একটা random token-এর cookie (`__Host-sid`: `HttpOnly`, `Secure`, `SameSite=Lax`), database-এ তার SHA-256 hash; নিষ্ক্রিয় থাকলে ২ ঘণ্টায়, আর যেকোনো অবস্থায় ১৬ ঘণ্টায় logout; role বদল বা user বন্ধ করলে পরের request-এই কার্যকর; owner যেকোনো session বাতিল করতে পারবেন। Mobile app-এর সময় token যোগ হবে। |
+| Permission         | প্রতিটা endpoint-এ guard; permission role-এ, role user-এ, location ধরে                                                                                                                                                                                                                                                                                             |
+| Device             | POS শুধু নিবন্ধিত device থেকে; নতুন device-এ login হলে owner-কে notification                                                                                                                                                                                                                                                                                          |
+| ঝুঁকির কাজে approval | দাম বদল, সীমার বেশি discount, void, stock adjustment: manager-এর PIN বা approval request                                                                                                                                                                                                                                                                          |
+| HTTPS              | Cloudflare + Nginx, TLS 1.3, HSTS                                                                                                                                                                                                                                                                                                                                 |
+| Data encrypt       | Server-এর disk encrypt করা; backup আলাদা key দিয়ে encrypt; customer-এর phone number field-level AES-256-GCM, খোঁজার জন্য HMAC blind index                                                                                                                                                                                                                           |
+| OWASP Top 10       | Prisma-র parameterized query, zod validation, React-এর escaping + CSP, CSRF-এর জন্য SameSite cookie ও custom header, Helmet                                                                                                                                                                                                                                        |
+| আক্রমণ ঠেকানো       | Rate limit, ভুল password-এ lockout, Cloudflare WAF                                                                                                                                                                                                                                                                                                                 |
+| Server             | শুধু 80/443 খোলা, SSH key, database বাইরে থেকে বন্ধ, স্বয়ংক্রিয় security update                                                                                                                                                                                                                                                                                        |
+| Audit log          | `audit_logs` append-only; application-এর database user-এর এই table-এ UPDATE/DELETE-এর অধিকার থাকবে না                                                                                                                                                                                                                                                             |
+| Backup             | প্রতি রাতে encrypted `pg_dump`, আলাদা জায়গায় (object storage), ৬০ দিন; মাসে একবার restore করে দেখা                                                                                                                                                                                                                                                                 |
+| Testing            | প্রতি release-এ dependency scan; চালুর আগে security test                                                                                                                                                                                                                                                                                                            |
 
 Phone number encrypt করার ফল: পুরো number দিয়ে খোঁজা যাবে, number-এর অংশ দিয়ে না। নাম দিয়ে খোঁজা স্বাভাবিকভাবেই চলবে।
 
 ### ৪.৮ Design-এর নিয়ম
 
-লক্ষ্য: দেখে যেন মনে হয় অভিজ্ঞ designer-এর হাতে বানানো পেশাদার business software, AI দিয়ে বানানো template না।
+লক্ষ্য: দেখে যেন মনে হয় অভিজ্ঞ designer-এর হাতে বানানো পেশাদার business software, AI দিয়ে বানানো template না। চেহারা Shopify admin-এর এখনকার dashboard-এর ধাঁচে (Shopify-র logo বা নাম ব্যবহার না করে)।
 
 **রং**
 
-- ভিত্তি neutral ধূসর (হালকা উষ্ণ), সাথে একটাই accent রং (গাঢ় সবুজ)। Accent শুধু মূল button, চালু থাকা menu আর focus-এ।
-- লাল, হলুদ, সবুজ শুধু অবস্থা বোঝাতে (ভুল, সতর্কতা, সফল), সাজানোর জন্য না।
-- Gradient, glow, glassmorphism, বেগুনি-নীল রঙের ছড়াছড়ি, gradient লেখা: কোনোটাই না।
-- সব রং `globals.css`-এর token থেকে। Component-এ সরাসরি hex লেখা যাবে না। Light আর dark দুই theme-ই token দিয়ে।
+- পাতার পটভূমি হালকা ধূসর (`#f1f1f1`), তার ওপর সাদা card। উপরে পুরো চওড়া কালো top bar (`#1a1a1a`), বাঁয়ে ধূসর menu rail (`#ebebeb`), বাছাই করা menu সাদা।
+- মূল button গাঢ় ধূসর (`#303030`), আলাদা কোনো brand রং নেই। Link আর focus নীল (`#005bd3`)।
+- সবুজ, হলুদ, লাল, নীল শুধু অবস্থা বোঝাতে (badge, সতর্কবার্তা), সাজানোর জন্য না।
+- Glow, glassmorphism, বেগুনি-নীল রঙের ছড়াছড়ি, gradient লেখা: কোনোটাই না।
+- সব রং `globals.css`-এর token থেকে। Component-এ সরাসরি hex লেখা যাবে না। Light আর dark দুই theme-ই token দিয়ে (Shopify-র dark theme নেই, আমাদেরটা একই ধূসর ধারায় বানানো)।
 
 **Surface ও hover**
 
-- আলাদা অংশ বোঝাতে ১px border, shadow না।
-- Shadow শুধু ভেসে থাকা জিনিসে (dropdown, dialog, toast), একটাই হালকা স্তর।
-- Hover-এ shadow, উপরে ওঠা (lift) বা বড় হওয়া (scale) হবে না। Hover মানে শুধু background বা border-এর রং সামান্য বদল।
-- Corner radius ছোট (৬px)। বড় গোল card না।
+- Card: সাদা, ১২px radius, নিচে হালকা রেখার মতো shadow (`shadow-card`)। Button আর input ৮px radius।
+- মূল আর সাধারণ button-এ Shopify-র মতো হালকা bevel (`shadow-button`, `shadow-button-primary`)। এটা button-এর স্থির চেহারা।
+- Hover-এ কোনো shadow যোগ হবে না, উপরে ওঠা (lift) বা বড় হওয়া (scale) হবে না। Hover মানে শুধু রঙের সামান্য বদল।
+- ভেসে থাকা জিনিসে (dropdown, dialog, toast) `shadow-overlay`।
 
 **লেখা**
 
-- Latin আর সংখ্যায় IBM Plex Sans, Bangla-য় Hind Siliguri। দুটোই project-এর ভেতরে রাখা (self-hosted)।
+- Latin আর সংখ্যায় Inter (Shopify admin-এর font), Bangla-য় Noto Sans Bengali। দুটোই project-এর ভেতরে রাখা (self-hosted)।
+- মূল লেখা ১৩px (Bangla-য় ১৪px), শিরোনাম ৬৫০ ওজনের, button আর menu ৫৫০।
 - Table আর টাকার অঙ্কে সমান চওড়া সংখ্যা (`tabular-nums`), ডান দিকে সারিবদ্ধ।
 - Screen-এ কোনো emoji না। Icon শুধু `lucide-react` থেকে, এক মাপে, এক stroke-এ।
 - ঘন কিন্তু পড়তে আরামদায়ক: এটা সারাদিন ব্যবহারের software, landing page না।
@@ -294,6 +296,8 @@ Permission-এর নাম `module.action` ধরনের (`sale.create`, `sal
 - Excel import: template, যাচাই, ভুলের তালিকা, preview, তারপর চূড়ান্ত
 - দাম বদল (approval সহ) ও ইতিহাস
 - দ্রুত খোঁজা
+- Label: এখনকার stock যত কপি, label-এ দোকানের নাম, বাড়তি মাপ (40×20, 50×30, 62×29) _(NexaStore তুলনা থেকে)_
+- Product তালিকায় "cost নেই" filter; product পাতায় প্রতি পিসে লাভ ও margin সাথে সাথে _(NexaStore তুলনা থেকে)_
 
 **শেষ মানে:** ৫,০০০ variant import করে নাম, SKU বা barcode দিয়ে এক সেকেন্ডের কম সময়ে পাওয়া যায়; label ছাপা যায়।
 
@@ -305,6 +309,8 @@ Permission-এর নাম `module.action` ধরনের (`sale.create`, `sal
 - Stock count: scanner দিয়ে গোনা, পার্থক্য দেখা, approve করলে adjustment
 - Stock-এর screen: location অনুযায়ী, সব location পাশাপাশি, কম stock-এর তালিকা
 - Reconciliation job
+- Excel: আগের product update (শুধু update, বা add+update), দামের তালিকা ও পুরো catalogue export, stock count sheet export করে গুনে আবার তোলা, import/export-এর ইতিহাস _(NexaStore তুলনা থেকে)_
+- Stock-এর মূল্য: cost-এ ও বিক্রয় দামে, সব বিক্রি হলে সম্ভাব্য লাভ, category ও location অনুযায়ী _(NexaStore তুলনা থেকে)_
 
 **শেষ মানে:** একসাথে অনেক request দিয়েও (concurrency test) stock কখনো ঋণাত্মক হয় না, ledger আর level সবসময় মেলে।
 
@@ -314,6 +320,8 @@ Permission-এর নাম `module.action` ধরনের (`sale.create`, `sal
 - Purchase order, আংশিক GRN, purchase return
 - Supplier payment ও বাকি
 - কারখানা থেকে তৈরি bag warehouse-এ তোলা (cost সহ)
+- Purchase-এ supplier-এর bill নম্বর, supplier-এর ছাড়, পরিবহন খরচ, এখন কত দেওয়া হলো; bill থেকে সরাসরি label print; payment void না করে bill void করা যাবে না _(NexaStore তুলনা থেকে)_
+- To Restock পাতা: গত ৩০ দিনের বিক্রি, শেষ কবে কেনা, supplier ধরে, কত কিনতে হবে, purchase draft, Excel, "Copy for WhatsApp" _(NexaStore তুলনা থেকে)_
 
 **শেষ মানে:** PO থেকে GRN করলে warehouse-এ stock আর average cost ঠিকভাবে বদলায়, supplier-এর বাকি মেলে।
 
@@ -335,6 +343,9 @@ Permission-এর নাম `module.action` ধরনের (`sale.create`, `sal
 - Hold ও resume
 - Receipt ও A4 invoice
 - Stock না থাকলে অন্য দোকানে আছে কি না সেখান থেকেই দেখা ও request
+- Cashier-এর সর্বনিম্ন দাম (এর নিচে শুধু manager/owner); role-এ ছাড়ের সীমা % আর সর্বোচ্চ টাকা দুটোই; রাউন্ড ফিগার ছাড়ের বোতাম _(NexaStore তুলনা থেকে)_
+- Receipt-এর শেষ লাইন (যেমন বদলানোর নিয়ম), setting থেকে _(NexaStore তুলনা থেকে)_
+- দিন শেষের হিসাব owner-এর কাছে (বিক্রি, লাভ, cash থাকার কথা ও গোনা, পার্থক্য); পার্থক্য নির্দিষ্ট টাকার বেশি হলে সতর্কবার্তা _(NexaStore তুলনা থেকে)_
 
 **শেষ মানে:** scanner দিয়ে ৫টা item-এর বিক্রি ৩০ সেকেন্ডে শেষ হয়; একই request দুবার গেলেও বিক্রি একটাই; cash মেলানোর হিসাব ঠিক।
 
@@ -344,6 +355,9 @@ Permission-এর নাম `module.action` ধরনের (`sale.create`, `sal
 - বাকিতে বিক্রি, customer-এর খাতা, বাকি আদায়
 - ফেরত ও বদল (আগের বিক্রির সাথে যুক্ত), টাকা ফেরত বা বাকি থেকে সমন্বয়
 - বিক্রি void (approval সহ)
+- ফেরতের সময়সীমা: বিক্রির N দিনের মধ্যে cashier নিতে পারবে, পরে শুধু manager, কারণসহ (receipt-এর শেষ লাইনের সাথে মিলিয়ে) _(NexaStore তুলনা থেকে)_
+- একই customer দুবার থাকলে merge _(NexaStore তুলনা থেকে)_
+- বাকির খাতা থেকে WhatsApp-এ তাগাদা (`wa.me` link, কোনো খরচ বা API নেই) _(NexaStore তুলনা থেকে)_
 
 **শেষ মানে:** বাকি, আদায়, ফেরত মিলিয়ে customer-এর খাতার balance সবসময় সঠিক; ফেরতের মাল stock-এ ফেরে।
 
@@ -353,6 +367,8 @@ Permission-এর নাম `module.action` ধরনের (`sale.create`, `sal
 - পরিমাণ অনুযায়ী দাম, permission থাকলে হাতে দাম
 - Wholesale invoice ও challan
 - বাকির বয়স (কত দিনের বাকি)
+- প্রতি customer-এর দামের তালিকা: খুচরা বা wholesale _(NexaStore তুলনা থেকে)_
+- Pack (ডজন/carton) হিসেবে বিক্রি, stock পিসে থাকবে: client নিশ্চিত করলে _(NexaStore তুলনা থেকে)_
 
 **শেষ মানে:** সীমা পার হলে বিক্রি আটকায় (approval ছাড়া); invoice ও challan ছাপা যায়।
 
@@ -363,6 +379,9 @@ Permission-এর নাম `module.action` ধরনের (`sale.create`, `sal
 - Stock, transfer, কেনা, supplier-এর বাকি, customer-এর বাকি, দৈনিক cash
 - মোট লাভ (বিক্রি বিয়োগ cost)
 - Excel export
+- Report-এর উপরে এক-দুই লাইনের সারাংশ ("এই মাসে লাভ এত, গত মাসের চেয়ে এত বেশি"); আগের সময়ের সাথে তুলনা _(NexaStore তুলনা থেকে)_
+- সতর্কবার্তা: cost-এর নিচে বিক্রি হওয়া মাল _(NexaStore তুলনা থেকে)_
+- Audit log CSV export; উপরের bar-এ দ্রুত কাজের shortcut (POS, নতুন product) আর ⌘K খোঁজা _(NexaStore তুলনা থেকে)_
 
 **শেষ মানে:** প্রতিটা report-এর সংখ্যা হাতে করা হিসাবের সাথে মেলে (test data দিয়ে যাচাই)।
 
@@ -379,7 +398,7 @@ Permission-এর নাম `module.action` ধরনের (`sale.create`, `sal
 
 ### সময়ের আনুমানিক ধারণা
 
-M0 থেকে M9 প্রতিটা মোটামুটি এক সপ্তাহ, M10 দুই সপ্তাহ: সব মিলিয়ে **১১ থেকে ১৩ সপ্তাহ**। এটা অনুমান, client-এর feedback কত দ্রুত আসে আর hardware কবে আসে তার ওপর বদলাবে।
+M0 থেকে M9 প্রতিটা মোটামুটি এক সপ্তাহ, M10 দুই সপ্তাহ: সব মিলিয়ে **১১ থেকে ১৩ সপ্তাহ**। NexaStore তুলনা থেকে যোগ হওয়া feature-গুলোর জন্য আরও প্রায় ১ থেকে ১.৫ সপ্তাহ। এটা অনুমান, client-এর feedback কত দ্রুত আসে আর hardware কবে আসে তার ওপর বদলাবে।
 
 ---
 
@@ -415,7 +434,16 @@ Client-এর কাছ থেকে এখনো উত্তর আসেন�
 
 **নেওয়া হয়েছে**
 
-- **Software-এর ভাষা: Bangla আর English দুটোই** (2026-12-12)। প্রতিটা user নিজের ভাষা বেছে নেবে, পছন্দটা তার profile-এ থাকবে। Default Bangla। Screen-এর কোনো লেখা কোডে সরাসরি থাকবে না, সব `next-intl`-এর message file (`bn.json`, `en.json`) থেকে আসবে। সংখ্যা, টাকা আর তারিখ ভাষা অনুযায়ী দেখাবে। Receipt আর invoice-এর ভাষা setting থেকে ঠিক করা যাবে। Product-এর নাম যে ভাষায় লেখা হবে সেভাবেই থাকবে, অনুবাদ হবে না।
+- **Software-এর ভাষা: Bangla আর English দুটোই** (2026-12-12)। প্রতিটা user নিজের ভাষা বেছে নেবে, পছন্দটা তার profile-এ থাকবে। Default Bangla। Screen-এর কোনো লেখা কোডে সরাসরি থাকবে না, সব `next-intl`-এর message file (`bn.json`, `en.json`) থেকে আসবে। সংখ্যা, টাকা আর তারিখ ভাষা অনুযায়ী দেখাবে। Receipt আর invoice-এর ভাষা setting থেকে ঠিক করা যাবে। Product-এর নাম যে ভাষায় লেখা হবে সেভাবেই থাকবে, অনুবাদ হবে না। **হালনাগাদ (2026-12-12): default ভাষা English; Bangla user নিজে বেছে নিতে পারে।**
+
+**হালনাগাদ (2026-12-13): 2FA আর বাধ্যতামূলক নয়।** Owner, manager আর accountant-কে sign-in-এর সময় চালু করতে বলা হয়, কিন্তু "এখন না" চেপে বাদ দেওয়া যায়, আর যে কেউ বন্ধও করতে পারেন। নিচের নিরাপত্তা table-এর 2FA লাইন এই হালনাগাদের আগের।
+
+- **পরে অনেক ব্যবসার জন্য (multi-tenant) হতে পারে** (2026-12-12)। এখন system এক client-এর জন্য, multi-tenant বানানো হচ্ছে না। কিন্তু developer পরে একই software অনেক দোকানের কাছে বিক্রি করতে পারেন, তাই এমন কিছু করা হবে না যা সেই পথ কঠিন করে:
+  - ব্যবসার নাম, ঠিকানা, logo, receipt-এর লেখা, নিয়ম (ছাড়ের সীমা, ফেরতের দিন ইত্যাদি) code-এ নয়, settings table-এ।
+  - নতুন unique নিয়ম (code, নম্বর, নাম) এমনভাবে লেখা যাতে পরে ব্যবসা অনুযায়ী ভাগ করা যায়; একটা "পুরো system-এ একটাই" ধরে নেওয়া global জিনিস যোগ করার আগে ভাবতে হবে।
+  - File-এর key, counter আর job-এ কোনো জায়গায় ব্যবসা একটাই, এমন ধরে নেওয়া হবে না।
+  - Client-এর ব্যবসার নিজস্ব জিনিস (bag-এর option, তাদের দোকানের নাম) seed বা setting-এ থাকবে, schema-য় নয়।
+  - এই code অন্য ব্যবসায় বিক্রি করার আগে client-এর সাথে code-এর মালিকানা নিয়ে চুক্তি দেখে নিতে হবে।
 
 **এখনো বাকি**
 

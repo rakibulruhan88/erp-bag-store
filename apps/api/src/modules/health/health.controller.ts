@@ -8,6 +8,7 @@ import {
 import { SkipThrottle } from '@nestjs/throttler';
 import { type HealthResponse, healthResponseSchema } from '@bag-erp/shared';
 import type { Response } from 'express';
+import { PublicRoute } from '../auth/access.decorators.js';
 import { responseSchema } from '../../common/openapi/zod-schema.js';
 import { HealthService } from './health.service.js';
 
@@ -16,8 +17,10 @@ import { HealthService } from './health.service.js';
 export class HealthController {
   constructor(private readonly health: HealthService) {}
 
+  // Open to uptime monitors and the load balancer: it reveals nothing private.
+  @PublicRoute()
   @Get()
-  @SkipThrottle()
+  @SkipThrottle({ default: true, account: true })
   @ApiOperation({
     operationId: 'getHealth',
     summary: 'Is the API up and can it reach the database?',

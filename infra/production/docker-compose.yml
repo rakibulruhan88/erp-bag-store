@@ -1,0 +1,120 @@
+# The whole system on one server. Run from the repository root:
+#   cp infra/production/.env.example infra/production/.env   (then fill it in)
+#   docker compose -f infra/production/docker-compose.yml up -d --build
+# See docs/DEPLOY.md.
+name: bag-erp
+
+x-api-env: &api-env
+  NODE_ENV: production
+  TZ: Asia/Dhaka
+  DATABASE_URL: postgresql://bagerp_app:${APP_DB_PASSWORD:?set APP_DB_PASSWORD}@db:5432/bagerp?schema=public
+  WEB_ORIGIN: ${WEB_ORIGIN:?set WEB_ORIGIN}
+  APP_NAME: ${APP_NAME:-Bag Store ERP}
+  MFA_ENCRYPTION_KEY: ${MFA_ENCRYPTION_KEY:?set MFA_ENCRYPTION_KEY}
+  DATA_ENCRYPTION_KEY: ${DATA_ENCRYPTION_KEY:?set DATA_ENCRYPTION_KEY}
+  TRUST_PROXY: loopback, uniquelocal
+  JOBS_ENABLED: 'true'
+  JOBS_TIMEZONE: Asia/Dhaka
+  SESSION_IDLE_TTL: ${SESSION_IDLE_TTL:-2h}
+  SESSION_ABSOLUTE_TTL: ${SESSION_ABSOLUTE_TTL:-16h}
+  RATE_LIMIT_PER_MINUTE: ${RATE_LIMIT_PER_MINUTE:-1200}
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Dhaka
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      POSTGRES_DB: bagerp
+      # Read by postgres-init/10-roles.sh on the first start only.
+      OWNER_DB_PASSWORD: ${OWNER_DB_PASSWORD:?set OWNER_DB_PASSWORD}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?set APP_DB_PASSWORD}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      - ./postgres-init:/docker-entrypoint-initdb.d:ro
+    # No published port: only the containers on this network reach it.
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres -d bagerp']
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  # Applies migrations and the seed as the schema owner, then exits.
+  migrate:
+    build:
+      context: ../..
+      dockerfile: infra/production/Dockerfile
+      target: migrate
+    image: bag-erp-migrate
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://bagerp_owner:${OWNER_DB_PASSWORD}@db:5432/bagerp?schema=public
+      SEED_OWNER_PASSWORD: ${SEED_OWNER_PASSWORD:?set SEED_OWNER_PASSWORD}
+      MFA_ENCRYPTION_KEY: ${MFA_ENCRYPTION_KEY}
+      DATA_ENCRYPTION_KEY: ${DATA_ENCRYPTION_KEY}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: 'no'
+
+  api:
+    build:
+      context: ../..
+      dockerfile: infra/production/Dockerfile
+      target: api
+    image: bag-erp-api
+    restart: unless-stopped
+    environment: *api-env
+    volumes:
+      - media:/data/media
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    ports:
+      # Reached only from this machine (a host Nginx, if used instead of Caddy).
+      - '127.0.0.1:${API_HOST_PORT:-4000}:4000'
+
+  web:
+    build:
+      context: ../..
+      dockerfile: infra/production/Dockerfile
+      target: web
+    image: bag-erp-web
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Dhaka
+      API_URL: http://api:4000
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - '127.0.0.1:${WEB_HOST_PORT:-3000}:3000'
+
+  # HTTPS in front of everything, with free certificates from Let's Encrypt.
+  # Leave it out (COMPOSE_PROFILES empty) when the server already runs Nginx.
+  caddy:
+    image: caddy:2-alpine
+    profiles: ['caddy']
+    restart: unless-stopped
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:?set SITE_ADDRESS}
+    ports:
+      - '${HTTP_PORT:-80}:80'
+      - '${HTTPS_PORT:-443}:443'
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      web:
+        condition: service_healthy
+
+volumes:
+  db_data:
+  media:
+  caddy_data:
+  caddy_config:

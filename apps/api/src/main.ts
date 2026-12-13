@@ -8,7 +8,12 @@ import type { Env } from './config/env.js';
 import { mountOpenApiDocs } from './openapi/openapi.js';
 
 async function bootstrap(): Promise<void> {
-  const app = await NestFactory.create<NestExpressApplication>(AppModule);
+  // Stopping closes every open connection (kept-alive proxy sockets, live
+  // notice streams); otherwise one idle socket keeps the old process alive
+  // and a restart or deploy waits for it.
+  const app = await NestFactory.create<NestExpressApplication>(AppModule, {
+    forceCloseConnections: true,
+  });
   configureApp(app);
 
   const config = app.get<ConfigService<Env, true>>(ConfigService);

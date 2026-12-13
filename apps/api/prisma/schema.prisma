@@ -19,3 +19,1560 @@ model Setting {
 
   @@map("settings")
 }
+
+enum LocationType {
+  HEAD_OFFICE
+  WAREHOUSE
+  FACTORY
+  STORE
+
+  @@map("location_type")
+}
+
+/// A place the business operates from. Stock, sales and staff belong to one.
+model Location {
+  id        String       @id @default(uuid(7)) @db.Uuid
+  /// Short, stable code used in document numbers: HQ, WH, FAC, S1, S2, S3.
+  code      String       @unique @db.VarChar(10)
+  name      String       @db.VarChar(100)
+  type      LocationType
+  isActive  Boolean      @default(true) @map("is_active")
+  createdAt DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime     @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  userRoles        UserRole[]
+  stockLevels      StockLevel[]
+  stockMovements   StockMovement[]
+  stockAdjustments StockAdjustment[]
+  stockCounts      StockCount[]
+  purchaseOrders   PurchaseOrder[]
+  goodsReceipts    GoodsReceipt[]
+  purchaseReturns  PurchaseReturn[]
+  productions      ProductionReceipt[]
+  dataTransfers    DataTransfer[]
+  shifts           RegisterSession[]
+  collections      CustomerPayment[]
+  promotions       Promotion[]
+  sales            Sale[]
+  saleReturns      SaleReturn[]
+  transfersOut     StockTransfer[]     @relation("TransferFrom")
+  transfersIn      StockTransfer[]     @relation("TransferTo")
+
+  @@map("locations")
+}
+
+/// A person who signs in. Users are deactivated, never deleted, so the audit
+/// trail always has someone to point at.
+model User {
+  id                 String    @id @default(uuid(7)) @db.Uuid
+  /// Lowercase sign-in name. Staff often have no email address.
+  username           String    @unique @db.VarChar(32)
+  fullName           String    @map("full_name") @db.VarChar(100)
+  phone              String?   @db.VarChar(20)
+  /// Argon2id hash. Never selected by code outside the auth module.
+  passwordHash       String    @map("password_hash")
+  locale             String    @default("en") @db.VarChar(5)
+  isActive           Boolean   @default(true) @map("is_active")
+  /// Set for accounts an admin created or reset: the first sign-in must pick a new password.
+  mustChangePassword Boolean   @default(false) @map("must_change_password")
+  failedLoginCount   Int       @default(0) @map("failed_login_count")
+  /// Argon2 hash of the short PIN a manager types at a counter to approve
+  /// something beyond the cashier's limit. `null`: never set.
+  approvalPinHash    String?   @map("approval_pin_hash")
+  pinFailedCount     Int       @default(0) @map("pin_failed_count")
+  pinLockedUntil     DateTime? @map("pin_locked_until") @db.Timestamptz(3)
+  lockedUntil        DateTime? @map("locked_until") @db.Timestamptz(3)
+  lastLoginAt        DateTime? @map("last_login_at") @db.Timestamptz(3)
+  passwordChangedAt  DateTime? @map("password_changed_at") @db.Timestamptz(3)
+  createdAt          DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt          DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+  createdById        String?   @map("created_by_id") @db.Uuid
+
+  roles         UserRole[]
+  dataTransfers DataTransfer[]
+
+  @@map("users")
+}
+
+/// A named set of permissions. System roles are seeded and cannot be deleted.
+model Role {
+  id                 String   @id @default(uuid(7)) @db.Uuid
+  /// Stable identifier: owner, store_manager, cashier, ...
+  key                String   @unique @db.VarChar(40)
+  name               String   @db.VarChar(100)
+  isSystem           Boolean  @default(false) @map("is_system")
+  /// Holders are asked to set up two-factor sign-in (they may skip it).
+  requiresMfa        Boolean  @default(false) @map("requires_mfa")
+  /// Most discount on one sale, as a share of it before discount. `null`: no limit.
+  maxDiscountPercent Decimal? @map("max_discount_percent") @db.Decimal(5, 2)
+  /// Most discount on one sale, in taka. `null`: no limit.
+  maxDiscountAmount  Decimal? @map("max_discount_amount") @db.Decimal(14, 2)
+  createdAt          DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt          DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  permissions RolePermission[]
+  users       UserRole[]
+
+  @@map("roles")
+}
+
+/// The permissions of a role. The list of valid names lives in code
+/// (`packages/shared/src/permissions.ts`), not in a table.
+model RolePermission {
+  roleId     String @map("role_id") @db.Uuid
+  permission String @db.VarChar(60)
+
+  role Role @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permission])
+  @@map("role_permissions")
+}
+
+/// Gives a user a role, at one location or (location empty) everywhere.
+model UserRole {
+  id         String   @id @default(uuid(7)) @db.Uuid
+  userId     String   @map("user_id") @db.Uuid
+  roleId     String   @map("role_id") @db.Uuid
+  locationId String?  @map("location_id") @db.Uuid
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role     Role      @relation(fields: [roleId], references: [id], onDelete: Restrict)
+  location Location? @relation(fields: [locationId], references: [id], onDelete: Restrict)
+
+  // A partial unique index for the "everywhere" rows is added in the migration:
+  // PostgreSQL treats NULLs as distinct, so this constraint alone allows duplicates.
+  @@unique([userId, roleId, locationId])
+  @@index([roleId])
+  @@map("user_roles")
+}
+
+/// A signed-in browser. Written and read only by the authentication store,
+/// in the shape @nestjs/authentication defines. `user_id` has no foreign key
+/// on purpose: the package owns this table and its contract tests write rows
+/// for users that do not exist. A session whose user is gone or deactivated
+/// is refused when it is next used.
+model AuthSession {
+  /// SHA-256 of the cookie token. The token itself is never stored.
+  id           String   @id @db.VarChar(64)
+  userId       String   @map("user_id") @db.VarChar(64)
+  createdAt    DateTime @map("created_at") @db.Timestamptz(3)
+  expiresAt    DateTime @map("expires_at") @db.Timestamptz(3)
+  lastActiveAt DateTime @map("last_active_at") @db.Timestamptz(3)
+  /// `pending` until the second factor is given, then `verified`.
+  mfa          String?  @db.VarChar(10)
+  /// User agent and IP address, for "where you are signed in".
+  metadata     Json?
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("auth_sessions")
+}
+
+/// A user's authenticator app (TOTP). Written and read only by the
+/// authentication store, in the shape @nestjs/authentication defines. The
+/// secret is stored encrypted (AES-256-GCM), never in the clear.
+model MfaAuthenticator {
+  userId        String  @id @map("user_id") @db.VarChar(64)
+  secret        String
+  /// False until the user proved the authenticator works.
+  confirmed     Boolean
+  /// A replacement being set up (new phone); the current one works until it is confirmed.
+  pendingSecret String? @map("pending_secret")
+  /// Last accepted 30-second step, so a code cannot be used twice.
+  lastUsedStep  Int?    @map("last_used_step")
+
+  @@map("mfa_authenticators")
+}
+
+/// One-time recovery codes, stored as slow salted hashes.
+model MfaRecoveryCode {
+  userId   String @map("user_id") @db.VarChar(64)
+  codeHash String @map("code_hash")
+
+  @@id([userId, codeHash])
+  @@map("mfa_recovery_codes")
+}
+
+/// Wrong second-factor codes, counted to lock out guessing.
+model MfaFailure {
+  id       Int      @id @default(autoincrement())
+  userId   String   @map("user_id") @db.VarChar(64)
+  failedAt DateTime @map("failed_at") @db.Timestamptz(3)
+
+  @@index([userId, failedAt])
+  @@index([failedAt])
+  @@map("mfa_failures")
+}
+
+/// Who did what, when, from where. Append-only: a database trigger rejects
+/// every UPDATE and DELETE on this table.
+model AuditLog {
+  id          String   @id @default(uuid(7)) @db.Uuid
+  occurredAt  DateTime @default(now()) @map("occurred_at") @db.Timestamptz(3)
+  /// Empty for events with no signed-in user, such as a failed sign-in.
+  actorUserId String?  @map("actor_user_id") @db.Uuid
+  /// `module.event`, e.g. auth.sign_in, user.create, price.update.
+  action      String   @db.VarChar(60)
+  entityType  String?  @map("entity_type") @db.VarChar(40)
+  entityId    String?  @map("entity_id") @db.VarChar(64)
+  locationId  String?  @map("location_id") @db.Uuid
+  before      Json?
+  after       Json?
+  ip          String?  @db.VarChar(45)
+  userAgent   String?  @map("user_agent")
+  requestId   String?  @map("request_id") @db.VarChar(64)
+
+  @@index([occurredAt])
+  @@index([actorUserId, occurredAt])
+  @@index([entityType, entityId])
+  @@map("audit_logs")
+}
+
+/// Hands out consecutive numbers, such as product codes. One row per series.
+model Counter {
+  key   String @id @db.VarChar(60)
+  value Int
+
+  @@map("counters")
+}
+
+/// What kind of bag a product is. One level of sub-categories.
+model Category {
+  description String?
+  imageId     String?    @map("image_id") @db.Uuid
+  image       MediaFile? @relation(fields: [imageId], references: [id], onDelete: Restrict)
+
+  id        String   @id @default(uuid(7)) @db.Uuid
+  parentId  String?  @map("parent_id") @db.Uuid
+  name      String   @db.VarChar(100)
+  isActive  Boolean  @default(true) @map("is_active")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  parent     Category?   @relation("CategoryTree", fields: [parentId], references: [id], onDelete: Restrict)
+  children   Category[]  @relation("CategoryTree")
+  products   Product[]
+  promotions Promotion[]
+
+  @@index([parentId])
+  @@map("categories")
+}
+
+model Brand {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  name      String   @db.VarChar(100)
+  isActive  Boolean  @default(true) @map("is_active")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  products Product[]
+
+  @@map("brands")
+}
+
+enum AttributeKind {
+  COLOR
+  SIZE
+  MATERIAL
+
+  @@map("attribute_kind")
+}
+
+/// A colour, size or material a variant can have.
+model AttributeValue {
+  id        String        @id @default(uuid(7)) @db.Uuid
+  kind      AttributeKind
+  name      String        @db.VarChar(100)
+  isActive  Boolean       @default(true) @map("is_active")
+  createdAt DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime      @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  asColor    ProductVariant[] @relation("VariantColor")
+  asSize     ProductVariant[] @relation("VariantSize")
+  asMaterial ProductVariant[] @relation("VariantMaterial")
+
+  @@index([kind])
+  @@map("attribute_values")
+}
+
+/// A bag as the business thinks of it: "Classic Laptop Backpack". What is
+/// actually stocked and sold is one of its variants.
+model Product {
+  id          String   @id @default(uuid(7)) @db.Uuid
+  /// Short, permanent code such as P00042. Variant SKUs are built on it.
+  code        String   @unique @db.VarChar(20)
+  name        String   @db.VarChar(150)
+  description String?
+  categoryId  String   @map("category_id") @db.Uuid
+  brandId     String?  @map("brand_id") @db.Uuid
+  isActive    Boolean  @default(true) @map("is_active")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+  createdById String?  @map("created_by_id") @db.Uuid
+
+  category   Category         @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  brand      Brand?           @relation(fields: [brandId], references: [id], onDelete: Restrict)
+  variants   ProductVariant[]
+  media      ProductMedia[]
+  promotions Promotion[]
+
+  @@index([categoryId])
+  @@index([brandId])
+  // Trigram indexes serve "contains" search. Declared here so Prisma knows
+  // they are intended; the migration creates them.
+  @@index([name(ops: raw("gin_trgm_ops"))], map: "products_name_trgm_idx", type: Gin)
+  @@index([code(ops: raw("gin_trgm_ops"))], map: "products_code_trgm_idx", type: Gin)
+  @@map("products")
+}
+
+/// One sellable form of a product: a colour, size and material, with its own
+/// SKU, barcode, prices and (from M3) stock.
+model ProductVariant {
+  id             String   @id @default(uuid(7)) @db.Uuid
+  productId      String   @map("product_id") @db.Uuid
+  /// 1, 2, 3... within the product; the last part of the SKU.
+  position       Int
+  sku            String   @unique @db.VarChar(30)
+  barcode        String?  @unique @db.VarChar(32)
+  colorId        String?  @map("color_id") @db.Uuid
+  sizeId         String?  @map("size_id") @db.Uuid
+  materialId     String?  @map("material_id") @db.Uuid
+  retailPrice    Decimal  @map("retail_price") @db.Decimal(14, 2)
+  /// Moving average cost of one unit, the same at every location. Changes
+  /// only when stock arrives with a cost (opening stock, purchase,
+  /// production). `null` until the first costed arrival.
+  avgCost        Decimal? @map("avg_cost") @db.Decimal(18, 4)
+  wholesalePrice Decimal? @map("wholesale_price") @db.Decimal(14, 2)
+  /// The lowest it may be sold at without a manager's approval; `null`: no floor.
+  minPrice       Decimal? @map("min_price") @db.Decimal(14, 2)
+  isActive       Boolean  @default(true) @map("is_active")
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  product         Product                 @relation(fields: [productId], references: [id], onDelete: Restrict)
+  color           AttributeValue?         @relation("VariantColor", fields: [colorId], references: [id], onDelete: Restrict)
+  size            AttributeValue?         @relation("VariantSize", fields: [sizeId], references: [id], onDelete: Restrict)
+  material        AttributeValue?         @relation("VariantMaterial", fields: [materialId], references: [id], onDelete: Restrict)
+  priceHistory    PriceHistory[]
+  stockLevels     StockLevel[]
+  stockMovements  StockMovement[]
+  adjustmentItems StockAdjustmentItem[]
+  countItems      StockCountItem[]
+  orderLines      PurchaseOrderLine[]
+  receiptLines    GoodsReceiptLine[]
+  returnLines     PurchaseReturnLine[]
+  productionLines ProductionReceiptLine[]
+  transferLines   StockTransferLine[]
+  saleLines       SaleLine[]
+  saleReturnLines SaleReturnLine[]
+  priceTiers      PriceTier[]
+
+  @@unique([productId, position])
+  @@index([sku(ops: raw("gin_trgm_ops"))], map: "product_variants_sku_trgm_idx", type: Gin)
+  @@map("product_variants")
+}
+
+enum PriceKind {
+  RETAIL
+  WHOLESALE
+  /// The lowest a cashier may sell at without a manager's approval.
+  MINIMUM
+
+  @@map("price_kind")
+}
+
+/// Every price a variant has had. Append-only, like the audit trail: a
+/// database trigger rejects UPDATE and DELETE.
+model PriceHistory {
+  id          String    @id @default(uuid(7)) @db.Uuid
+  variantId   String    @map("variant_id") @db.Uuid
+  kind        PriceKind
+  /// Empty for the first price the variant was given.
+  oldPrice    Decimal?  @map("old_price") @db.Decimal(14, 2)
+  newPrice    Decimal?  @map("new_price") @db.Decimal(14, 2)
+  reason      String?   @db.VarChar(200)
+  changedById String?   @map("changed_by_id") @db.Uuid
+  changedAt   DateTime  @default(now()) @map("changed_at") @db.Timestamptz(3)
+
+  variant ProductVariant @relation(fields: [variantId], references: [id], onDelete: Restrict)
+
+  @@index([variantId, changedAt])
+  @@map("price_history")
+}
+
+enum MediaKind {
+  IMAGE
+  VIDEO
+
+  @@map("media_kind")
+}
+
+/// An uploaded picture or video. The bytes are on disk under MEDIA_DIR, named
+/// by `storageKey`, which the server makes up: nothing a person typed ever
+/// becomes part of a path.
+model MediaFile {
+  id           String    @id @default(uuid(7)) @db.Uuid
+  kind         MediaKind
+  /// Decided from the file's own bytes at upload, never from its name.
+  mimeType     String    @map("mime_type") @db.VarChar(50)
+  /// The file's name when it was uploaded. Shown to people only.
+  name         String    @db.VarChar(255)
+  storageKey   String    @unique @map("storage_key") @db.VarChar(80)
+  /// Small preview, pictures only.
+  thumbnailKey String?   @map("thumbnail_key") @db.VarChar(80)
+  sizeBytes    Int       @map("size_bytes")
+  width        Int?
+  height       Int?
+  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  uploadedById String?   @map("uploaded_by_id") @db.Uuid
+
+  products   ProductMedia[]
+  categories Category[]
+
+  @@index([createdAt(sort: Desc)])
+  @@index([name(ops: raw("gin_trgm_ops"))], map: "media_files_name_trgm_idx", type: Gin)
+  @@map("media_files")
+}
+
+/// The pictures and videos of a product, in display order. The lowest
+/// position is the cover. A file in use cannot be deleted.
+model ProductMedia {
+  productId String @map("product_id") @db.Uuid
+  mediaId   String @map("media_id") @db.Uuid
+  position  Int
+
+  product Product   @relation(fields: [productId], references: [id], onDelete: Cascade)
+  media   MediaFile @relation(fields: [mediaId], references: [id], onDelete: Restrict)
+
+  @@id([productId, mediaId])
+  @@index([mediaId])
+  @@map("product_media")
+}
+
+enum MovementKind {
+  OPENING
+  ADJUSTMENT
+  PURCHASE
+  PURCHASE_RETURN
+  PRODUCTION
+  SALE
+  SALE_RETURN
+  SALE_VOID
+  TRANSFER_OUT
+  TRANSFER_IN
+  RECEIPT_VOID
+  RETURN_VOID
+  PRODUCTION_VOID
+
+  @@map("movement_kind")
+}
+
+/// How many of a variant are at a location now. Written only by
+/// InventoryService.post(), in the same transaction as the movement that
+/// explains the change. The database refuses a negative quantity.
+model StockLevel {
+  locationId   String   @map("location_id") @db.Uuid
+  variantId    String   @map("variant_id") @db.Uuid
+  qtyOnHand    Int      @default(0) @map("qty_on_hand")
+  /// At or below this the item shows as low on stock. `null`: not watched.
+  reorderLevel Int?     @map("reorder_level")
+  updatedAt    DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  location Location       @relation(fields: [locationId], references: [id], onDelete: Restrict)
+  variant  ProductVariant @relation(fields: [variantId], references: [id], onDelete: Restrict)
+
+  @@id([locationId, variantId])
+  @@index([variantId])
+  @@map("stock_levels")
+}
+
+/// The stock ledger: one row for every change of quantity, never edited or
+/// deleted. A mistake is put right by a further movement.
+model StockMovement {
+  id            String       @id @default(uuid(7)) @db.Uuid
+  locationId    String       @map("location_id") @db.Uuid
+  variantId     String       @map("variant_id") @db.Uuid
+  kind          MovementKind
+  /// Signed: positive arrives, negative leaves.
+  quantity      Int
+  /// The location's quantity right after this movement.
+  qtyAfter      Int          @map("qty_after")
+  /// Cost of one unit moved: the given cost for a costed arrival, the
+  /// average cost at the time otherwise. `null` while no cost is known.
+  unitCost      Decimal?     @map("unit_cost") @db.Decimal(18, 4)
+  /// What caused it, such as a stock adjustment or a sale.
+  referenceType String?      @map("reference_type") @db.VarChar(30)
+  referenceId   String?      @map("reference_id") @db.Uuid
+  createdById   String?      @map("created_by_id") @db.Uuid
+  createdAt     DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  location Location       @relation(fields: [locationId], references: [id], onDelete: Restrict)
+  variant  ProductVariant @relation(fields: [variantId], references: [id], onDelete: Restrict)
+
+  @@index([variantId, locationId, createdAt])
+  @@index([locationId, createdAt])
+  @@index([referenceType, referenceId])
+  @@map("stock_movements")
+}
+
+enum AdjustmentStatus {
+  PENDING
+  APPROVED
+  REJECTED
+
+  @@map("adjustment_status")
+}
+
+enum AdjustmentReason {
+  OPENING
+  DAMAGED
+  LOST
+  FOUND
+  COUNT_CORRECTION
+  OTHER
+
+  @@map("adjustment_reason")
+}
+
+/// A request to change stock by hand, with its reason. Stock moves only
+/// once someone other than the requester approves it; opening stock is
+/// entered by a permitted person and applies at once.
+model StockAdjustment {
+  id            String           @id @default(uuid(7)) @db.Uuid
+  /// ADJ-00001, given by the software.
+  number        String           @unique @db.VarChar(20)
+  locationId    String           @map("location_id") @db.Uuid
+  reason        AdjustmentReason
+  note          String?          @db.VarChar(500)
+  status        AdjustmentStatus @default(PENDING)
+  requestedById String           @map("requested_by_id") @db.Uuid
+  requestedAt   DateTime         @default(now()) @map("requested_at") @db.Timestamptz(3)
+  decidedById   String?          @map("decided_by_id") @db.Uuid
+  decidedAt     DateTime?        @map("decided_at") @db.Timestamptz(3)
+  decisionNote  String?          @map("decision_note") @db.VarChar(500)
+
+  location   Location              @relation(fields: [locationId], references: [id], onDelete: Restrict)
+  items      StockAdjustmentItem[]
+  stockCount StockCount?
+
+  @@index([status, requestedAt(sort: Desc)])
+  @@index([locationId, requestedAt(sort: Desc)])
+  @@map("stock_adjustments")
+}
+
+model StockAdjustmentItem {
+  id           String   @id @default(uuid(7)) @db.Uuid
+  adjustmentId String   @map("adjustment_id") @db.Uuid
+  variantId    String   @map("variant_id") @db.Uuid
+  /// Signed: positive adds stock, negative takes it away.
+  quantity     Int
+  /// Opening stock only: what one unit cost.
+  unitCost     Decimal? @map("unit_cost") @db.Decimal(18, 4)
+
+  adjustment StockAdjustment @relation(fields: [adjustmentId], references: [id], onDelete: Restrict)
+  variant    ProductVariant  @relation(fields: [variantId], references: [id], onDelete: Restrict)
+
+  @@unique([adjustmentId, variantId])
+  @@map("stock_adjustment_items")
+}
+
+enum StockCountStatus {
+  OPEN
+  SUBMITTED
+  CANCELLED
+
+  @@map("stock_count_status")
+}
+
+/// A physical count of what a location holds. Submitting it turns the
+/// differences into an adjustment request, which someone else approves.
+/// At most one open count per location (partial unique index in SQL).
+model StockCount {
+  id            String           @id @default(uuid(7)) @db.Uuid
+  /// CNT-00001, given by the software.
+  number        String           @unique @db.VarChar(20)
+  locationId    String           @map("location_id") @db.Uuid
+  status        StockCountStatus @default(OPEN)
+  note          String?          @db.VarChar(500)
+  startedById   String           @map("started_by_id") @db.Uuid
+  startedAt     DateTime         @default(now()) @map("started_at") @db.Timestamptz(3)
+  submittedById String?          @map("submitted_by_id") @db.Uuid
+  submittedAt   DateTime?        @map("submitted_at") @db.Timestamptz(3)
+  /// The adjustment request its differences became, if there were any.
+  adjustmentId  String?          @unique @map("adjustment_id") @db.Uuid
+
+  location   Location         @relation(fields: [locationId], references: [id], onDelete: Restrict)
+  adjustment StockAdjustment? @relation(fields: [adjustmentId], references: [id], onDelete: Restrict)
+  items      StockCountItem[]
+
+  @@index([locationId, startedAt(sort: Desc)])
+  @@index([status, startedAt(sort: Desc)])
+  @@map("stock_counts")
+}
+
+model StockCountItem {
+  id          String   @id @default(uuid(7)) @db.Uuid
+  countId     String   @map("count_id") @db.Uuid
+  variantId   String   @map("variant_id") @db.Uuid
+  countedQty  Int      @map("counted_qty")
+  /// What the system held when the count was submitted; `null` while open.
+  expectedQty Int?     @map("expected_qty")
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  count   StockCount     @relation(fields: [countId], references: [id], onDelete: Restrict)
+  variant ProductVariant @relation(fields: [variantId], references: [id], onDelete: Restrict)
+
+  @@unique([countId, variantId])
+  @@index([variantId])
+  @@map("stock_count_items")
+}
+
+enum ReconciliationTrigger {
+  NIGHTLY
+  MANUAL
+
+  @@map("reconciliation_trigger")
+}
+
+/// Each check of every stock level against the ledger, kept so the System
+/// page can say when stock was last proven right.
+model ReconciliationRun {
+  id         String                @id @default(uuid(7)) @db.Uuid
+  trigger    ReconciliationTrigger
+  ranAt      DateTime              @default(now()) @map("ran_at") @db.Timestamptz(3)
+  levels     Int
+  mismatches Int
+  /// The first mismatches found (location, SKU, on hand, ledger).
+  details    Json
+
+  @@index([ranAt(sort: Desc)])
+  @@map("reconciliation_runs")
+}
+
+enum DataTransferDirection {
+  IMPORT
+  EXPORT
+
+  @@map("data_transfer_direction")
+}
+
+enum DataTransferKind {
+  PRODUCTS_NEW
+  PRODUCTS_UPDATE
+  OPENING_STOCK
+  COUNT_SHEET_IN
+  CATALOGUE
+  PRICE_LIST
+  COUNT_SHEET_OUT
+  SALES_REPORT
+  CUSTOMER_BALANCES
+  SUPPLIER_BALANCES
+
+  @@map("data_transfer_kind")
+}
+
+/// Every spreadsheet that went in or out: who, when, what and how many rows.
+/// Append-only, like the audit log.
+model DataTransfer {
+  id         String                @id @default(uuid(7)) @db.Uuid
+  direction  DataTransferDirection
+  kind       DataTransferKind
+  fileName   String                @map("file_name") @db.VarChar(200)
+  rows       Int
+  userId     String?               @map("user_id") @db.Uuid
+  locationId String?               @map("location_id") @db.Uuid
+  createdAt  DateTime              @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  user     User?     @relation(fields: [userId], references: [id], onDelete: Restrict)
+  location Location? @relation(fields: [locationId], references: [id], onDelete: Restrict)
+
+  @@index([createdAt(sort: Desc)])
+  @@map("data_transfers")
+}
+
+/// Someone the business buys from. Codes SUP-0001 come from the counters.
+model Supplier {
+  id              String   @id @default(uuid(7)) @db.Uuid
+  code            String   @unique @db.VarChar(20)
+  name            String   @db.VarChar(120)
+  phone           String?  @db.VarChar(30)
+  address         String?  @db.VarChar(300)
+  note            String?  @db.VarChar(500)
+  /// Days after a bill before it is overdue.
+  paymentTermDays Int      @default(0) @map("payment_term_days")
+  isActive        Boolean  @default(true) @map("is_active")
+  createdAt       DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt       DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  entries  SupplierLedgerEntry[]
+  orders   PurchaseOrder[]
+  receipts GoodsReceipt[]
+  payments SupplierPayment[]
+  returns  PurchaseReturn[]
+
+  @@index([name])
+  @@map("suppliers")
+}
+
+enum SupplierEntryKind {
+  OPENING
+  BILL
+  PAYMENT
+  RETURN
+  BILL_VOID
+  PAYMENT_VOID
+  RETURN_VOID
+
+  @@map("supplier_entry_kind")
+}
+
+/// What is owed to each supplier, as a ledger: the balance is the sum.
+/// Append-only; a void is a new entry that cancels the old one.
+model SupplierLedgerEntry {
+  id          String            @id @default(uuid(7)) @db.Uuid
+  supplierId  String            @map("supplier_id") @db.Uuid
+  kind        SupplierEntryKind
+  /// Positive: owed more. Negative: owed less.
+  amount      Decimal           @db.Decimal(14, 2)
+  /// When a bill (or the opening balance) falls due; a void carries its bill's date.
+  dueAt       DateTime?         @map("due_at") @db.Timestamptz(3)
+  receiptId   String?           @map("receipt_id") @db.Uuid
+  paymentId   String?           @map("payment_id") @db.Uuid
+  returnId    String?           @map("return_id") @db.Uuid
+  note        String?           @db.VarChar(500)
+  createdById String            @map("created_by_id") @db.Uuid
+  createdAt   DateTime          @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  supplier Supplier         @relation(fields: [supplierId], references: [id], onDelete: Restrict)
+  receipt  GoodsReceipt?    @relation(fields: [receiptId], references: [id], onDelete: Restrict)
+  payment  SupplierPayment? @relation(fields: [paymentId], references: [id], onDelete: Restrict)
+  return   PurchaseReturn?  @relation(fields: [returnId], references: [id], onDelete: Restrict)
+
+  @@index([supplierId, createdAt])
+  @@index([receiptId])
+  @@index([returnId])
+  @@index([paymentId])
+  @@map("supplier_ledger_entries")
+}
+
+enum PurchaseOrderStatus {
+  DRAFT
+  ORDERED
+  PARTIAL
+  RECEIVED
+  CLOSED
+  CANCELLED
+
+  @@map("purchase_order_status")
+}
+
+model PurchaseOrder {
+  id          String              @id @default(uuid(7)) @db.Uuid
+  /// PO-00001, given by the software.
+  number      String              @unique @db.VarChar(20)
+  supplierId  String              @map("supplier_id") @db.Uuid
+  /// Where the goods will arrive.
+  locationId  String              @map("location_id") @db.Uuid
+  status      PurchaseOrderStatus @default(DRAFT)
+  expectedOn  DateTime?           @map("expected_on") @db.Date
+  note        String?             @db.VarChar(500)
+  createdById String              @map("created_by_id") @db.Uuid
+  createdAt   DateTime            @default(now()) @map("created_at") @db.Timestamptz(3)
+  orderedAt   DateTime?           @map("ordered_at") @db.Timestamptz(3)
+  updatedAt   DateTime            @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  supplier Supplier            @relation(fields: [supplierId], references: [id], onDelete: Restrict)
+  location Location            @relation(fields: [locationId], references: [id], onDelete: Restrict)
+  lines    PurchaseOrderLine[]
+  receipts GoodsReceipt[]
+
+  @@index([status, createdAt(sort: Desc)])
+  @@index([supplierId, createdAt(sort: Desc)])
+  @@index([locationId, createdAt(sort: Desc)])
+  @@map("purchase_orders")
+}
+
+model PurchaseOrderLine {
+  id        String  @id @default(uuid(7)) @db.Uuid
+  orderId   String  @map("order_id") @db.Uuid
+  variantId String  @map("variant_id") @db.Uuid
+  quantity  Int
+  unitPrice Decimal @map("unit_price") @db.Decimal(14, 2)
+  /// Kept up to date by every receipt against the order, and its void.
+  received  Int     @default(0)
+
+  order   PurchaseOrder      @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  variant ProductVariant     @relation(fields: [variantId], references: [id], onDelete: Restrict)
+  lines   GoodsReceiptLine[]
+
+  @@unique([orderId, variantId])
+  @@index([variantId])
+  @@map("purchase_order_lines")
+}
+
+enum DocumentStatus {
+  POSTED
+  VOIDED
+
+  @@map("document_status")
+}
+
+/// Goods that arrived, and the supplier's bill for them.
+model GoodsReceipt {
+  id             String         @id @default(uuid(7)) @db.Uuid
+  /// GRN-00001, given by the software.
+  number         String         @unique @db.VarChar(20)
+  supplierId     String         @map("supplier_id") @db.Uuid
+  locationId     String         @map("location_id") @db.Uuid
+  orderId        String?        @map("order_id") @db.Uuid
+  supplierBillNo String?        @map("supplier_bill_no") @db.VarChar(60)
+  billDate       DateTime       @map("bill_date") @db.Date
+  dueDate        DateTime       @map("due_date") @db.Date
+  subtotal       Decimal        @db.Decimal(14, 2)
+  discount       Decimal        @db.Decimal(14, 2)
+  transportCost  Decimal        @map("transport_cost") @db.Decimal(14, 2)
+  total          Decimal        @db.Decimal(14, 2)
+  note           String?        @db.VarChar(500)
+  status         DocumentStatus @default(POSTED)
+  receivedById   String         @map("received_by_id") @db.Uuid
+  receivedAt     DateTime       @default(now()) @map("received_at") @db.Timestamptz(3)
+  voidedById     String?        @map("voided_by_id") @db.Uuid
+  voidedAt       DateTime?      @map("voided_at") @db.Timestamptz(3)
+  voidReason     String?        @map("void_reason") @db.VarChar(500)
+
+  supplier Supplier              @relation(fields: [supplierId], references: [id], onDelete: Restrict)
+  location Location              @relation(fields: [locationId], references: [id], onDelete: Restrict)
+  order    PurchaseOrder?        @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  lines    GoodsReceiptLine[]
+  payments SupplierPayment[]
+  entries  SupplierLedgerEntry[]
+  returns  PurchaseReturn[]
+
+  @@index([supplierId, receivedAt(sort: Desc)])
+  @@index([locationId, receivedAt(sort: Desc)])
+  @@index([orderId])
+  @@map("goods_receipts")
+}
+
+model GoodsReceiptLine {
+  id             String  @id @default(uuid(7)) @db.Uuid
+  receiptId      String  @map("receipt_id") @db.Uuid
+  variantId      String  @map("variant_id") @db.Uuid
+  orderLineId    String? @map("order_line_id") @db.Uuid
+  quantity       Int
+  /// The supplier's price for one.
+  unitPrice      Decimal @map("unit_price") @db.Decimal(14, 2)
+  /// What one cost once the bill's discount and transport are shared out.
+  landedUnitCost Decimal @map("landed_unit_cost") @db.Decimal(18, 4)
+
+  receipt   GoodsReceipt       @relation(fields: [receiptId], references: [id], onDelete: Restrict)
+  variant   ProductVariant     @relation(fields: [variantId], references: [id], onDelete: Restrict)
+  orderLine PurchaseOrderLine? @relation(fields: [orderLineId], references: [id], onDelete: Restrict)
+
+  @@unique([receiptId, variantId])
+  @@index([variantId])
+  @@map("goods_receipt_lines")
+}
+
+enum PaymentMethod {
+  CASH
+  BANK
+  BKASH
+  NAGAD
+  ROCKET
+  CHEQUE
+  OTHER
+
+  @@map("payment_method")
+}
+
+model SupplierPayment {
+  id          String         @id @default(uuid(7)) @db.Uuid
+  /// SPY-00001, given by the software.
+  number      String         @unique @db.VarChar(20)
+  supplierId  String         @map("supplier_id") @db.Uuid
+  /// Paid when these goods arrived.
+  receiptId   String?        @map("receipt_id") @db.Uuid
+  amount      Decimal        @db.Decimal(14, 2)
+  method      PaymentMethod
+  reference   String?        @db.VarChar(100)
+  paidOn      DateTime       @map("paid_on") @db.Date
+  note        String?        @db.VarChar(500)
+  status      DocumentStatus @default(POSTED)
+  createdById String         @map("created_by_id") @db.Uuid
+  createdAt   DateTime       @default(now()) @map("created_at") @db.Timestamptz(3)
+  voidedById  String?        @map("voided_by_id") @db.Uuid
+  voidedAt    DateTime?      @map("voided_at") @db.Timestamptz(3)
+  voidReason  String?        @map("void_reason") @db.VarChar(500)
+
+  supplier Supplier              @relation(fields: [supplierId], references: [id], onDelete: Restrict)
+  receipt  GoodsReceipt?         @relation(fields: [receiptId], references: [id], onDelete: Restrict)
+  entries  SupplierLedgerEntry[]
+
+  @@index([supplierId, paidOn(sort: Desc)])
+  @@index([receiptId])
+  @@map("supplier_payments")
+}
+
+/// Goods sent back to a supplier. Credited at what they cost: from the
+/// receipt they came on, or today's average without one.
+model PurchaseReturn {
+  id          String         @id @default(uuid(7)) @db.Uuid
+  /// PRT-00001, given by the software.
+  number      String         @unique @db.VarChar(20)
+  supplierId  String         @map("supplier_id") @db.Uuid
+  locationId  String         @map("location_id") @db.Uuid
+  receiptId   String?        @map("receipt_id") @db.Uuid
+  total       Decimal        @db.Decimal(14, 2)
+  note        String?        @db.VarChar(500)
+  status      DocumentStatus @default(POSTED)
+  createdById String         @map("created_by_id") @db.Uuid
+  createdAt   DateTime       @default(now()) @map("created_at") @db.Timestamptz(3)
+  voidedById  String?        @map("voided_by_id") @db.Uuid
+  voidedAt    DateTime?      @map("voided_at") @db.Timestamptz(3)
+  voidReason  String?        @map("void_reason") @db.VarChar(500)
+
+  supplier Supplier              @relation(fields: [supplierId], references: [id], onDelete: Restrict)
+  location Location              @relation(fields: [locationId], references: [id], onDelete: Restrict)
+  receipt  GoodsReceipt?         @relation(fields: [receiptId], references: [id], onDelete: Restrict)
+  lines    PurchaseReturnLine[]
+  entries  SupplierLedgerEntry[]
+
+  @@index([supplierId, createdAt(sort: Desc)])
+  @@index([locationId, createdAt(sort: Desc)])
+  @@index([receiptId])
+  @@map("purchase_returns")
+}
+
+model PurchaseReturnLine {
+  id        String  @id @default(uuid(7)) @db.Uuid
+  returnId  String  @map("return_id") @db.Uuid
+  variantId String  @map("variant_id") @db.Uuid
+  quantity  Int
+  unitCost  Decimal @map("unit_cost") @db.Decimal(18, 4)
+
+  return  PurchaseReturn @relation(fields: [returnId], references: [id], onDelete: Restrict)
+  variant ProductVariant @relation(fields: [variantId], references: [id], onDelete: Restrict)
+
+  @@unique([returnId, variantId])
+  @@index([variantId])
+  @@map("purchase_return_lines")
+}
+
+/// Finished bags from the factory put into stock, with what each cost to make.
+model ProductionReceipt {
+  id          String         @id @default(uuid(7)) @db.Uuid
+  /// PRD-00001, given by the software.
+  number      String         @unique @db.VarChar(20)
+  locationId  String         @map("location_id") @db.Uuid
+  note        String?        @db.VarChar(500)
+  status      DocumentStatus @default(POSTED)
+  createdById String         @map("created_by_id") @db.Uuid
+  createdAt   DateTime       @default(now()) @map("created_at") @db.Timestamptz(3)
+  voidedById  String?        @map("voided_by_id") @db.Uuid
+  voidedAt    DateTime?      @map("voided_at") @db.Timestamptz(3)
+  voidReason  String?        @map("void_reason") @db.VarChar(500)
+
+  location Location                @relation(fields: [locationId], references: [id], onDelete: Restrict)
+  lines    ProductionReceiptLine[]
+
+  @@index([locationId, createdAt(sort: Desc)])
+  @@map("production_receipts")
+}
+
+model ProductionReceiptLine {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  receiptId String   @map("receipt_id") @db.Uuid
+  variantId String   @map("variant_id") @db.Uuid
+  quantity  Int
+  /// `null` when the cost to make it is not known.
+  unitCost  Decimal? @map("unit_cost") @db.Decimal(18, 4)
+
+  receipt ProductionReceipt @relation(fields: [receiptId], references: [id], onDelete: Restrict)
+  variant ProductVariant    @relation(fields: [variantId], references: [id], onDelete: Restrict)
+
+  @@unique([receiptId, variantId])
+  @@index([variantId])
+  @@map("production_receipt_lines")
+}
+
+enum TransferKind {
+  STANDARD
+  INSTANT
+
+  @@map("transfer_kind")
+}
+
+enum TransferStatus {
+  REQUESTED
+  APPROVED
+  DISPATCHED
+  RECEIVED
+  CANCELLED
+
+  @@map("transfer_status")
+}
+
+enum TransferDiscrepancy {
+  NONE
+  OPEN
+  RESOLVED
+
+  @@map("transfer_discrepancy")
+}
+
+enum TransferResolution {
+  WRITTEN_OFF
+  BACK_TO_SOURCE
+  FOUND_AT_DESTINATION
+
+  @@map("transfer_resolution")
+}
+
+/// Goods moving between two places. Sending takes them out of the source's
+/// stock; until they are received they are in no location's stock.
+model StockTransfer {
+  id             String              @id @default(uuid(7)) @db.Uuid
+  /// TRF-00001, given by the software.
+  number         String              @unique @db.VarChar(20)
+  kind           TransferKind
+  status         TransferStatus      @default(REQUESTED)
+  discrepancy    TransferDiscrepancy @default(NONE)
+  fromLocationId String              @map("from_location_id") @db.Uuid
+  toLocationId   String              @map("to_location_id") @db.Uuid
+  note           String?             @db.VarChar(500)
+  requestedById  String              @map("requested_by_id") @db.Uuid
+  requestedAt    DateTime            @default(now()) @map("requested_at") @db.Timestamptz(3)
+  approvedById   String?             @map("approved_by_id") @db.Uuid
+  approvedAt     DateTime?           @map("approved_at") @db.Timestamptz(3)
+  dispatchedById String?             @map("dispatched_by_id") @db.Uuid
+  dispatchedAt   DateTime?           @map("dispatched_at") @db.Timestamptz(3)
+  receivedById   String?             @map("received_by_id") @db.Uuid
+  receivedAt     DateTime?           @map("received_at") @db.Timestamptz(3)
+  receiveNote    String?             @map("receive_note") @db.VarChar(500)
+  cancelledById  String?             @map("cancelled_by_id") @db.Uuid
+  cancelledAt    DateTime?           @map("cancelled_at") @db.Timestamptz(3)
+  cancelReason   String?             @map("cancel_reason") @db.VarChar(500)
+  resolution     TransferResolution?
+  resolvedById   String?             @map("resolved_by_id") @db.Uuid
+  resolvedAt     DateTime?           @map("resolved_at") @db.Timestamptz(3)
+  resolutionNote String?             @map("resolution_note") @db.VarChar(500)
+  updatedAt      DateTime            @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  fromLocation Location            @relation("TransferFrom", fields: [fromLocationId], references: [id], onDelete: Restrict)
+  toLocation   Location            @relation("TransferTo", fields: [toLocationId], references: [id], onDelete: Restrict)
+  lines        StockTransferLine[]
+
+  @@index([status, updatedAt(sort: Desc)])
+  @@index([fromLocationId, updatedAt(sort: Desc)])
+  @@index([toLocationId, updatedAt(sort: Desc)])
+  @@map("stock_transfers")
+}
+
+model StockTransferLine {
+  id         String   @id @default(uuid(7)) @db.Uuid
+  transferId String   @map("transfer_id") @db.Uuid
+  variantId  String   @map("variant_id") @db.Uuid
+  requested  Int
+  /// Set when sent: at most what was asked for.
+  dispatched Int?
+  /// Set when received: at most what was sent.
+  received   Int?
+  /// The average cost when sent, to value goods on the way.
+  unitCost   Decimal? @map("unit_cost") @db.Decimal(18, 4)
+
+  transfer StockTransfer  @relation(fields: [transferId], references: [id], onDelete: Restrict)
+  variant  ProductVariant @relation(fields: [variantId], references: [id], onDelete: Restrict)
+
+  @@unique([transferId, variantId])
+  @@index([variantId])
+  @@map("stock_transfer_lines")
+}
+
+enum ShiftStatus {
+  OPEN
+  CLOSED
+
+  @@map("shift_status")
+}
+
+enum CashMovementKind {
+  IN
+  OUT
+
+  @@map("cash_movement_kind")
+}
+
+enum SalePaymentMethod {
+  CASH
+  CARD
+  BKASH
+  NAGAD
+  ROCKET
+  BANK
+  /// On the customer's account: owed, not paid.
+  CREDIT
+  /// An exchange slip: goods brought back pay for other goods.
+  EXCHANGE
+
+  @@map("sale_payment_method")
+}
+
+/// One person's time at a store's counter, from counting the cash in to
+/// counting it out.
+model RegisterSession {
+  id           String      @id @default(uuid(7)) @db.Uuid
+  /// SH-00001, given by the software.
+  number       String      @unique @db.VarChar(20)
+  locationId   String      @map("location_id") @db.Uuid
+  status       ShiftStatus @default(OPEN)
+  openedById   String      @map("opened_by_id") @db.Uuid
+  openedAt     DateTime    @default(now()) @map("opened_at") @db.Timestamptz(3)
+  openingCash  Decimal     @map("opening_cash") @db.Decimal(14, 2)
+  closedById   String?     @map("closed_by_id") @db.Uuid
+  closedAt     DateTime?   @map("closed_at") @db.Timestamptz(3)
+  /// Worked out at closing and kept, so a later change cannot alter it.
+  expectedCash Decimal?    @map("expected_cash") @db.Decimal(14, 2)
+  countedCash  Decimal?    @map("counted_cash") @db.Decimal(14, 2)
+  closeNote    String?     @map("close_note") @db.VarChar(500)
+
+  location    Location               @relation(fields: [locationId], references: [id], onDelete: Restrict)
+  movements   RegisterCashMovement[]
+  sales       Sale[]
+  collections CustomerPayment[]
+  refunds     SaleReturn[]
+
+  @@index([locationId, openedAt(sort: Desc)])
+  @@index([openedById, openedAt(sort: Desc)])
+  @@map("register_sessions")
+}
+
+/// Cash put into or taken out of the drawer during a shift, with why.
+model RegisterCashMovement {
+  id          String           @id @default(uuid(7)) @db.Uuid
+  sessionId   String           @map("session_id") @db.Uuid
+  kind        CashMovementKind
+  amount      Decimal          @db.Decimal(14, 2)
+  reason      String           @db.VarChar(200)
+  createdById String           @map("created_by_id") @db.Uuid
+  createdAt   DateTime         @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  session RegisterSession @relation(fields: [sessionId], references: [id], onDelete: Restrict)
+
+  @@index([sessionId])
+  @@map("register_cash_movements")
+}
+
+model Sale {
+  id               String         @id @default(uuid(7)) @db.Uuid
+  /// INV-00001, given by the software.
+  number           String         @unique @db.VarChar(20)
+  locationId       String         @map("location_id") @db.Uuid
+  sessionId        String         @map("session_id") @db.Uuid
+  cashierId        String         @map("cashier_id") @db.Uuid
+  /// Sent by the POS screen; a repeated request finds the sale already made.
+  idempotencyKey   String         @map("idempotency_key") @db.Uuid
+  /// The manager who approved a discount beyond the seller's limit.
+  approvedById     String?        @map("approved_by_id") @db.Uuid
+  /// Who bought it, when known; needed for anything sold on credit.
+  customerId       String?        @map("customer_id") @db.Uuid
+  /// Wholesale when the customer is a wholesale customer.
+  priceList        PriceList      @default(RETAIL) @map("price_list")
+  status           DocumentStatus @default(POSTED)
+  gross            Decimal        @db.Decimal(14, 2)
+  /// Taken off by promotions, which are not the seller's discount.
+  promoDiscount    Decimal        @default(0) @map("promo_discount") @db.Decimal(14, 2)
+  lineDiscount     Decimal        @map("line_discount") @db.Decimal(14, 2)
+  billDiscount     Decimal        @map("bill_discount") @db.Decimal(14, 2)
+  total            Decimal        @db.Decimal(14, 2)
+  cashTendered     Decimal?       @map("cash_tendered") @db.Decimal(14, 2)
+  change           Decimal        @default(0) @db.Decimal(14, 2)
+  note             String?        @db.VarChar(500)
+  createdAt        DateTime       @default(now()) @map("created_at") @db.Timestamptz(3)
+  voidedById       String?        @map("voided_by_id") @db.Uuid
+  voidedAt         DateTime?      @map("voided_at") @db.Timestamptz(3)
+  voidReason       String?        @map("void_reason") @db.VarChar(500)
+  /// The manager whose PIN allowed the void, when the person voiding could not alone.
+  voidApprovedById String?        @map("void_approved_by_id") @db.Uuid
+
+  location Location              @relation(fields: [locationId], references: [id], onDelete: Restrict)
+  session  RegisterSession       @relation(fields: [sessionId], references: [id], onDelete: Restrict)
+  customer Customer?             @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  sms      SmsMessage[]
+  lines    SaleLine[]
+  payments SalePayment[]
+  ledger   CustomerLedgerEntry[]
+  returns  SaleReturn[]
+
+  @@unique([cashierId, idempotencyKey])
+  @@index([locationId, createdAt(sort: Desc)])
+  @@index([sessionId])
+  @@index([createdAt(sort: Desc)])
+  @@index([customerId, createdAt(sort: Desc)])
+  @@map("sales")
+}
+
+model SaleLine {
+  id            String   @id @default(uuid(7)) @db.Uuid
+  saleId        String   @map("sale_id") @db.Uuid
+  variantId     String   @map("variant_id") @db.Uuid
+  quantity      Int
+  /// What one unit was sold at: the list price, or a price typed by hand.
+  unitPrice     Decimal  @map("unit_price") @db.Decimal(14, 2)
+  /// The price list's price for this quantity when sold.
+  listPrice     Decimal  @map("list_price") @db.Decimal(14, 2)
+  /// Taka off this line in total.
+  discount      Decimal  @db.Decimal(14, 2)
+  /// Taken off by the promotion below, before the seller's discount.
+  promoDiscount Decimal  @default(0) @map("promo_discount") @db.Decimal(14, 2)
+  promotionId   String?  @map("promotion_id") @db.Uuid
+  total         Decimal  @db.Decimal(14, 2)
+  /// The average cost when sold, for profit; `null` while unknown.
+  unitCost      Decimal? @map("unit_cost") @db.Decimal(18, 4)
+
+  sale      Sale             @relation(fields: [saleId], references: [id], onDelete: Restrict)
+  variant   ProductVariant   @relation(fields: [variantId], references: [id], onDelete: Restrict)
+  promotion Promotion?       @relation(fields: [promotionId], references: [id], onDelete: Restrict)
+  returned  SaleReturnLine[]
+
+  @@unique([saleId, variantId])
+  @@index([variantId])
+  @@map("sale_lines")
+}
+
+model SalePayment {
+  id        String            @id @default(uuid(7)) @db.Uuid
+  saleId    String            @map("sale_id") @db.Uuid
+  method    SalePaymentMethod
+  amount    Decimal           @db.Decimal(14, 2)
+  reference String?           @db.VarChar(60)
+  /// For an exchange slip: the return whose value pays.
+  returnId  String?           @map("return_id") @db.Uuid
+
+  sale   Sale        @relation(fields: [saleId], references: [id], onDelete: Restrict)
+  return SaleReturn? @relation(fields: [returnId], references: [id], onDelete: Restrict)
+
+  @@index([saleId])
+  @@index([returnId])
+  @@map("sale_payments")
+}
+
+/// Goods brought back from a sale. Their worth goes off what the customer
+/// owes, back to them as money, or onto an exchange slip for other goods.
+/// Never changed afterwards.
+model SaleReturn {
+  id             String             @id @default(uuid(7)) @db.Uuid
+  /// RET-00001, given by the software.
+  number         String             @unique @db.VarChar(20)
+  saleId         String             @map("sale_id") @db.Uuid
+  /// Where the goods came back: any store.
+  locationId     String             @map("location_id") @db.Uuid
+  /// The shift whose drawer paid cash back; `null` when no cash went out.
+  sessionId      String?            @map("session_id") @db.Uuid
+  customerId     String?            @map("customer_id") @db.Uuid
+  value          Decimal            @db.Decimal(14, 2)
+  toAccount      Decimal            @map("to_account") @db.Decimal(14, 2)
+  refund         Decimal            @db.Decimal(14, 2)
+  refundMethod   SalePaymentMethod? @map("refund_method")
+  refundRef      String?            @map("refund_ref") @db.VarChar(60)
+  exchange       Decimal            @db.Decimal(14, 2)
+  late           Boolean            @default(false)
+  reason         String?            @db.VarChar(500)
+  approvedById   String?            @map("approved_by_id") @db.Uuid
+  createdById    String             @map("created_by_id") @db.Uuid
+  /// Made once per return by the screen: sent twice, it is recorded once.
+  idempotencyKey String             @map("idempotency_key") @db.Uuid
+  createdAt      DateTime           @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  sale     Sale                  @relation(fields: [saleId], references: [id], onDelete: Restrict)
+  location Location              @relation(fields: [locationId], references: [id], onDelete: Restrict)
+  session  RegisterSession?      @relation(fields: [sessionId], references: [id], onDelete: Restrict)
+  customer Customer?             @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  lines    SaleReturnLine[]
+  spentOn  SalePayment[]
+  ledger   CustomerLedgerEntry[]
+
+  @@unique([createdById, idempotencyKey])
+  @@index([saleId])
+  @@index([sessionId])
+  @@index([locationId, createdAt(sort: Desc)])
+  @@map("sale_returns")
+}
+
+model SaleReturnLine {
+  id         String  @id @default(uuid(7)) @db.Uuid
+  returnId   String  @map("return_id") @db.Uuid
+  saleLineId String  @map("sale_line_id") @db.Uuid
+  variantId  String  @map("variant_id") @db.Uuid
+  quantity   Int
+  value      Decimal @db.Decimal(14, 2)
+
+  return   SaleReturn     @relation(fields: [returnId], references: [id], onDelete: Restrict)
+  saleLine SaleLine       @relation(fields: [saleLineId], references: [id], onDelete: Restrict)
+  variant  ProductVariant @relation(fields: [variantId], references: [id], onDelete: Restrict)
+
+  @@unique([returnId, saleLineId])
+  @@index([saleLineId])
+  @@map("sale_return_lines")
+}
+
+/// A share off for a while: on one product, one category (with its
+/// sub-categories) or everything, at one store or all of them.
+model Promotion {
+  id          String    @id @default(uuid(7)) @db.Uuid
+  name        String    @db.VarChar(80)
+  /// Per cent off the retail price.
+  percent     Decimal   @db.Decimal(5, 2)
+  /// First and last day, in the shop's own time, both included.
+  startsOn    DateTime  @map("starts_on") @db.Date
+  endsOn      DateTime  @map("ends_on") @db.Date
+  productId   String?   @map("product_id") @db.Uuid
+  categoryId  String?   @map("category_id") @db.Uuid
+  /// `null`: every store.
+  locationId  String?   @map("location_id") @db.Uuid
+  /// Ended early by hand.
+  endedAt     DateTime? @map("ended_at") @db.Timestamptz(3)
+  createdById String    @map("created_by_id") @db.Uuid
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  product   Product?   @relation(fields: [productId], references: [id], onDelete: Restrict)
+  category  Category?  @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  location  Location?  @relation(fields: [locationId], references: [id], onDelete: Restrict)
+  saleLines SaleLine[]
+
+  @@index([startsOn, endsOn])
+  @@map("promotions")
+}
+
+enum PriceList {
+  RETAIL
+  WHOLESALE
+
+  @@map("price_list")
+}
+
+/// A wholesale quantity step: from `minQuantity` pieces, `price` each.
+model PriceTier {
+  id          String   @id @default(uuid(7)) @db.Uuid
+  variantId   String   @map("variant_id") @db.Uuid
+  minQuantity Int      @map("min_quantity")
+  price       Decimal  @db.Decimal(14, 2)
+  createdById String   @map("created_by_id") @db.Uuid
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  variant ProductVariant @relation(fields: [variantId], references: [id], onDelete: Restrict)
+
+  @@unique([variantId, minQuantity])
+  @@map("price_tiers")
+}
+
+enum CustomerKind {
+  RETAIL
+  WHOLESALE
+
+  @@map("customer_kind")
+}
+
+enum CustomerEntryKind {
+  /// What they owed before this software, from the paper books.
+  OPENING
+  /// The part of a sale left on their account.
+  SALE
+  /// Money they paid toward what they owe.
+  PAYMENT
+  /// Goods brought back, taken off what they owe.
+  RETURN
+  /// A sale voided: the part left on their account comes off.
+  SALE_VOID
+  /// A payment voided: what it paid off is owed again.
+  PAYMENT_VOID
+  /// Two records of the same customer made one: the balance moves across.
+  MERGE
+
+  @@map("customer_entry_kind")
+}
+
+/// Someone who buys: needed for credit, kept for their history.
+model Customer {
+  id             String       @id @default(uuid(7)) @db.Uuid
+  /// CUS-00001, given by the software.
+  code           String       @unique @db.VarChar(20)
+  name           String       @db.VarChar(80)
+  /// The phone number, encrypted (AES-256-GCM); never stored in the clear.
+  phoneEncrypted String       @map("phone_encrypted")
+  /// HMAC of the normalised number: finds a customer by their full number.
+  phoneHash      String       @unique @map("phone_hash") @db.VarChar(64)
+  /// The last four digits, to find someone by the end of their number.
+  phoneLast4     String       @map("phone_last4") @db.VarChar(4)
+  address        String?      @db.VarChar(200)
+  note           String?      @db.VarChar(500)
+  kind           CustomerKind @default(RETAIL)
+  /// The most they may owe; `null`: no limit. Selling past it needs approval.
+  creditLimit    Decimal?     @map("credit_limit") @db.Decimal(14, 2)
+  /// Days they have to pay for what they buy on credit; `null`: not set.
+  creditDays     Int?         @map("credit_days")
+  isActive       Boolean      @default(true) @map("is_active")
+  /// Set when this record was a duplicate merged into another.
+  mergedIntoId   String?      @map("merged_into_id") @db.Uuid
+  mergedAt       DateTime?    @map("merged_at") @db.Timestamptz(3)
+  createdById    String       @map("created_by_id") @db.Uuid
+  createdAt      DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime     @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  sales        Sale[]
+  ledger       CustomerLedgerEntry[]
+  mergeEntries CustomerLedgerEntry[] @relation("MergeEntries")
+  payments     CustomerPayment[]
+  sms          SmsMessage[]
+  returns      SaleReturn[]
+  mergedInto   Customer?             @relation("CustomerMerge", fields: [mergedIntoId], references: [id], onDelete: Restrict)
+  mergedFrom   Customer[]            @relation("CustomerMerge")
+
+  @@index([name])
+  @@index([phoneLast4])
+  @@map("customers")
+}
+
+/// What a customer owes, entry by entry. Never changed or deleted.
+model CustomerLedgerEntry {
+  id              String            @id @default(uuid(7)) @db.Uuid
+  customerId      String            @map("customer_id") @db.Uuid
+  kind            CustomerEntryKind
+  /// Positive: they owe more. Negative: they owe less.
+  amount          Decimal           @db.Decimal(14, 2)
+  saleId          String?           @map("sale_id") @db.Uuid
+  paymentId       String?           @map("payment_id") @db.Uuid
+  returnId        String?           @map("return_id") @db.Uuid
+  /// For a merge: the other record of the same customer.
+  otherCustomerId String?           @map("other_customer_id") @db.Uuid
+  locationId      String?           @map("location_id") @db.Uuid
+  note            String?           @db.VarChar(500)
+  createdById     String            @map("created_by_id") @db.Uuid
+  createdAt       DateTime          @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  customer Customer         @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  sale     Sale?            @relation(fields: [saleId], references: [id], onDelete: Restrict)
+  payment  CustomerPayment? @relation(fields: [paymentId], references: [id], onDelete: Restrict)
+  return   SaleReturn?      @relation(fields: [returnId], references: [id], onDelete: Restrict)
+  other    Customer?        @relation("MergeEntries", fields: [otherCustomerId], references: [id], onDelete: Restrict)
+
+  @@index([customerId, createdAt])
+  @@index([saleId])
+  @@index([paymentId])
+  @@index([returnId])
+  @@map("customer_ledger_entries")
+}
+
+/// Money a customer paid toward what they owe.
+model CustomerPayment {
+  id             String            @id @default(uuid(7)) @db.Uuid
+  /// CPY-00001, given by the software.
+  number         String            @unique @db.VarChar(20)
+  customerId     String            @map("customer_id") @db.Uuid
+  locationId     String            @map("location_id") @db.Uuid
+  /// The shift whose drawer took the cash; `null` for other methods.
+  sessionId      String?           @map("session_id") @db.Uuid
+  method         SalePaymentMethod
+  amount         Decimal           @db.Decimal(14, 2)
+  reference      String?           @db.VarChar(60)
+  note           String?           @db.VarChar(500)
+  receivedById   String            @map("received_by_id") @db.Uuid
+  /// Made once per payment by the screen: sent twice, it is recorded once.
+  idempotencyKey String            @map("idempotency_key") @db.Uuid
+  createdAt      DateTime          @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  customer Customer              @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  location Location              @relation(fields: [locationId], references: [id], onDelete: Restrict)
+  session  RegisterSession?      @relation(fields: [sessionId], references: [id], onDelete: Restrict)
+  ledger   CustomerLedgerEntry[]
+  sms      SmsMessage[]
+  void     CustomerPaymentVoid?
+
+  @@unique([receivedById, idempotencyKey])
+  @@index([customerId, createdAt(sort: Desc)])
+  @@index([sessionId])
+  @@index([locationId, createdAt(sort: Desc)])
+  @@map("customer_payments")
+}
+
+/// A customer's payment taken back by mistake. The payment itself is never
+/// changed; this record says it no longer counts.
+model CustomerPaymentVoid {
+  id         String   @id @default(uuid(7)) @db.Uuid
+  paymentId  String   @unique @map("payment_id") @db.Uuid
+  reason     String   @db.VarChar(500)
+  voidedById String   @map("voided_by_id") @db.Uuid
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  payment CustomerPayment @relation(fields: [paymentId], references: [id], onDelete: Restrict)
+
+  @@map("customer_payment_voids")
+}
+
+/// An SMS gateway's API key, one row per gateway, so switching back keeps the old key.
+model SmsGateway {
+  /// bulksmsbd, smsgat, alpha or automas.
+  provider        String   @id @db.VarChar(20)
+  /// The API key, encrypted (AES-256-GCM); never sent to a browser.
+  apiKeyEncrypted String   @map("api_key_encrypted")
+  /// The key's last four characters, to tell which one is saved.
+  keyHint         String   @map("key_hint") @db.VarChar(4)
+  connectedById   String   @map("connected_by_id") @db.Uuid
+  connectedAt     DateTime @default(now()) @map("connected_at") @db.Timestamptz(3)
+
+  @@map("sms_gateways")
+}
+
+/// The text sent for one event, as the business wrote it.
+model SmsTemplate {
+  /// sale, credit_sale, payment or reminder.
+  event       String   @id @db.VarChar(20)
+  enabled     Boolean
+  body        String   @db.VarChar(480)
+  updatedById String   @map("updated_by_id") @db.Uuid
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@map("sms_templates")
+}
+
+/// Every SMS the software sent or tried to send, with what the gateway said.
+model SmsMessage {
+  id               String    @id @default(uuid(7)) @db.Uuid
+  event            String    @db.VarChar(20)
+  /// The number, encrypted like a customer's.
+  phoneEncrypted   String    @map("phone_encrypted")
+  phoneLast4       String    @map("phone_last4") @db.VarChar(4)
+  body             String    @db.VarChar(480)
+  segments         Int
+  encoding         String    @db.VarChar(8)
+  /// QUEUED, RETRY, SENT, DELIVERED, FAILED, SKIPPED, VALIDATED or LOGGED.
+  status           String    @db.VarChar(12)
+  provider         String?   @db.VarChar(20)
+  senderId         String?   @map("sender_id") @db.VarChar(16)
+  testMode         Boolean   @default(false) @map("test_mode")
+  gatewayMessageId String?   @map("gateway_message_id") @db.VarChar(100)
+  gatewayResponse  String?   @map("gateway_response") @db.VarChar(2000)
+  error            String?   @db.VarChar(500)
+  attempts         Int       @default(0)
+  customerId       String?   @map("customer_id") @db.Uuid
+  saleId           String?   @map("sale_id") @db.Uuid
+  paymentId        String?   @map("payment_id") @db.Uuid
+  /// Who sent it by hand; `null` for one the software sent on its own.
+  createdById      String?   @map("created_by_id") @db.Uuid
+  createdAt        DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt        DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+  sentAt           DateTime? @map("sent_at") @db.Timestamptz(3)
+  deliveredAt      DateTime? @map("delivered_at") @db.Timestamptz(3)
+
+  customer Customer?        @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  sale     Sale?            @relation(fields: [saleId], references: [id], onDelete: Restrict)
+  payment  CustomerPayment? @relation(fields: [paymentId], references: [id], onDelete: Restrict)
+
+  @@index([createdAt(sort: Desc)])
+  @@index([customerId, createdAt(sort: Desc)])
+  @@index([status, createdAt])
+  @@index([saleId])
+  @@index([paymentId])
+  @@map("sms_messages")
+}

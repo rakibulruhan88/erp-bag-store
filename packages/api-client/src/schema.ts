@@ -4,6 +4,743 @@
  */
 
 export interface paths {
+    "/api/v1/audit-logs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Who did what, newest first */
+        get: operations["listAuditLogs"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/audit-logs/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The audit trail as a CSV file */
+        get: operations["exportAuditLogs"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/sign-in": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Sign in with a username and password */
+        post: operations["signIn"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/sign-out": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** End the session of this browser */
+        post: operations["signOut"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The signed-in user, with roles and permissions */
+        get: operations["getMe"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/password": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Change your own password */
+        post: operations["changePassword"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/preferences": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Change your own language */
+        patch: operations["updatePreferences"];
+        trace?: never;
+    };
+    "/api/v1/auth/mfa": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Your two-factor sign-in status */
+        get: operations["getMfaStatus"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/mfa/enroll": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Start setting up an authenticator app */
+        post: operations["enrollMfa"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/mfa/replace": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Move two-factor sign-in to a new phone */
+        post: operations["replaceMfa"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/mfa/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Finish setting up the authenticator app */
+        post: operations["confirmMfa"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/mfa/verify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Finish signing in with a code */
+        post: operations["verifyMfa"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/mfa/recovery-codes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Make new recovery codes */
+        post: operations["regenerateRecoveryCodes"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/mfa/disable": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Turn two-factor sign-in off */
+        post: operations["disableMfa"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/sessions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Where you are signed in */
+        get: operations["listSessions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/sessions/revoke-others": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Sign out everywhere else */
+        post: operations["revokeOtherSessions"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/sessions/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Sign out one of your sessions */
+        delete: operations["revokeSession"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/catalog/categories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Every category and sub-category */
+        get: operations["listCategories"];
+        put?: never;
+        /** Add a category */
+        post: operations["createCategory"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/catalog/categories/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One category */
+        get: operations["getCategory"];
+        /** Rename, move or switch off a category */
+        put: operations["updateCategory"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/catalog/categories/{id}/products": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Put products in a category; each leaves the one it was in */
+        put: operations["moveProductsToCategory"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/catalog/brands": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Every brand */
+        get: operations["listBrands"];
+        put?: never;
+        /** Add a brand */
+        post: operations["createBrand"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/catalog/brands/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Rename or switch off a brand */
+        put: operations["updateBrand"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/catalog/attributes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Every colour, size and material */
+        get: operations["listAttributes"];
+        put?: never;
+        /** Add a colour, size or material */
+        post: operations["createAttribute"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/catalog/attributes/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Rename or switch off an option */
+        put: operations["updateAttribute"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/catalog/products": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Products, a page at a time */
+        get: operations["listProducts"];
+        put?: never;
+        /** Create a product with its variants */
+        post: operations["createProduct"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/catalog/products/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One product with every variant */
+        get: operations["getProduct"];
+        /** Change how a product is described */
+        put: operations["updateProduct"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/catalog/products/{id}/page": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Save a product as its edit page shows it: details, media and variants, all or nothing */
+        put: operations["saveProduct"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/catalog/products/{id}/prices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Set the selling prices of several variants of a product together */
+        put: operations["changeProductPrices"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/catalog/products/{id}/media": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Set a product's pictures and videos, in display order */
+        put: operations["setProductMedia"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/catalog/products/{id}/variants": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add a variant to a product */
+        post: operations["addVariant"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/catalog/variants/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Find sellable items by scan or text */
+        get: operations["searchVariants"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/catalog/variants/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Change a variant's options or barcode */
+        put: operations["updateVariant"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/catalog/variants/{id}/prices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Set the selling prices of a variant */
+        put: operations["changePrices"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/catalog/variants/{id}/min-price": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Set a variant's lowest selling price */
+        put: operations["setMinPrice"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/catalog/products/{id}/tiers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Replace the wholesale quantity prices of a product's variants */
+        put: operations["setPriceTiers"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/catalog/variants/{id}/price-history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Every price a variant has had */
+        get: operations["getPriceHistory"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/catalog/import/template": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The example import file */
+        get: operations["getImportTemplate"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/catalog/import/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Check an import file; nothing is saved */
+        post: operations["previewImport"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/catalog/import": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Create the products in an import file */
+        post: operations["importProducts"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/catalog/import/update/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Check a sheet of price and barcode changes; nothing is saved */
+        post: operations["previewProductUpdate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/catalog/import/update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Change prices and barcodes of existing variants from a sheet */
+        post: operations["updateProducts"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/catalog/export/catalogue": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Every variant, as an editable sheet */
+        get: operations["exportCatalogue"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/catalog/export/price-list": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What is on sale, and its prices */
+        get: operations["exportPriceList"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/health": {
         parameters: {
             query?: never;
@@ -15,6 +752,2056 @@ export interface paths {
         get: operations["getHealth"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventory/levels": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Stock of each item at every location */
+        get: operations["listStockLevels"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventory/value": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What stock is worth, at cost and retail */
+        get: operations["getStockValue"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventory/quantities": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** How many of some variants are at one location */
+        get: operations["getStockQuantities"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventory/products/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A product's stock, by variant and location */
+        get: operations["getProductStock"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventory/movements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The stock ledger, newest first */
+        get: operations["listStockMovements"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventory/levels/{locationId}/{variantId}/reorder-level": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Set when an item counts as low on stock */
+        put: operations["setReorderLevel"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventory/adjustments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Stock adjustments, newest first */
+        get: operations["listAdjustments"];
+        put?: never;
+        /** Ask for a stock adjustment */
+        post: operations["requestAdjustment"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventory/adjustments/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One stock adjustment */
+        get: operations["getAdjustment"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventory/adjustments/{id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Approve a stock adjustment; stock moves */
+        post: operations["approveAdjustment"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventory/adjustments/{id}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reject a stock adjustment */
+        post: operations["rejectAdjustment"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventory/opening": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Enter the stock a location starts with */
+        post: operations["enterOpeningStock"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventory/reconciliation": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Check every stock level against the ledger */
+        get: operations["reconcileStock"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventory/reconciliation/runs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The latest kept stock checks, newest first */
+        get: operations["listReconciliationRuns"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventory/counts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Stock counts, newest first */
+        get: operations["listStockCounts"];
+        put?: never;
+        /** Start counting a location */
+        post: operations["startStockCount"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventory/counts/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A stock count with its lines */
+        get: operations["getStockCount"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventory/counts/{id}/scan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add to what was counted of an item */
+        post: operations["scanStockCount"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventory/counts/{id}/items/{variantId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Set what was counted of an item */
+        put: operations["setStockCounted"];
+        post?: never;
+        /** Take an item off a count */
+        delete: operations["removeStockCountLine"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventory/counts/{id}/submit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Turn the differences into an adjustment request */
+        post: operations["submitStockCount"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventory/counts/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Abandon an open count */
+        post: operations["cancelStockCount"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventory/sheets/opening": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Every item, to fill in with opening stock */
+        get: operations["getOpeningSheet"];
+        put?: never;
+        /** Enter a filled opening stock sheet */
+        post: operations["enterOpeningSheet"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventory/sheets/count": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Every item, to fill in while counting */
+        get: operations["getCountSheet"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventory/sheets/opening/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Check a filled opening stock sheet; nothing is saved */
+        post: operations["previewOpeningSheet"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventory/sheets/count/{countId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Set what was counted from a filled count sheet */
+        post: operations["importCountSheet"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/locations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The places the business operates from */
+        get: operations["listLocations"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/media": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Uploaded files, newest first */
+        get: operations["listMedia"];
+        put?: never;
+        /** Upload one picture or video */
+        post: operations["uploadMedia"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/media/{id}/file": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The picture or video itself */
+        get: operations["getMediaFile"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/media/{id}/thumbnail": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Small preview of a picture */
+        get: operations["getMediaThumbnail"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/media/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete a file no product shows */
+        delete: operations["deleteMedia"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/suppliers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Suppliers, with what is owed to each */
+        get: operations["listSuppliers"];
+        put?: never;
+        /** Add a supplier */
+        post: operations["createSupplier"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/suppliers/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A supplier */
+        get: operations["getSupplier"];
+        /** Change a supplier's details */
+        put: operations["updateSupplier"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/suppliers/{id}/statement": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A supplier's ledger, newest first */
+        get: operations["getSupplierStatement"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/supplier-payments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Payments to suppliers */
+        get: operations["listSupplierPayments"];
+        put?: never;
+        /** Record a payment to a supplier */
+        post: operations["paySupplier"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/supplier-payments/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A payment to a supplier */
+        get: operations["getSupplierPayment"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/supplier-payments/{id}/void": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Void a payment, with a reason */
+        post: operations["voidSupplierPayment"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/purchase-orders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Purchase orders, newest first */
+        get: operations["listPurchaseOrders"];
+        put?: never;
+        /** Draft or place a purchase order */
+        post: operations["createPurchaseOrder"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/purchase-orders/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A purchase order with its lines */
+        get: operations["getPurchaseOrder"];
+        /** Change a draft order */
+        put: operations["updatePurchaseOrder"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/purchase-orders/{id}/place": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Place a draft order */
+        post: operations["placePurchaseOrder"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/purchase-orders/{id}/close": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Close a partly received order */
+        post: operations["closePurchaseOrder"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/purchase-orders/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cancel an order nothing arrived on */
+        post: operations["cancelPurchaseOrder"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/goods-receipts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Goods received, newest first */
+        get: operations["listGoodsReceipts"];
+        put?: never;
+        /** Receive goods and their bill */
+        post: operations["receiveGoods"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/goods-receipts/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A goods receipt with its lines */
+        get: operations["getGoodsReceipt"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/goods-receipts/{id}/void": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Take goods and their bill back */
+        post: operations["voidGoodsReceipt"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/purchase-returns": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Goods returned to suppliers */
+        get: operations["listPurchaseReturns"];
+        put?: never;
+        /** Send goods back to a supplier */
+        post: operations["returnToSupplier"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/purchase-returns/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A return to a supplier */
+        get: operations["getPurchaseReturn"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/purchase-returns/{id}/void": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Take a return back, with a reason */
+        post: operations["voidPurchaseReturn"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/production-receipts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Finished goods put into stock */
+        get: operations["listProductionReceipts"];
+        put?: never;
+        /** Put finished bags into stock */
+        post: operations["receiveProduction"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/production-receipts/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A production receipt */
+        get: operations["getProductionReceipt"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/production-receipts/{id}/void": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Take finished goods back out */
+        post: operations["voidProductionReceipt"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/restock": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What a place should buy */
+        get: operations["listRestock"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/restock/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What a place should buy, as a sheet */
+        get: operations["exportRestock"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/customers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Customers, with what each owes */
+        get: operations["listCustomers"];
+        put?: never;
+        /** Add a customer */
+        post: operations["createCustomer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/customers/aging": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What customers owe, split by how many days old it is */
+        get: operations["getCustomerAging"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/customers/context": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Where you may take payments, and the shop name for reminders */
+        get: operations["getCustomerContext"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/customers/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A customer */
+        get: operations["getCustomer"];
+        /** Change a customer's details */
+        put: operations["updateCustomer"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/customers/{id}/ledger": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What a customer owes, entry by entry, newest first */
+        get: operations["getCustomerLedger"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/customers/{id}/payments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Take a payment toward what a customer owes */
+        post: operations["collectCustomerPayment"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/customers/payments/{paymentId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A payment from a customer */
+        get: operations["getCustomerPayment"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/customers/payments/{paymentId}/void": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Void a payment taken by mistake */
+        post: operations["voidCustomerPayment"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/customers/{id}/merge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Merge a duplicate record into this customer */
+        post: operations["mergeCustomer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/settings/business": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The business's name and contacts */
+        get: operations["getBusinessProfile"];
+        /** Change the business's details */
+        put: operations["setBusinessProfile"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/settings/sales": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Rules for selling at the counter */
+        get: operations["getSalesSettings"];
+        /** Change the rules for selling */
+        put: operations["setSalesSettings"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sms/setup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** SMS settings and which gateways have a key */
+        get: operations["getSmsSetup"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sms/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Switch SMS on or off, choose the gateway and sender ID */
+        put: operations["saveSmsSettings"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sms/gateways/{provider}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Check a gateway's API key and keep it */
+        put: operations["connectSmsGateway"];
+        post?: never;
+        /** Remove a gateway's API key */
+        delete: operations["disconnectSmsGateway"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sms/gateways/{provider}/balance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The gateway account's balance */
+        get: operations["getSmsBalance"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sms/templates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The text sent for each event */
+        get: operations["listSmsTemplates"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sms/templates/{event}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Change the text for one event */
+        put: operations["saveSmsTemplate"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sms/test": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Send a test SMS now */
+        post: operations["sendTestSms"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sms/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Every SMS, newest first */
+        get: operations["listSmsMessages"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sms/messages/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One SMS and what the gateway said */
+        get: operations["getSmsMessage"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sms/messages/{id}/resend": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Send the same text again */
+        post: operations["resendSms"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/customers/{id}/reminder": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The reminder SMS this customer would get */
+        get: operations["previewCustomerReminder"];
+        put?: never;
+        /** Send a customer a reminder SMS of what they owe */
+        post: operations["remindCustomer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/stock-transfers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Transfers to or from your places */
+        get: operations["listStockTransfers"];
+        put?: never;
+        /** Ask for goods to move */
+        post: operations["requestStockTransfer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/stock-transfers/action-count": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** How many transfers wait on the signed-in user */
+        get: operations["countTransfersForMe"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/stock-transfers/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A transfer */
+        get: operations["getStockTransfer"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/stock-transfers/{id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Approve a standard transfer */
+        post: operations["approveStockTransfer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/stock-transfers/{id}/dispatch": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Hand the goods over */
+        post: operations["dispatchStockTransfer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/stock-transfers/{id}/receive": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Count the goods in */
+        post: operations["receiveStockTransfer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/stock-transfers/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cancel or decline, with a reason */
+        post: operations["cancelStockTransfer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/stock-transfers/{id}/resolve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Say what became of goods sent but not received */
+        post: operations["resolveTransferDiscrepancy"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sales/day": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One day at your stores: sales, payments and every drawer */
+        get: operations["getDaySummary"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/approval-pin": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Whether you have an approval PIN */
+        get: operations["getApprovalPin"];
+        /** Set your approval PIN */
+        put: operations["setApprovalPin"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pos/context": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What the counter screen needs: stores, shift, discount limit, receipt text */
+        get: operations["getPosContext"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/shifts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Open a shift with the cash counted in */
+        post: operations["openShift"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/shifts/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A shift */
+        get: operations["getShift"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/shifts/{id}/cash": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Put cash into or take it out of the drawer */
+        post: operations["moveShiftCash"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/shifts/{id}/close": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Close a shift with the cash counted out */
+        post: operations["closeShift"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sales": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Sales at your stores */
+        get: operations["listSales"];
+        put?: never;
+        /** Record a sale at the counter */
+        post: operations["createSale"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sales/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A sale */
+        get: operations["getSale"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sales/{id}/void": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Void a sale made by mistake */
+        post: operations["voidSale"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sale-returns": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Take goods back from a sale */
+        post: operations["createSaleReturn"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sale-returns/slip": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** An exchange slip by its number */
+        get: operations["findExchangeSlip"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sale-returns/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A return */
+        get: operations["getSaleReturn"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/promotions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Promotions, running and past */
+        get: operations["listPromotions"];
+        put?: never;
+        /** Start a promotion */
+        post: operations["createPromotion"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/promotions/{id}/end": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** End a promotion now */
+        post: operations["endPromotion"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/opening-balances/customers/template": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The sheet to fill in with customers and their opening balances */
+        get: operations["getCustomerBalancesSheet"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/opening-balances/customers/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Check a filled customers sheet; nothing is saved */
+        post: operations["previewCustomerBalances"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/opening-balances/customers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add every customer in a filled sheet, with their opening balances */
+        post: operations["enterCustomerBalances"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/opening-balances/suppliers/template": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The sheet to fill in with suppliers and their opening balances */
+        get: operations["getSupplierBalancesSheet"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/opening-balances/suppliers/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Check a filled suppliers sheet; nothing is saved */
+        post: operations["previewSupplierBalances"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/opening-balances/suppliers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add every supplier in a filled sheet, with their opening balances */
+        post: operations["enterSupplierBalances"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/transfers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Spreadsheets imported and exported */
+        get: operations["listTransfers"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reports/sales": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Sales for a period, compared with the period before, broken down several ways */
+        get: operations["getSalesReport"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reports/stock": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Stock on hand, what moved and why, transfers, and what is running low */
+        get: operations["getStockReport"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reports/purchases": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Bills received, returns and payments, and what is owed to each supplier */
+        get: operations["getPurchaseReport"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reports/cash": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Cash in the drawers, day by day: taken, paid out, expected and counted */
+        get: operations["getCashReport"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reports/sales/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The sales report as Excel */
+        get: operations["exportSalesReport"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/roles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Every role and what it allows */
+        get: operations["listRoles"];
+        put?: never;
+        /** Create a custom role */
+        post: operations["createRole"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/roles/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Change a custom role */
+        put: operations["updateRole"];
+        post?: never;
+        /** Delete a custom role nobody holds */
+        delete: operations["deleteRole"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/roles/{id}/discount-limit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Change how much discount a role's holders may give */
+        put: operations["setRoleDiscountLimit"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/users": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Users you are allowed to see */
+        get: operations["listUsers"];
+        put?: never;
+        /** Create a user with a one-time password */
+        post: operations["createUser"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/users/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One user */
+        get: operations["getUser"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Change a user's name, phone or language */
+        patch: operations["updateUser"];
+        trace?: never;
+    };
+    "/api/v1/users/{id}/roles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Replace a user's roles */
+        put: operations["setUserRoles"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/users/{id}/deactivate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Stop a user from signing in */
+        post: operations["deactivateUser"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/users/{id}/activate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Let a deactivated user sign in again */
+        post: operations["activateUser"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/users/{id}/reset-password": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Give a user a new one-time password */
+        post: operations["resetUserPassword"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/users/{id}/reset-mfa": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Remove a user's two-step sign-in */
+        post: operations["resetUserMfa"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/users/{id}/unlock": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Lift the lock after wrong passwords */
+        post: operations["unlockUser"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/users/{id}/revoke-sessions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Sign a user out everywhere */
+        post: operations["revokeUserSessions"];
         delete?: never;
         options?: never;
         head?: never;
@@ -33,6 +2820,2310 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    listAuditLogs: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+                action?: string;
+                actorUserId?: string;
+                from?: string;
+                to?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: {
+                            /** Format: uuid */
+                            id: string;
+                            occurredAt: string;
+                            action: string;
+                            actor: {
+                                /** Format: uuid */
+                                id: string;
+                                username: string;
+                                fullName: string;
+                            } | null;
+                            entityType: string | null;
+                            entityId: string | null;
+                            before: unknown;
+                            after: unknown;
+                            ip: string | null;
+                            userAgent: string | null;
+                            requestId: string | null;
+                        }[];
+                        meta: {
+                            page: number;
+                            pageSize: number;
+                            totalItems: number;
+                            totalPages: number;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    exportAuditLogs: {
+        parameters: {
+            query?: {
+                action?: string;
+                actorUserId?: string;
+                from?: string;
+                to?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description A CSV file, UTF-8 with a byte-order mark. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    signIn: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    username: string;
+                    password: string;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {string} */
+                        status: "signed_in";
+                        user: {
+                            id: string;
+                            username: string;
+                            fullName: string;
+                            /** @enum {string} */
+                            locale: "bn" | "en";
+                            mustChangePassword: boolean;
+                            mfa: {
+                                required: boolean;
+                                enrolled: boolean;
+                                verified: boolean;
+                            };
+                            grants: {
+                                role: {
+                                    key: string;
+                                    name: string;
+                                };
+                                location: {
+                                    id: string;
+                                    code: string;
+                                    name: string;
+                                } | null;
+                                permissions: ("user.view" | "user.manage" | "role.manage" | "session.manage" | "audit.view" | "system.view" | "catalog.view" | "catalog.manage" | "price.update" | "cost.view" | "stock.view" | "stock.adjust" | "stock.approve" | "stock.opening" | "settings.manage" | "purchase.view" | "purchase.order" | "purchase.receive" | "purchase.void" | "supplier.pay" | "production.receive" | "transfer.view" | "transfer.request" | "transfer.approve" | "transfer.send" | "transfer.receive" | "sale.create" | "sale.view" | "discount.give" | "promotion.manage" | "customer.view" | "customer.manage" | "credit.give" | "customer.collect" | "sale.return" | "sale.return_late" | "sale.void" | "customer.payment_void" | "customer.merge" | "sale.price_override" | "credit.limit" | "credit.over_limit" | "sms.manage")[];
+                            }[];
+                        };
+                    } | {
+                        /** @enum {string} */
+                        status: "mfa_required";
+                    };
+                };
+            };
+        };
+    };
+    signOut: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    getMe: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        id: string;
+                        username: string;
+                        fullName: string;
+                        /** @enum {string} */
+                        locale: "bn" | "en";
+                        mustChangePassword: boolean;
+                        mfa: {
+                            required: boolean;
+                            enrolled: boolean;
+                            verified: boolean;
+                        };
+                        grants: {
+                            role: {
+                                key: string;
+                                name: string;
+                            };
+                            location: {
+                                id: string;
+                                code: string;
+                                name: string;
+                            } | null;
+                            permissions: ("user.view" | "user.manage" | "role.manage" | "session.manage" | "audit.view" | "system.view" | "catalog.view" | "catalog.manage" | "price.update" | "cost.view" | "stock.view" | "stock.adjust" | "stock.approve" | "stock.opening" | "settings.manage" | "purchase.view" | "purchase.order" | "purchase.receive" | "purchase.void" | "supplier.pay" | "production.receive" | "transfer.view" | "transfer.request" | "transfer.approve" | "transfer.send" | "transfer.receive" | "sale.create" | "sale.view" | "discount.give" | "promotion.manage" | "customer.view" | "customer.manage" | "credit.give" | "customer.collect" | "sale.return" | "sale.return_late" | "sale.void" | "customer.payment_void" | "customer.merge" | "sale.price_override" | "credit.limit" | "credit.over_limit" | "sms.manage")[];
+                        }[];
+                    };
+                };
+            };
+        };
+    };
+    changePassword: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    currentPassword: string;
+                    newPassword: string;
+                };
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    updatePreferences: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @enum {string} */
+                    locale: "bn" | "en";
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        id: string;
+                        username: string;
+                        fullName: string;
+                        /** @enum {string} */
+                        locale: "bn" | "en";
+                        mustChangePassword: boolean;
+                        mfa: {
+                            required: boolean;
+                            enrolled: boolean;
+                            verified: boolean;
+                        };
+                        grants: {
+                            role: {
+                                key: string;
+                                name: string;
+                            };
+                            location: {
+                                id: string;
+                                code: string;
+                                name: string;
+                            } | null;
+                            permissions: ("user.view" | "user.manage" | "role.manage" | "session.manage" | "audit.view" | "system.view" | "catalog.view" | "catalog.manage" | "price.update" | "cost.view" | "stock.view" | "stock.adjust" | "stock.approve" | "stock.opening" | "settings.manage" | "purchase.view" | "purchase.order" | "purchase.receive" | "purchase.void" | "supplier.pay" | "production.receive" | "transfer.view" | "transfer.request" | "transfer.approve" | "transfer.send" | "transfer.receive" | "sale.create" | "sale.view" | "discount.give" | "promotion.manage" | "customer.view" | "customer.manage" | "credit.give" | "customer.collect" | "sale.return" | "sale.return_late" | "sale.void" | "customer.payment_void" | "customer.merge" | "sale.price_override" | "credit.limit" | "credit.over_limit" | "sms.manage")[];
+                        }[];
+                    };
+                };
+            };
+        };
+    };
+    getMfaStatus: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        required: boolean;
+                        enrolled: boolean;
+                        recoveryCodesLeft: number;
+                    };
+                };
+            };
+        };
+    };
+    enrollMfa: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        secret: string;
+                        uri: string;
+                    };
+                };
+            };
+        };
+    };
+    replaceMfa: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        secret: string;
+                        uri: string;
+                    };
+                };
+            };
+        };
+    };
+    confirmMfa: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    code: string;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        recoveryCodes: string[];
+                    };
+                };
+            };
+        };
+    };
+    verifyMfa: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    code?: string;
+                    recoveryCode?: string;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {string} */
+                        status: "signed_in";
+                        user: {
+                            id: string;
+                            username: string;
+                            fullName: string;
+                            /** @enum {string} */
+                            locale: "bn" | "en";
+                            mustChangePassword: boolean;
+                            mfa: {
+                                required: boolean;
+                                enrolled: boolean;
+                                verified: boolean;
+                            };
+                            grants: {
+                                role: {
+                                    key: string;
+                                    name: string;
+                                };
+                                location: {
+                                    id: string;
+                                    code: string;
+                                    name: string;
+                                } | null;
+                                permissions: ("user.view" | "user.manage" | "role.manage" | "session.manage" | "audit.view" | "system.view" | "catalog.view" | "catalog.manage" | "price.update" | "cost.view" | "stock.view" | "stock.adjust" | "stock.approve" | "stock.opening" | "settings.manage" | "purchase.view" | "purchase.order" | "purchase.receive" | "purchase.void" | "supplier.pay" | "production.receive" | "transfer.view" | "transfer.request" | "transfer.approve" | "transfer.send" | "transfer.receive" | "sale.create" | "sale.view" | "discount.give" | "promotion.manage" | "customer.view" | "customer.manage" | "credit.give" | "customer.collect" | "sale.return" | "sale.return_late" | "sale.void" | "customer.payment_void" | "customer.merge" | "sale.price_override" | "credit.limit" | "credit.over_limit" | "sms.manage")[];
+                            }[];
+                        };
+                    } | {
+                        /** @enum {string} */
+                        status: "mfa_required";
+                    };
+                };
+            };
+        };
+    };
+    regenerateRecoveryCodes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    code: string;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        recoveryCodes: string[];
+                    };
+                };
+            };
+        };
+    };
+    disableMfa: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    code: string;
+                };
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    listSessions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        sessions: {
+                            id: string;
+                            createdAt: string;
+                            lastActiveAt: string;
+                            userAgent: string | null;
+                            ip: string | null;
+                            current: boolean;
+                        }[];
+                    };
+                };
+            };
+        };
+    };
+    revokeOtherSessions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    revokeSession: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    listCategories: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        categories: {
+                            /** Format: uuid */
+                            id: string;
+                            /** Format: uuid */
+                            parentId: string | null;
+                            name: string;
+                            description: string | null;
+                            image: {
+                                /** Format: uuid */
+                                id: string;
+                                /** @enum {string} */
+                                kind: "IMAGE" | "VIDEO";
+                                mimeType: string;
+                                name: string;
+                                sizeBytes: number;
+                                width: number | null;
+                                height: number | null;
+                                hasThumbnail: boolean;
+                                /** Format: date-time */
+                                createdAt: string;
+                            } | null;
+                            isActive: boolean;
+                            productCount: number;
+                        }[];
+                    };
+                };
+            };
+        };
+    };
+    createCategory: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    name: string;
+                    /** Format: uuid */
+                    parentId: string | null;
+                    isActive: boolean;
+                    /** @default null */
+                    description?: string | null;
+                    /**
+                     * Format: uuid
+                     * @default null
+                     */
+                    imageId?: string | null;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        /** Format: uuid */
+                        parentId: string | null;
+                        name: string;
+                        description: string | null;
+                        image: {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            kind: "IMAGE" | "VIDEO";
+                            mimeType: string;
+                            name: string;
+                            sizeBytes: number;
+                            width: number | null;
+                            height: number | null;
+                            hasThumbnail: boolean;
+                            /** Format: date-time */
+                            createdAt: string;
+                        } | null;
+                        isActive: boolean;
+                        productCount: number;
+                    };
+                };
+            };
+        };
+    };
+    getCategory: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        /** Format: uuid */
+                        parentId: string | null;
+                        name: string;
+                        description: string | null;
+                        image: {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            kind: "IMAGE" | "VIDEO";
+                            mimeType: string;
+                            name: string;
+                            sizeBytes: number;
+                            width: number | null;
+                            height: number | null;
+                            hasThumbnail: boolean;
+                            /** Format: date-time */
+                            createdAt: string;
+                        } | null;
+                        isActive: boolean;
+                        productCount: number;
+                    };
+                };
+            };
+        };
+    };
+    updateCategory: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    name: string;
+                    /** Format: uuid */
+                    parentId: string | null;
+                    isActive: boolean;
+                    /** @default null */
+                    description?: string | null;
+                    /**
+                     * Format: uuid
+                     * @default null
+                     */
+                    imageId?: string | null;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        /** Format: uuid */
+                        parentId: string | null;
+                        name: string;
+                        description: string | null;
+                        image: {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            kind: "IMAGE" | "VIDEO";
+                            mimeType: string;
+                            name: string;
+                            sizeBytes: number;
+                            width: number | null;
+                            height: number | null;
+                            hasThumbnail: boolean;
+                            /** Format: date-time */
+                            createdAt: string;
+                        } | null;
+                        isActive: boolean;
+                        productCount: number;
+                    };
+                };
+            };
+        };
+    };
+    moveProductsToCategory: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    productIds: string[];
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        /** Format: uuid */
+                        parentId: string | null;
+                        name: string;
+                        description: string | null;
+                        image: {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            kind: "IMAGE" | "VIDEO";
+                            mimeType: string;
+                            name: string;
+                            sizeBytes: number;
+                            width: number | null;
+                            height: number | null;
+                            hasThumbnail: boolean;
+                            /** Format: date-time */
+                            createdAt: string;
+                        } | null;
+                        isActive: boolean;
+                        productCount: number;
+                    };
+                };
+            };
+        };
+    };
+    listBrands: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        brands: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                            isActive: boolean;
+                            productCount: number;
+                        }[];
+                    };
+                };
+            };
+        };
+    };
+    createBrand: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    name: string;
+                    isActive: boolean;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        name: string;
+                        isActive: boolean;
+                        productCount: number;
+                    };
+                };
+            };
+        };
+    };
+    updateBrand: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    name: string;
+                    isActive: boolean;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        name: string;
+                        isActive: boolean;
+                        productCount: number;
+                    };
+                };
+            };
+        };
+    };
+    listAttributes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        attributes: {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            kind: "COLOR" | "SIZE" | "MATERIAL";
+                            name: string;
+                            isActive: boolean;
+                        }[];
+                    };
+                };
+            };
+        };
+    };
+    createAttribute: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @enum {string} */
+                    kind: "COLOR" | "SIZE" | "MATERIAL";
+                    name: string;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        /** @enum {string} */
+                        kind: "COLOR" | "SIZE" | "MATERIAL";
+                        name: string;
+                        isActive: boolean;
+                    };
+                };
+            };
+        };
+    };
+    updateAttribute: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    name: string;
+                    isActive: boolean;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        /** @enum {string} */
+                        kind: "COLOR" | "SIZE" | "MATERIAL";
+                        name: string;
+                        isActive: boolean;
+                    };
+                };
+            };
+        };
+    };
+    listProducts: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+                search?: string;
+                categoryId?: string;
+                brandId?: string;
+                status?: "all" | "active" | "inactive";
+                cost?: "missing";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                            description: string | null;
+                            category: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                                parentName: string | null;
+                            };
+                            brand: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                            } | null;
+                            isActive: boolean;
+                            variantCount: number;
+                            minPrice: string | null;
+                            maxPrice: string | null;
+                            cover: {
+                                /** Format: uuid */
+                                id: string;
+                                /** @enum {string} */
+                                kind: "IMAGE" | "VIDEO";
+                                mimeType: string;
+                                name: string;
+                                sizeBytes: number;
+                                width: number | null;
+                                height: number | null;
+                                hasThumbnail: boolean;
+                                /** Format: date-time */
+                                createdAt: string;
+                            } | null;
+                        }[];
+                        meta: {
+                            page: number;
+                            pageSize: number;
+                            totalItems: number;
+                            totalPages: number;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    createProduct: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    name: string;
+                    description: string | null;
+                    /** Format: uuid */
+                    categoryId: string;
+                    /** Format: uuid */
+                    brandId: string | null;
+                    variants: {
+                        /** Format: uuid */
+                        colorId: string | null;
+                        /** Format: uuid */
+                        sizeId: string | null;
+                        /** Format: uuid */
+                        materialId: string | null;
+                        barcode: string | null;
+                        retailPrice: string;
+                        wholesalePrice: string | null;
+                    }[];
+                    /** @default [] */
+                    mediaIds?: string[];
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        code: string;
+                        name: string;
+                        description: string | null;
+                        category: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                            parentName: string | null;
+                        };
+                        brand: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                        } | null;
+                        isActive: boolean;
+                        variants: {
+                            /** Format: uuid */
+                            id: string;
+                            sku: string;
+                            barcode: string | null;
+                            color: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                            } | null;
+                            size: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                            } | null;
+                            material: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                            } | null;
+                            retailPrice: string;
+                            wholesalePrice: string | null;
+                            minPrice: string | null;
+                            tiers: {
+                                minQuantity: number;
+                                price: string;
+                            }[];
+                            isActive: boolean;
+                        }[];
+                        media: {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            kind: "IMAGE" | "VIDEO";
+                            mimeType: string;
+                            name: string;
+                            sizeBytes: number;
+                            width: number | null;
+                            height: number | null;
+                            hasThumbnail: boolean;
+                            /** Format: date-time */
+                            createdAt: string;
+                        }[];
+                    };
+                };
+            };
+        };
+    };
+    getProduct: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        code: string;
+                        name: string;
+                        description: string | null;
+                        category: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                            parentName: string | null;
+                        };
+                        brand: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                        } | null;
+                        isActive: boolean;
+                        variants: {
+                            /** Format: uuid */
+                            id: string;
+                            sku: string;
+                            barcode: string | null;
+                            color: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                            } | null;
+                            size: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                            } | null;
+                            material: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                            } | null;
+                            retailPrice: string;
+                            wholesalePrice: string | null;
+                            minPrice: string | null;
+                            tiers: {
+                                minQuantity: number;
+                                price: string;
+                            }[];
+                            isActive: boolean;
+                        }[];
+                        media: {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            kind: "IMAGE" | "VIDEO";
+                            mimeType: string;
+                            name: string;
+                            sizeBytes: number;
+                            width: number | null;
+                            height: number | null;
+                            hasThumbnail: boolean;
+                            /** Format: date-time */
+                            createdAt: string;
+                        }[];
+                    };
+                };
+            };
+        };
+    };
+    updateProduct: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    name: string;
+                    description: string | null;
+                    /** Format: uuid */
+                    categoryId: string;
+                    /** Format: uuid */
+                    brandId: string | null;
+                    isActive: boolean;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        code: string;
+                        name: string;
+                        description: string | null;
+                        category: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                            parentName: string | null;
+                        };
+                        brand: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                        } | null;
+                        isActive: boolean;
+                        variants: {
+                            /** Format: uuid */
+                            id: string;
+                            sku: string;
+                            barcode: string | null;
+                            color: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                            } | null;
+                            size: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                            } | null;
+                            material: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                            } | null;
+                            retailPrice: string;
+                            wholesalePrice: string | null;
+                            minPrice: string | null;
+                            tiers: {
+                                minQuantity: number;
+                                price: string;
+                            }[];
+                            isActive: boolean;
+                        }[];
+                        media: {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            kind: "IMAGE" | "VIDEO";
+                            mimeType: string;
+                            name: string;
+                            sizeBytes: number;
+                            width: number | null;
+                            height: number | null;
+                            hasThumbnail: boolean;
+                            /** Format: date-time */
+                            createdAt: string;
+                        }[];
+                    };
+                };
+            };
+        };
+    };
+    saveProduct: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    name: string;
+                    description: string | null;
+                    /** Format: uuid */
+                    categoryId: string;
+                    /** Format: uuid */
+                    brandId: string | null;
+                    isActive: boolean;
+                    mediaIds: string[];
+                    variants: {
+                        /** Format: uuid */
+                        colorId: string | null;
+                        /** Format: uuid */
+                        sizeId: string | null;
+                        /** Format: uuid */
+                        materialId: string | null;
+                        barcode: string | null;
+                        isActive: boolean;
+                        /** Format: uuid */
+                        id: string;
+                    }[];
+                    newVariants: {
+                        /** Format: uuid */
+                        colorId: string | null;
+                        /** Format: uuid */
+                        sizeId: string | null;
+                        /** Format: uuid */
+                        materialId: string | null;
+                        barcode: string | null;
+                        retailPrice: string;
+                        wholesalePrice: string | null;
+                    }[];
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        code: string;
+                        name: string;
+                        description: string | null;
+                        category: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                            parentName: string | null;
+                        };
+                        brand: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                        } | null;
+                        isActive: boolean;
+                        variants: {
+                            /** Format: uuid */
+                            id: string;
+                            sku: string;
+                            barcode: string | null;
+                            color: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                            } | null;
+                            size: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                            } | null;
+                            material: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                            } | null;
+                            retailPrice: string;
+                            wholesalePrice: string | null;
+                            minPrice: string | null;
+                            tiers: {
+                                minQuantity: number;
+                                price: string;
+                            }[];
+                            isActive: boolean;
+                        }[];
+                        media: {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            kind: "IMAGE" | "VIDEO";
+                            mimeType: string;
+                            name: string;
+                            sizeBytes: number;
+                            width: number | null;
+                            height: number | null;
+                            hasThumbnail: boolean;
+                            /** Format: date-time */
+                            createdAt: string;
+                        }[];
+                    };
+                };
+            };
+        };
+    };
+    changeProductPrices: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    reason: string | null;
+                    prices: {
+                        retailPrice: string;
+                        wholesalePrice: string | null;
+                        /** Format: uuid */
+                        variantId: string;
+                    }[];
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        code: string;
+                        name: string;
+                        description: string | null;
+                        category: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                            parentName: string | null;
+                        };
+                        brand: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                        } | null;
+                        isActive: boolean;
+                        variants: {
+                            /** Format: uuid */
+                            id: string;
+                            sku: string;
+                            barcode: string | null;
+                            color: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                            } | null;
+                            size: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                            } | null;
+                            material: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                            } | null;
+                            retailPrice: string;
+                            wholesalePrice: string | null;
+                            minPrice: string | null;
+                            tiers: {
+                                minQuantity: number;
+                                price: string;
+                            }[];
+                            isActive: boolean;
+                        }[];
+                        media: {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            kind: "IMAGE" | "VIDEO";
+                            mimeType: string;
+                            name: string;
+                            sizeBytes: number;
+                            width: number | null;
+                            height: number | null;
+                            hasThumbnail: boolean;
+                            /** Format: date-time */
+                            createdAt: string;
+                        }[];
+                    };
+                };
+            };
+        };
+    };
+    setProductMedia: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    mediaIds: string[];
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        code: string;
+                        name: string;
+                        description: string | null;
+                        category: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                            parentName: string | null;
+                        };
+                        brand: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                        } | null;
+                        isActive: boolean;
+                        variants: {
+                            /** Format: uuid */
+                            id: string;
+                            sku: string;
+                            barcode: string | null;
+                            color: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                            } | null;
+                            size: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                            } | null;
+                            material: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                            } | null;
+                            retailPrice: string;
+                            wholesalePrice: string | null;
+                            minPrice: string | null;
+                            tiers: {
+                                minQuantity: number;
+                                price: string;
+                            }[];
+                            isActive: boolean;
+                        }[];
+                        media: {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            kind: "IMAGE" | "VIDEO";
+                            mimeType: string;
+                            name: string;
+                            sizeBytes: number;
+                            width: number | null;
+                            height: number | null;
+                            hasThumbnail: boolean;
+                            /** Format: date-time */
+                            createdAt: string;
+                        }[];
+                    };
+                };
+            };
+        };
+    };
+    addVariant: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** Format: uuid */
+                    colorId: string | null;
+                    /** Format: uuid */
+                    sizeId: string | null;
+                    /** Format: uuid */
+                    materialId: string | null;
+                    barcode: string | null;
+                    retailPrice: string;
+                    wholesalePrice: string | null;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        code: string;
+                        name: string;
+                        description: string | null;
+                        category: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                            parentName: string | null;
+                        };
+                        brand: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                        } | null;
+                        isActive: boolean;
+                        variants: {
+                            /** Format: uuid */
+                            id: string;
+                            sku: string;
+                            barcode: string | null;
+                            color: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                            } | null;
+                            size: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                            } | null;
+                            material: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                            } | null;
+                            retailPrice: string;
+                            wholesalePrice: string | null;
+                            minPrice: string | null;
+                            tiers: {
+                                minQuantity: number;
+                                price: string;
+                            }[];
+                            isActive: boolean;
+                        }[];
+                        media: {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            kind: "IMAGE" | "VIDEO";
+                            mimeType: string;
+                            name: string;
+                            sizeBytes: number;
+                            width: number | null;
+                            height: number | null;
+                            hasThumbnail: boolean;
+                            /** Format: date-time */
+                            createdAt: string;
+                        }[];
+                    };
+                };
+            };
+        };
+    };
+    searchVariants: {
+        parameters: {
+            query: {
+                q: string;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        variants: {
+                            /** Format: uuid */
+                            id: string;
+                            sku: string;
+                            barcode: string | null;
+                            color: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                            } | null;
+                            size: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                            } | null;
+                            material: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                            } | null;
+                            retailPrice: string;
+                            wholesalePrice: string | null;
+                            minPrice: string | null;
+                            tiers: {
+                                minQuantity: number;
+                                price: string;
+                            }[];
+                            isActive: boolean;
+                            product: {
+                                /** Format: uuid */
+                                id: string;
+                                code: string;
+                                name: string;
+                                categoryIds: string[];
+                            };
+                        }[];
+                    };
+                };
+            };
+        };
+    };
+    updateVariant: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** Format: uuid */
+                    colorId: string | null;
+                    /** Format: uuid */
+                    sizeId: string | null;
+                    /** Format: uuid */
+                    materialId: string | null;
+                    barcode: string | null;
+                    isActive: boolean;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        sku: string;
+                        barcode: string | null;
+                        color: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                        } | null;
+                        size: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                        } | null;
+                        material: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                        } | null;
+                        retailPrice: string;
+                        wholesalePrice: string | null;
+                        minPrice: string | null;
+                        tiers: {
+                            minQuantity: number;
+                            price: string;
+                        }[];
+                        isActive: boolean;
+                    };
+                };
+            };
+        };
+    };
+    changePrices: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    retailPrice: string;
+                    wholesalePrice: string | null;
+                    reason: string | null;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        sku: string;
+                        barcode: string | null;
+                        color: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                        } | null;
+                        size: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                        } | null;
+                        material: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                        } | null;
+                        retailPrice: string;
+                        wholesalePrice: string | null;
+                        minPrice: string | null;
+                        tiers: {
+                            minQuantity: number;
+                            price: string;
+                        }[];
+                        isActive: boolean;
+                    };
+                };
+            };
+        };
+    };
+    setMinPrice: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    minPrice: string | null;
+                    reason: string | null;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        sku: string;
+                        barcode: string | null;
+                        color: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                        } | null;
+                        size: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                        } | null;
+                        material: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                        } | null;
+                        retailPrice: string;
+                        wholesalePrice: string | null;
+                        minPrice: string | null;
+                        tiers: {
+                            minQuantity: number;
+                            price: string;
+                        }[];
+                        isActive: boolean;
+                    };
+                };
+            };
+        };
+    };
+    setPriceTiers: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    variants: {
+                        /** Format: uuid */
+                        variantId: string;
+                        tiers: {
+                            minQuantity: number;
+                            price: string;
+                        }[];
+                    }[];
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        code: string;
+                        name: string;
+                        description: string | null;
+                        category: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                            parentName: string | null;
+                        };
+                        brand: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                        } | null;
+                        isActive: boolean;
+                        variants: {
+                            /** Format: uuid */
+                            id: string;
+                            sku: string;
+                            barcode: string | null;
+                            color: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                            } | null;
+                            size: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                            } | null;
+                            material: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                            } | null;
+                            retailPrice: string;
+                            wholesalePrice: string | null;
+                            minPrice: string | null;
+                            tiers: {
+                                minQuantity: number;
+                                price: string;
+                            }[];
+                            isActive: boolean;
+                        }[];
+                        media: {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            kind: "IMAGE" | "VIDEO";
+                            mimeType: string;
+                            name: string;
+                            sizeBytes: number;
+                            width: number | null;
+                            height: number | null;
+                            hasThumbnail: boolean;
+                            /** Format: date-time */
+                            createdAt: string;
+                        }[];
+                    };
+                };
+            };
+        };
+    };
+    getPriceHistory: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        changes: {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            kind: "RETAIL" | "WHOLESALE" | "MINIMUM";
+                            oldPrice: string | null;
+                            newPrice: string | null;
+                            reason: string | null;
+                            changedBy: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                            changedAt: string;
+                        }[];
+                    };
+                };
+            };
+        };
+    };
+    getImportTemplate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description An Excel workbook with example rows and instructions. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    previewImport: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    file: string;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        products: number;
+                        variants: number;
+                        toCreate: {
+                            categories: string[];
+                            subCategories: string[];
+                            brands: string[];
+                            colors: string[];
+                            sizes: string[];
+                            materials: string[];
+                        };
+                        issues: {
+                            row: number;
+                            column: string | null;
+                            /** @enum {string} */
+                            issue: "REQUIRED" | "TOO_LONG" | "TOO_SHORT" | "INVALID_PRICE" | "ZERO_PRICE" | "WHOLESALE_ABOVE_RETAIL" | "INVALID_BARCODE" | "BARCODE_LIKE_SKU" | "DUPLICATE_BARCODE" | "BARCODE_TAKEN" | "DUPLICATE_VARIANT" | "PRODUCT_EXISTS" | "CONFLICTING_VALUE" | "SWITCHED_OFF" | "TOO_MANY_VARIANTS" | "UNKNOWN_ITEM" | "DUPLICATE_ITEM" | "INVALID_QUANTITY" | "INVALID_COST" | "INVALID_PHONE" | "DUPLICATE_PHONE" | "PHONE_TAKEN" | "INVALID_AMOUNT" | "INVALID_DAYS" | "INVALID_TYPE";
+                            value: string | null;
+                        }[];
+                        issueCount: number;
+                        ignoredColumns: string[];
+                        examples: {
+                            name: string;
+                            category: string;
+                            variants: number;
+                            minPrice: string;
+                            maxPrice: string;
+                        }[];
+                    };
+                };
+            };
+        };
+    };
+    importProducts: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    file: string;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        products: number;
+                        variants: number;
+                    };
+                };
+            };
+        };
+    };
+    previewProductUpdate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    file: string;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        rows: number;
+                        variants: number;
+                        changes: {
+                            sku: string;
+                            productName: string;
+                            variantLabel: string;
+                            /** @enum {string} */
+                            field: "retailPrice" | "wholesalePrice" | "barcode";
+                            from: string | null;
+                            to: string | null;
+                        }[];
+                        changeCount: number;
+                        issues: {
+                            row: number;
+                            column: string | null;
+                            /** @enum {string} */
+                            issue: "REQUIRED" | "TOO_LONG" | "TOO_SHORT" | "INVALID_PRICE" | "ZERO_PRICE" | "WHOLESALE_ABOVE_RETAIL" | "INVALID_BARCODE" | "BARCODE_LIKE_SKU" | "DUPLICATE_BARCODE" | "BARCODE_TAKEN" | "DUPLICATE_VARIANT" | "PRODUCT_EXISTS" | "CONFLICTING_VALUE" | "SWITCHED_OFF" | "TOO_MANY_VARIANTS" | "UNKNOWN_ITEM" | "DUPLICATE_ITEM" | "INVALID_QUANTITY" | "INVALID_COST" | "INVALID_PHONE" | "DUPLICATE_PHONE" | "PHONE_TAKEN" | "INVALID_AMOUNT" | "INVALID_DAYS" | "INVALID_TYPE";
+                            value: string | null;
+                        }[];
+                        issueCount: number;
+                        ignoredColumns: string[];
+                        changesPrices: boolean;
+                    };
+                };
+            };
+        };
+    };
+    updateProducts: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    file: string;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        variants: number;
+                        prices: number;
+                        barcodes: number;
+                    };
+                };
+            };
+        };
+    };
+    exportCatalogue: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description An Excel workbook. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    exportPriceList: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description An Excel workbook. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     getHealth: {
         parameters: {
             query?: never;
@@ -73,6 +5164,9134 @@ export interface operations {
                         timestamp: string;
                     };
                 };
+            };
+        };
+    };
+    listStockLevels: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+                locationId?: string;
+                search?: string;
+                status?: "all" | "low" | "out";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: {
+                            /** Format: uuid */
+                            variantId: string;
+                            /** Format: uuid */
+                            productId: string;
+                            productName: string;
+                            variantLabel: string;
+                            sku: string;
+                            quantities: {
+                                [key: string]: number;
+                            };
+                            reorderLevels: {
+                                [key: string]: number;
+                            };
+                            total: number;
+                        }[];
+                        meta: {
+                            page: number;
+                            pageSize: number;
+                            totalItems: number;
+                            totalPages: number;
+                        };
+                        locations: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                            /** @enum {string} */
+                            type: "WAREHOUSE" | "FACTORY" | "STORE";
+                        }[];
+                    };
+                };
+            };
+        };
+    };
+    getStockValue: {
+        parameters: {
+            query?: {
+                locationId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        totals: {
+                            units: number;
+                            costedUnits: number;
+                            costValue: string;
+                            retailValue: string;
+                            potentialProfit: string;
+                        };
+                        byLocation: {
+                            units: number;
+                            costedUnits: number;
+                            costValue: string;
+                            retailValue: string;
+                            potentialProfit: string;
+                            location: {
+                                /** Format: uuid */
+                                id: string;
+                                code: string;
+                                name: string;
+                            };
+                        }[];
+                        byCategory: {
+                            units: number;
+                            costedUnits: number;
+                            costValue: string;
+                            retailValue: string;
+                            potentialProfit: string;
+                            /** Format: uuid */
+                            categoryId: string;
+                            name: string;
+                        }[];
+                        inTransit: {
+                            units: number;
+                            costedUnits: number;
+                            costValue: string;
+                            retailValue: string;
+                            potentialProfit: string;
+                        } | null;
+                    };
+                };
+            };
+        };
+    };
+    getStockQuantities: {
+        parameters: {
+            query: {
+                locationId: string;
+                variantIds: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        quantities: {
+                            [key: string]: number;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    getProductStock: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        locations: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                            /** @enum {string} */
+                            type: "WAREHOUSE" | "FACTORY" | "STORE";
+                        }[];
+                        variants: {
+                            /** Format: uuid */
+                            variantId: string;
+                            sku: string;
+                            variantLabel: string;
+                            quantities: {
+                                [key: string]: number;
+                            };
+                            total: number;
+                            avgCost?: string | null;
+                        }[];
+                    };
+                };
+            };
+        };
+    };
+    listStockMovements: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+                variantId?: string;
+                locationId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: {
+                            /** Format: uuid */
+                            id: string;
+                            /** Format: date-time */
+                            createdAt: string;
+                            /** @enum {string} */
+                            kind: "OPENING" | "ADJUSTMENT" | "PURCHASE" | "PURCHASE_RETURN" | "PRODUCTION" | "SALE" | "SALE_RETURN" | "SALE_VOID" | "TRANSFER_OUT" | "TRANSFER_IN" | "RECEIPT_VOID" | "RETURN_VOID" | "PRODUCTION_VOID";
+                            quantity: number;
+                            qtyAfter: number;
+                            location: {
+                                /** Format: uuid */
+                                id: string;
+                                code: string;
+                                name: string;
+                            };
+                            variant: {
+                                /** Format: uuid */
+                                id: string;
+                                sku: string;
+                                productName: string;
+                                variantLabel: string;
+                            };
+                            reference: {
+                                type: string;
+                                /** Format: uuid */
+                                id: string;
+                                label: string;
+                            } | null;
+                            by: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                            unitCost?: string | null;
+                        }[];
+                        meta: {
+                            page: number;
+                            pageSize: number;
+                            totalItems: number;
+                            totalPages: number;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    setReorderLevel: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                locationId: string;
+                variantId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    reorderLevel: number | null;
+                };
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    listAdjustments: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+                status?: "PENDING" | "APPROVED" | "REJECTED";
+                locationId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: {
+                            /** Format: uuid */
+                            id: string;
+                            number: string;
+                            location: {
+                                /** Format: uuid */
+                                id: string;
+                                code: string;
+                                name: string;
+                            };
+                            /** @enum {string} */
+                            reason: "OPENING" | "DAMAGED" | "LOST" | "FOUND" | "COUNT_CORRECTION" | "OTHER";
+                            /** @enum {string} */
+                            status: "PENDING" | "APPROVED" | "REJECTED";
+                            note: string | null;
+                            lineCount: number;
+                            netQuantity: number;
+                            requestedBy: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                            /** Format: date-time */
+                            requestedAt: string;
+                            decidedBy: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                            /** Format: date-time */
+                            decidedAt: string | null;
+                        }[];
+                        meta: {
+                            page: number;
+                            pageSize: number;
+                            totalItems: number;
+                            totalPages: number;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    requestAdjustment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** Format: uuid */
+                    locationId: string;
+                    /** @enum {string} */
+                    reason: "DAMAGED" | "LOST" | "FOUND" | "COUNT_CORRECTION" | "OTHER";
+                    note: string | null;
+                    lines: {
+                        /** Format: uuid */
+                        variantId: string;
+                        quantity: number;
+                    }[];
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        number: string;
+                        location: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        /** @enum {string} */
+                        reason: "OPENING" | "DAMAGED" | "LOST" | "FOUND" | "COUNT_CORRECTION" | "OTHER";
+                        /** @enum {string} */
+                        status: "PENDING" | "APPROVED" | "REJECTED";
+                        note: string | null;
+                        lineCount: number;
+                        netQuantity: number;
+                        requestedBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        /** Format: date-time */
+                        requestedAt: string;
+                        decidedBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        /** Format: date-time */
+                        decidedAt: string | null;
+                        decisionNote: string | null;
+                        items: {
+                            /** Format: uuid */
+                            variantId: string;
+                            productName: string;
+                            variantLabel: string;
+                            sku: string;
+                            quantity: number;
+                            onHand: number;
+                            unitCost?: string | null;
+                        }[];
+                        canDecide: boolean;
+                        stockCount: {
+                            /** Format: uuid */
+                            id: string;
+                            number: string;
+                        } | null;
+                    };
+                };
+            };
+        };
+    };
+    getAdjustment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        number: string;
+                        location: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        /** @enum {string} */
+                        reason: "OPENING" | "DAMAGED" | "LOST" | "FOUND" | "COUNT_CORRECTION" | "OTHER";
+                        /** @enum {string} */
+                        status: "PENDING" | "APPROVED" | "REJECTED";
+                        note: string | null;
+                        lineCount: number;
+                        netQuantity: number;
+                        requestedBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        /** Format: date-time */
+                        requestedAt: string;
+                        decidedBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        /** Format: date-time */
+                        decidedAt: string | null;
+                        decisionNote: string | null;
+                        items: {
+                            /** Format: uuid */
+                            variantId: string;
+                            productName: string;
+                            variantLabel: string;
+                            sku: string;
+                            quantity: number;
+                            onHand: number;
+                            unitCost?: string | null;
+                        }[];
+                        canDecide: boolean;
+                        stockCount: {
+                            /** Format: uuid */
+                            id: string;
+                            number: string;
+                        } | null;
+                    };
+                };
+            };
+        };
+    };
+    approveAdjustment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    note: string | null;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        number: string;
+                        location: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        /** @enum {string} */
+                        reason: "OPENING" | "DAMAGED" | "LOST" | "FOUND" | "COUNT_CORRECTION" | "OTHER";
+                        /** @enum {string} */
+                        status: "PENDING" | "APPROVED" | "REJECTED";
+                        note: string | null;
+                        lineCount: number;
+                        netQuantity: number;
+                        requestedBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        /** Format: date-time */
+                        requestedAt: string;
+                        decidedBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        /** Format: date-time */
+                        decidedAt: string | null;
+                        decisionNote: string | null;
+                        items: {
+                            /** Format: uuid */
+                            variantId: string;
+                            productName: string;
+                            variantLabel: string;
+                            sku: string;
+                            quantity: number;
+                            onHand: number;
+                            unitCost?: string | null;
+                        }[];
+                        canDecide: boolean;
+                        stockCount: {
+                            /** Format: uuid */
+                            id: string;
+                            number: string;
+                        } | null;
+                    };
+                };
+            };
+        };
+    };
+    rejectAdjustment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    note: string;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        number: string;
+                        location: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        /** @enum {string} */
+                        reason: "OPENING" | "DAMAGED" | "LOST" | "FOUND" | "COUNT_CORRECTION" | "OTHER";
+                        /** @enum {string} */
+                        status: "PENDING" | "APPROVED" | "REJECTED";
+                        note: string | null;
+                        lineCount: number;
+                        netQuantity: number;
+                        requestedBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        /** Format: date-time */
+                        requestedAt: string;
+                        decidedBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        /** Format: date-time */
+                        decidedAt: string | null;
+                        decisionNote: string | null;
+                        items: {
+                            /** Format: uuid */
+                            variantId: string;
+                            productName: string;
+                            variantLabel: string;
+                            sku: string;
+                            quantity: number;
+                            onHand: number;
+                            unitCost?: string | null;
+                        }[];
+                        canDecide: boolean;
+                        stockCount: {
+                            /** Format: uuid */
+                            id: string;
+                            number: string;
+                        } | null;
+                    };
+                };
+            };
+        };
+    };
+    enterOpeningStock: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** Format: uuid */
+                    locationId: string;
+                    note: string | null;
+                    lines: {
+                        /** Format: uuid */
+                        variantId: string;
+                        quantity: number;
+                        unitCost: string | null;
+                    }[];
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        number: string;
+                        location: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        /** @enum {string} */
+                        reason: "OPENING" | "DAMAGED" | "LOST" | "FOUND" | "COUNT_CORRECTION" | "OTHER";
+                        /** @enum {string} */
+                        status: "PENDING" | "APPROVED" | "REJECTED";
+                        note: string | null;
+                        lineCount: number;
+                        netQuantity: number;
+                        requestedBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        /** Format: date-time */
+                        requestedAt: string;
+                        decidedBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        /** Format: date-time */
+                        decidedAt: string | null;
+                        decisionNote: string | null;
+                        items: {
+                            /** Format: uuid */
+                            variantId: string;
+                            productName: string;
+                            variantLabel: string;
+                            sku: string;
+                            quantity: number;
+                            onHand: number;
+                            unitCost?: string | null;
+                        }[];
+                        canDecide: boolean;
+                        stockCount: {
+                            /** Format: uuid */
+                            id: string;
+                            number: string;
+                        } | null;
+                    };
+                };
+            };
+        };
+    };
+    reconcileStock: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: date-time */
+                        checkedAt: string;
+                        levels: number;
+                        mismatches: {
+                            locationCode: string;
+                            sku: string;
+                            onHand: number;
+                            ledger: number;
+                        }[];
+                    };
+                };
+            };
+        };
+    };
+    listReconciliationRuns: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        runs: {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            trigger: "NIGHTLY" | "MANUAL";
+                            /** Format: date-time */
+                            ranAt: string;
+                            levels: number;
+                            mismatches: number;
+                        }[];
+                    };
+                };
+            };
+        };
+    };
+    listStockCounts: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+                status?: "OPEN" | "SUBMITTED" | "CANCELLED";
+                locationId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: {
+                            /** Format: uuid */
+                            id: string;
+                            number: string;
+                            location: {
+                                /** Format: uuid */
+                                id: string;
+                                code: string;
+                                name: string;
+                            };
+                            /** @enum {string} */
+                            status: "OPEN" | "SUBMITTED" | "CANCELLED";
+                            note: string | null;
+                            itemCount: number;
+                            unitsCounted: number;
+                            startedBy: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                            /** Format: date-time */
+                            startedAt: string;
+                            submittedBy: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                            /** Format: date-time */
+                            submittedAt: string | null;
+                            adjustment: {
+                                /** Format: uuid */
+                                id: string;
+                                number: string;
+                                /** @enum {string} */
+                                status: "PENDING" | "APPROVED" | "REJECTED";
+                            } | null;
+                        }[];
+                        meta: {
+                            page: number;
+                            pageSize: number;
+                            totalItems: number;
+                            totalPages: number;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    startStockCount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** Format: uuid */
+                    locationId: string;
+                    note: string | null;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        number: string;
+                        location: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        /** @enum {string} */
+                        status: "OPEN" | "SUBMITTED" | "CANCELLED";
+                        note: string | null;
+                        itemCount: number;
+                        unitsCounted: number;
+                        startedBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        /** Format: date-time */
+                        startedAt: string;
+                        submittedBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        /** Format: date-time */
+                        submittedAt: string | null;
+                        adjustment: {
+                            /** Format: uuid */
+                            id: string;
+                            number: string;
+                            /** @enum {string} */
+                            status: "PENDING" | "APPROVED" | "REJECTED";
+                        } | null;
+                        items: {
+                            /** Format: uuid */
+                            variantId: string;
+                            productName: string;
+                            variantLabel: string;
+                            sku: string;
+                            barcode: string | null;
+                            countedQty: number;
+                            expectedQty: number;
+                            difference: number;
+                        }[];
+                        uncounted: {
+                            lines: number;
+                            units: number;
+                        } | null;
+                        canEdit: boolean;
+                    };
+                };
+            };
+        };
+    };
+    getStockCount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        number: string;
+                        location: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        /** @enum {string} */
+                        status: "OPEN" | "SUBMITTED" | "CANCELLED";
+                        note: string | null;
+                        itemCount: number;
+                        unitsCounted: number;
+                        startedBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        /** Format: date-time */
+                        startedAt: string;
+                        submittedBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        /** Format: date-time */
+                        submittedAt: string | null;
+                        adjustment: {
+                            /** Format: uuid */
+                            id: string;
+                            number: string;
+                            /** @enum {string} */
+                            status: "PENDING" | "APPROVED" | "REJECTED";
+                        } | null;
+                        items: {
+                            /** Format: uuid */
+                            variantId: string;
+                            productName: string;
+                            variantLabel: string;
+                            sku: string;
+                            barcode: string | null;
+                            countedQty: number;
+                            expectedQty: number;
+                            difference: number;
+                        }[];
+                        uncounted: {
+                            lines: number;
+                            units: number;
+                        } | null;
+                        canEdit: boolean;
+                    };
+                };
+            };
+        };
+    };
+    scanStockCount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** Format: uuid */
+                    variantId: string;
+                    /** @default 1 */
+                    add?: number;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        variantId: string;
+                        productName: string;
+                        variantLabel: string;
+                        sku: string;
+                        barcode: string | null;
+                        countedQty: number;
+                        expectedQty: number;
+                        difference: number;
+                    };
+                };
+            };
+        };
+    };
+    setStockCounted: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                variantId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    countedQty: number;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        variantId: string;
+                        productName: string;
+                        variantLabel: string;
+                        sku: string;
+                        barcode: string | null;
+                        countedQty: number;
+                        expectedQty: number;
+                        difference: number;
+                    };
+                };
+            };
+        };
+    };
+    removeStockCountLine: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                variantId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    submitStockCount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    zeroUncounted: boolean;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        number: string;
+                        location: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        /** @enum {string} */
+                        status: "OPEN" | "SUBMITTED" | "CANCELLED";
+                        note: string | null;
+                        itemCount: number;
+                        unitsCounted: number;
+                        startedBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        /** Format: date-time */
+                        startedAt: string;
+                        submittedBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        /** Format: date-time */
+                        submittedAt: string | null;
+                        adjustment: {
+                            /** Format: uuid */
+                            id: string;
+                            number: string;
+                            /** @enum {string} */
+                            status: "PENDING" | "APPROVED" | "REJECTED";
+                        } | null;
+                        items: {
+                            /** Format: uuid */
+                            variantId: string;
+                            productName: string;
+                            variantLabel: string;
+                            sku: string;
+                            barcode: string | null;
+                            countedQty: number;
+                            expectedQty: number;
+                            difference: number;
+                        }[];
+                        uncounted: {
+                            lines: number;
+                            units: number;
+                        } | null;
+                        canEdit: boolean;
+                    };
+                };
+            };
+        };
+    };
+    cancelStockCount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        number: string;
+                        location: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        /** @enum {string} */
+                        status: "OPEN" | "SUBMITTED" | "CANCELLED";
+                        note: string | null;
+                        itemCount: number;
+                        unitsCounted: number;
+                        startedBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        /** Format: date-time */
+                        startedAt: string;
+                        submittedBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        /** Format: date-time */
+                        submittedAt: string | null;
+                        adjustment: {
+                            /** Format: uuid */
+                            id: string;
+                            number: string;
+                            /** @enum {string} */
+                            status: "PENDING" | "APPROVED" | "REJECTED";
+                        } | null;
+                        items: {
+                            /** Format: uuid */
+                            variantId: string;
+                            productName: string;
+                            variantLabel: string;
+                            sku: string;
+                            barcode: string | null;
+                            countedQty: number;
+                            expectedQty: number;
+                            difference: number;
+                        }[];
+                        uncounted: {
+                            lines: number;
+                            units: number;
+                        } | null;
+                        canEdit: boolean;
+                    };
+                };
+            };
+        };
+    };
+    getOpeningSheet: {
+        parameters: {
+            query: {
+                locationId: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description An Excel workbook. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    enterOpeningSheet: {
+        parameters: {
+            query: {
+                locationId: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    file: string;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        number: string;
+                        location: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        /** @enum {string} */
+                        reason: "OPENING" | "DAMAGED" | "LOST" | "FOUND" | "COUNT_CORRECTION" | "OTHER";
+                        /** @enum {string} */
+                        status: "PENDING" | "APPROVED" | "REJECTED";
+                        note: string | null;
+                        lineCount: number;
+                        netQuantity: number;
+                        requestedBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        /** Format: date-time */
+                        requestedAt: string;
+                        decidedBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        /** Format: date-time */
+                        decidedAt: string | null;
+                        decisionNote: string | null;
+                        items: {
+                            /** Format: uuid */
+                            variantId: string;
+                            productName: string;
+                            variantLabel: string;
+                            sku: string;
+                            quantity: number;
+                            onHand: number;
+                            unitCost?: string | null;
+                        }[];
+                        canDecide: boolean;
+                        stockCount: {
+                            /** Format: uuid */
+                            id: string;
+                            number: string;
+                        } | null;
+                    };
+                };
+            };
+        };
+    };
+    getCountSheet: {
+        parameters: {
+            query: {
+                locationId: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description An Excel workbook. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    previewOpeningSheet: {
+        parameters: {
+            query: {
+                locationId: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    file: string;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        lines: number;
+                        units: number;
+                        costedLines: number;
+                        examples: {
+                            sku: string;
+                            productName: string;
+                            variantLabel: string;
+                            quantity: number;
+                            unitCost: string | null;
+                        }[];
+                        issues: {
+                            row: number;
+                            column: string | null;
+                            /** @enum {string} */
+                            issue: "REQUIRED" | "TOO_LONG" | "TOO_SHORT" | "INVALID_PRICE" | "ZERO_PRICE" | "WHOLESALE_ABOVE_RETAIL" | "INVALID_BARCODE" | "BARCODE_LIKE_SKU" | "DUPLICATE_BARCODE" | "BARCODE_TAKEN" | "DUPLICATE_VARIANT" | "PRODUCT_EXISTS" | "CONFLICTING_VALUE" | "SWITCHED_OFF" | "TOO_MANY_VARIANTS" | "UNKNOWN_ITEM" | "DUPLICATE_ITEM" | "INVALID_QUANTITY" | "INVALID_COST" | "INVALID_PHONE" | "DUPLICATE_PHONE" | "PHONE_TAKEN" | "INVALID_AMOUNT" | "INVALID_DAYS" | "INVALID_TYPE";
+                            value: string | null;
+                        }[];
+                        issueCount: number;
+                    };
+                };
+            };
+        };
+    };
+    importCountSheet: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                countId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    file: string;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        applied: boolean;
+                        lines: number;
+                        issues: {
+                            row: number;
+                            column: string | null;
+                            /** @enum {string} */
+                            issue: "REQUIRED" | "TOO_LONG" | "TOO_SHORT" | "INVALID_PRICE" | "ZERO_PRICE" | "WHOLESALE_ABOVE_RETAIL" | "INVALID_BARCODE" | "BARCODE_LIKE_SKU" | "DUPLICATE_BARCODE" | "BARCODE_TAKEN" | "DUPLICATE_VARIANT" | "PRODUCT_EXISTS" | "CONFLICTING_VALUE" | "SWITCHED_OFF" | "TOO_MANY_VARIANTS" | "UNKNOWN_ITEM" | "DUPLICATE_ITEM" | "INVALID_QUANTITY" | "INVALID_COST" | "INVALID_PHONE" | "DUPLICATE_PHONE" | "PHONE_TAKEN" | "INVALID_AMOUNT" | "INVALID_DAYS" | "INVALID_TYPE";
+                            value: string | null;
+                        }[];
+                        issueCount: number;
+                    };
+                };
+            };
+        };
+    };
+    listLocations: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        locations: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                            /** @enum {string} */
+                            type: "HEAD_OFFICE" | "WAREHOUSE" | "FACTORY" | "STORE";
+                        }[];
+                    };
+                };
+            };
+        };
+    };
+    listMedia: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+                search?: string;
+                kind?: "IMAGE" | "VIDEO";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            kind: "IMAGE" | "VIDEO";
+                            mimeType: string;
+                            name: string;
+                            sizeBytes: number;
+                            width: number | null;
+                            height: number | null;
+                            hasThumbnail: boolean;
+                            /** Format: date-time */
+                            createdAt: string;
+                            productCount: number;
+                            categoryCount: number;
+                        }[];
+                        meta: {
+                            page: number;
+                            pageSize: number;
+                            totalItems: number;
+                            totalPages: number;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    uploadMedia: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    file: string;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        /** @enum {string} */
+                        kind: "IMAGE" | "VIDEO";
+                        mimeType: string;
+                        name: string;
+                        sizeBytes: number;
+                        width: number | null;
+                        height: number | null;
+                        hasThumbnail: boolean;
+                        /** Format: date-time */
+                        createdAt: string;
+                    };
+                };
+            };
+        };
+    };
+    getMediaFile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The file. Supports range requests. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    getMediaThumbnail: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description A WebP picture at most 480 pixels on its longer side. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    deleteMedia: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    listSuppliers: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+                search?: string;
+                status?: "active" | "inactive" | "all";
+                overdue?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                            phone: string | null;
+                            address: string | null;
+                            note: string | null;
+                            paymentTermDays: number;
+                            isActive: boolean;
+                            balance?: string | null;
+                            overdue?: string | null;
+                            /** Format: date-time */
+                            lastBillAt: string | null;
+                        }[];
+                        meta: {
+                            page: number;
+                            pageSize: number;
+                            totalItems: number;
+                            totalPages: number;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    createSupplier: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    name: string;
+                    phone: string | null;
+                    address: string | null;
+                    note: string | null;
+                    paymentTermDays: number;
+                    openingBalance: string | null;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        code: string;
+                        name: string;
+                        phone: string | null;
+                        address: string | null;
+                        note: string | null;
+                        paymentTermDays: number;
+                        isActive: boolean;
+                        balance?: string | null;
+                        overdue?: string | null;
+                        /** Format: date-time */
+                        lastBillAt: string | null;
+                    };
+                };
+            };
+        };
+    };
+    getSupplier: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        code: string;
+                        name: string;
+                        phone: string | null;
+                        address: string | null;
+                        note: string | null;
+                        paymentTermDays: number;
+                        isActive: boolean;
+                        balance?: string | null;
+                        overdue?: string | null;
+                        /** Format: date-time */
+                        lastBillAt: string | null;
+                    };
+                };
+            };
+        };
+    };
+    updateSupplier: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    name: string;
+                    phone: string | null;
+                    address: string | null;
+                    note: string | null;
+                    paymentTermDays: number;
+                    isActive: boolean;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        code: string;
+                        name: string;
+                        phone: string | null;
+                        address: string | null;
+                        note: string | null;
+                        paymentTermDays: number;
+                        isActive: boolean;
+                        balance?: string | null;
+                        overdue?: string | null;
+                        /** Format: date-time */
+                        lastBillAt: string | null;
+                    };
+                };
+            };
+        };
+    };
+    getSupplierStatement: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            kind: "OPENING" | "BILL" | "PAYMENT" | "RETURN" | "BILL_VOID" | "PAYMENT_VOID" | "RETURN_VOID";
+                            amount: string;
+                            balance: string;
+                            /** Format: date-time */
+                            dueAt: string | null;
+                            document: {
+                                /** @enum {string} */
+                                type: "goods_receipt" | "supplier_payment" | "purchase_return";
+                                /** Format: uuid */
+                                id: string;
+                                number: string;
+                            } | null;
+                            note: string | null;
+                            /** Format: date-time */
+                            createdAt: string;
+                            createdBy: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                        }[];
+                        meta: {
+                            page: number;
+                            pageSize: number;
+                            totalItems: number;
+                            totalPages: number;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    listSupplierPayments: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+                supplierId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: {
+                            /** Format: uuid */
+                            id: string;
+                            number: string;
+                            supplier: {
+                                /** Format: uuid */
+                                id: string;
+                                code: string;
+                                name: string;
+                            };
+                            amount: string;
+                            /** @enum {string} */
+                            method: "CASH" | "BANK" | "BKASH" | "NAGAD" | "ROCKET" | "CHEQUE" | "OTHER";
+                            reference: string | null;
+                            /** Format: date */
+                            paidOn: string;
+                            note: string | null;
+                            /** @enum {string} */
+                            status: "POSTED" | "VOIDED";
+                            receipt: {
+                                /** Format: uuid */
+                                id: string;
+                                number: string;
+                            } | null;
+                            createdBy: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                            /** Format: date-time */
+                            createdAt: string;
+                            voidedBy: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                            /** Format: date-time */
+                            voidedAt: string | null;
+                            voidReason: string | null;
+                        }[];
+                        meta: {
+                            page: number;
+                            pageSize: number;
+                            totalItems: number;
+                            totalPages: number;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    paySupplier: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    amount: string;
+                    /** @enum {string} */
+                    method: "CASH" | "BANK" | "BKASH" | "NAGAD" | "ROCKET" | "CHEQUE" | "OTHER";
+                    reference: string | null;
+                    /** Format: date */
+                    paidOn: string;
+                    note: string | null;
+                    /** Format: uuid */
+                    supplierId: string;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        number: string;
+                        supplier: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        amount: string;
+                        /** @enum {string} */
+                        method: "CASH" | "BANK" | "BKASH" | "NAGAD" | "ROCKET" | "CHEQUE" | "OTHER";
+                        reference: string | null;
+                        /** Format: date */
+                        paidOn: string;
+                        note: string | null;
+                        /** @enum {string} */
+                        status: "POSTED" | "VOIDED";
+                        receipt: {
+                            /** Format: uuid */
+                            id: string;
+                            number: string;
+                        } | null;
+                        createdBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        /** Format: date-time */
+                        createdAt: string;
+                        voidedBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        /** Format: date-time */
+                        voidedAt: string | null;
+                        voidReason: string | null;
+                    };
+                };
+            };
+        };
+    };
+    getSupplierPayment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        number: string;
+                        supplier: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        amount: string;
+                        /** @enum {string} */
+                        method: "CASH" | "BANK" | "BKASH" | "NAGAD" | "ROCKET" | "CHEQUE" | "OTHER";
+                        reference: string | null;
+                        /** Format: date */
+                        paidOn: string;
+                        note: string | null;
+                        /** @enum {string} */
+                        status: "POSTED" | "VOIDED";
+                        receipt: {
+                            /** Format: uuid */
+                            id: string;
+                            number: string;
+                        } | null;
+                        createdBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        /** Format: date-time */
+                        createdAt: string;
+                        voidedBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        /** Format: date-time */
+                        voidedAt: string | null;
+                        voidReason: string | null;
+                    };
+                };
+            };
+        };
+    };
+    voidSupplierPayment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    reason: string;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        number: string;
+                        supplier: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        amount: string;
+                        /** @enum {string} */
+                        method: "CASH" | "BANK" | "BKASH" | "NAGAD" | "ROCKET" | "CHEQUE" | "OTHER";
+                        reference: string | null;
+                        /** Format: date */
+                        paidOn: string;
+                        note: string | null;
+                        /** @enum {string} */
+                        status: "POSTED" | "VOIDED";
+                        receipt: {
+                            /** Format: uuid */
+                            id: string;
+                            number: string;
+                        } | null;
+                        createdBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        /** Format: date-time */
+                        createdAt: string;
+                        voidedBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        /** Format: date-time */
+                        voidedAt: string | null;
+                        voidReason: string | null;
+                    };
+                };
+            };
+        };
+    };
+    listPurchaseOrders: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+                status?: "DRAFT" | "ORDERED" | "PARTIAL" | "RECEIVED" | "CLOSED" | "CANCELLED";
+                supplierId?: string;
+                open?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: {
+                            /** Format: uuid */
+                            id: string;
+                            number: string;
+                            supplier: {
+                                /** Format: uuid */
+                                id: string;
+                                code: string;
+                                name: string;
+                            };
+                            location: {
+                                /** Format: uuid */
+                                id: string;
+                                code: string;
+                                name: string;
+                            };
+                            /** @enum {string} */
+                            status: "DRAFT" | "ORDERED" | "PARTIAL" | "RECEIVED" | "CLOSED" | "CANCELLED";
+                            /** Format: date */
+                            expectedOn: string | null;
+                            lineCount: number;
+                            orderedUnits: number;
+                            receivedUnits: number;
+                            total?: string | null;
+                            /** Format: date-time */
+                            createdAt: string;
+                            createdBy: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                        }[];
+                        meta: {
+                            page: number;
+                            pageSize: number;
+                            totalItems: number;
+                            totalPages: number;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    createPurchaseOrder: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** Format: uuid */
+                    supplierId: string;
+                    /** Format: uuid */
+                    locationId: string;
+                    /** Format: date */
+                    expectedOn: string | null;
+                    note: string | null;
+                    lines: {
+                        /** Format: uuid */
+                        variantId: string;
+                        quantity: number;
+                        unitPrice: string;
+                    }[];
+                    place: boolean;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        number: string;
+                        supplier: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        location: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        /** @enum {string} */
+                        status: "DRAFT" | "ORDERED" | "PARTIAL" | "RECEIVED" | "CLOSED" | "CANCELLED";
+                        /** Format: date */
+                        expectedOn: string | null;
+                        lineCount: number;
+                        orderedUnits: number;
+                        receivedUnits: number;
+                        total?: string | null;
+                        /** Format: date-time */
+                        createdAt: string;
+                        createdBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        note: string | null;
+                        /** Format: date-time */
+                        orderedAt: string | null;
+                        lines: {
+                            /** Format: uuid */
+                            variantId: string;
+                            productName: string;
+                            variantLabel: string;
+                            sku: string;
+                            /** Format: uuid */
+                            lineId: string;
+                            quantity: number;
+                            received: number;
+                            unitPrice?: string | null;
+                        }[];
+                        receipts: {
+                            /** Format: uuid */
+                            id: string;
+                            number: string;
+                            /** Format: date-time */
+                            receivedAt: string;
+                            /** @enum {string} */
+                            status: "POSTED" | "VOIDED";
+                        }[];
+                        can: {
+                            edit: boolean;
+                            place: boolean;
+                            receive: boolean;
+                            close: boolean;
+                            cancel: boolean;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    getPurchaseOrder: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        number: string;
+                        supplier: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        location: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        /** @enum {string} */
+                        status: "DRAFT" | "ORDERED" | "PARTIAL" | "RECEIVED" | "CLOSED" | "CANCELLED";
+                        /** Format: date */
+                        expectedOn: string | null;
+                        lineCount: number;
+                        orderedUnits: number;
+                        receivedUnits: number;
+                        total?: string | null;
+                        /** Format: date-time */
+                        createdAt: string;
+                        createdBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        note: string | null;
+                        /** Format: date-time */
+                        orderedAt: string | null;
+                        lines: {
+                            /** Format: uuid */
+                            variantId: string;
+                            productName: string;
+                            variantLabel: string;
+                            sku: string;
+                            /** Format: uuid */
+                            lineId: string;
+                            quantity: number;
+                            received: number;
+                            unitPrice?: string | null;
+                        }[];
+                        receipts: {
+                            /** Format: uuid */
+                            id: string;
+                            number: string;
+                            /** Format: date-time */
+                            receivedAt: string;
+                            /** @enum {string} */
+                            status: "POSTED" | "VOIDED";
+                        }[];
+                        can: {
+                            edit: boolean;
+                            place: boolean;
+                            receive: boolean;
+                            close: boolean;
+                            cancel: boolean;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    updatePurchaseOrder: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** Format: uuid */
+                    supplierId: string;
+                    /** Format: uuid */
+                    locationId: string;
+                    /** Format: date */
+                    expectedOn: string | null;
+                    note: string | null;
+                    lines: {
+                        /** Format: uuid */
+                        variantId: string;
+                        quantity: number;
+                        unitPrice: string;
+                    }[];
+                    place: boolean;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        number: string;
+                        supplier: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        location: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        /** @enum {string} */
+                        status: "DRAFT" | "ORDERED" | "PARTIAL" | "RECEIVED" | "CLOSED" | "CANCELLED";
+                        /** Format: date */
+                        expectedOn: string | null;
+                        lineCount: number;
+                        orderedUnits: number;
+                        receivedUnits: number;
+                        total?: string | null;
+                        /** Format: date-time */
+                        createdAt: string;
+                        createdBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        note: string | null;
+                        /** Format: date-time */
+                        orderedAt: string | null;
+                        lines: {
+                            /** Format: uuid */
+                            variantId: string;
+                            productName: string;
+                            variantLabel: string;
+                            sku: string;
+                            /** Format: uuid */
+                            lineId: string;
+                            quantity: number;
+                            received: number;
+                            unitPrice?: string | null;
+                        }[];
+                        receipts: {
+                            /** Format: uuid */
+                            id: string;
+                            number: string;
+                            /** Format: date-time */
+                            receivedAt: string;
+                            /** @enum {string} */
+                            status: "POSTED" | "VOIDED";
+                        }[];
+                        can: {
+                            edit: boolean;
+                            place: boolean;
+                            receive: boolean;
+                            close: boolean;
+                            cancel: boolean;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    placePurchaseOrder: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        number: string;
+                        supplier: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        location: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        /** @enum {string} */
+                        status: "DRAFT" | "ORDERED" | "PARTIAL" | "RECEIVED" | "CLOSED" | "CANCELLED";
+                        /** Format: date */
+                        expectedOn: string | null;
+                        lineCount: number;
+                        orderedUnits: number;
+                        receivedUnits: number;
+                        total?: string | null;
+                        /** Format: date-time */
+                        createdAt: string;
+                        createdBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        note: string | null;
+                        /** Format: date-time */
+                        orderedAt: string | null;
+                        lines: {
+                            /** Format: uuid */
+                            variantId: string;
+                            productName: string;
+                            variantLabel: string;
+                            sku: string;
+                            /** Format: uuid */
+                            lineId: string;
+                            quantity: number;
+                            received: number;
+                            unitPrice?: string | null;
+                        }[];
+                        receipts: {
+                            /** Format: uuid */
+                            id: string;
+                            number: string;
+                            /** Format: date-time */
+                            receivedAt: string;
+                            /** @enum {string} */
+                            status: "POSTED" | "VOIDED";
+                        }[];
+                        can: {
+                            edit: boolean;
+                            place: boolean;
+                            receive: boolean;
+                            close: boolean;
+                            cancel: boolean;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    closePurchaseOrder: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        number: string;
+                        supplier: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        location: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        /** @enum {string} */
+                        status: "DRAFT" | "ORDERED" | "PARTIAL" | "RECEIVED" | "CLOSED" | "CANCELLED";
+                        /** Format: date */
+                        expectedOn: string | null;
+                        lineCount: number;
+                        orderedUnits: number;
+                        receivedUnits: number;
+                        total?: string | null;
+                        /** Format: date-time */
+                        createdAt: string;
+                        createdBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        note: string | null;
+                        /** Format: date-time */
+                        orderedAt: string | null;
+                        lines: {
+                            /** Format: uuid */
+                            variantId: string;
+                            productName: string;
+                            variantLabel: string;
+                            sku: string;
+                            /** Format: uuid */
+                            lineId: string;
+                            quantity: number;
+                            received: number;
+                            unitPrice?: string | null;
+                        }[];
+                        receipts: {
+                            /** Format: uuid */
+                            id: string;
+                            number: string;
+                            /** Format: date-time */
+                            receivedAt: string;
+                            /** @enum {string} */
+                            status: "POSTED" | "VOIDED";
+                        }[];
+                        can: {
+                            edit: boolean;
+                            place: boolean;
+                            receive: boolean;
+                            close: boolean;
+                            cancel: boolean;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    cancelPurchaseOrder: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        number: string;
+                        supplier: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        location: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        /** @enum {string} */
+                        status: "DRAFT" | "ORDERED" | "PARTIAL" | "RECEIVED" | "CLOSED" | "CANCELLED";
+                        /** Format: date */
+                        expectedOn: string | null;
+                        lineCount: number;
+                        orderedUnits: number;
+                        receivedUnits: number;
+                        total?: string | null;
+                        /** Format: date-time */
+                        createdAt: string;
+                        createdBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        note: string | null;
+                        /** Format: date-time */
+                        orderedAt: string | null;
+                        lines: {
+                            /** Format: uuid */
+                            variantId: string;
+                            productName: string;
+                            variantLabel: string;
+                            sku: string;
+                            /** Format: uuid */
+                            lineId: string;
+                            quantity: number;
+                            received: number;
+                            unitPrice?: string | null;
+                        }[];
+                        receipts: {
+                            /** Format: uuid */
+                            id: string;
+                            number: string;
+                            /** Format: date-time */
+                            receivedAt: string;
+                            /** @enum {string} */
+                            status: "POSTED" | "VOIDED";
+                        }[];
+                        can: {
+                            edit: boolean;
+                            place: boolean;
+                            receive: boolean;
+                            close: boolean;
+                            cancel: boolean;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    listGoodsReceipts: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+                supplierId?: string;
+                status?: "POSTED" | "VOIDED";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: {
+                            /** Format: uuid */
+                            id: string;
+                            number: string;
+                            supplier: {
+                                /** Format: uuid */
+                                id: string;
+                                code: string;
+                                name: string;
+                            };
+                            location: {
+                                /** Format: uuid */
+                                id: string;
+                                code: string;
+                                name: string;
+                            };
+                            order: {
+                                /** Format: uuid */
+                                id: string;
+                                number: string;
+                            } | null;
+                            supplierBillNo: string | null;
+                            /** Format: date */
+                            billDate: string;
+                            /** Format: date */
+                            dueDate: string;
+                            /** @enum {string} */
+                            status: "POSTED" | "VOIDED";
+                            lineCount: number;
+                            units: number;
+                            total?: string | null;
+                            /** Format: date-time */
+                            receivedAt: string;
+                            receivedBy: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                        }[];
+                        meta: {
+                            page: number;
+                            pageSize: number;
+                            totalItems: number;
+                            totalPages: number;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    receiveGoods: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** Format: uuid */
+                    supplierId: string;
+                    /** Format: uuid */
+                    locationId: string;
+                    /** Format: uuid */
+                    orderId: string | null;
+                    supplierBillNo: string | null;
+                    /** Format: date */
+                    billDate: string;
+                    note: string | null;
+                    lines: {
+                        /** Format: uuid */
+                        variantId: string;
+                        quantity: number;
+                        unitPrice: string | null;
+                    }[];
+                    discount: string;
+                    transportCost: string;
+                    payNow: {
+                        amount: string;
+                        /** @enum {string} */
+                        method: "CASH" | "BANK" | "BKASH" | "NAGAD" | "ROCKET" | "CHEQUE" | "OTHER";
+                        reference: string | null;
+                    } | null;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        number: string;
+                        supplier: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        location: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        order: {
+                            /** Format: uuid */
+                            id: string;
+                            number: string;
+                        } | null;
+                        supplierBillNo: string | null;
+                        /** Format: date */
+                        billDate: string;
+                        /** Format: date */
+                        dueDate: string;
+                        /** @enum {string} */
+                        status: "POSTED" | "VOIDED";
+                        lineCount: number;
+                        units: number;
+                        total?: string | null;
+                        /** Format: date-time */
+                        receivedAt: string;
+                        receivedBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        note: string | null;
+                        money: {
+                            subtotal: string;
+                            discount: string;
+                            transportCost: string;
+                            total: string;
+                            paid: string;
+                        } | null;
+                        lines: {
+                            /** Format: uuid */
+                            variantId: string;
+                            productName: string;
+                            variantLabel: string;
+                            sku: string;
+                            quantity: number;
+                            returned: number;
+                            barcode: string | null;
+                            retailPrice: string;
+                            unitPrice?: string | null;
+                            landedUnitCost?: string | null;
+                        }[];
+                        payments: {
+                            /** Format: uuid */
+                            id: string;
+                            number: string;
+                            amount: string;
+                            /** @enum {string} */
+                            status: "POSTED" | "VOIDED";
+                        }[];
+                        /** Format: date-time */
+                        voidedAt: string | null;
+                        voidedBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        voidReason: string | null;
+                        can: {
+                            void: boolean;
+                            return: boolean;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    getGoodsReceipt: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        number: string;
+                        supplier: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        location: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        order: {
+                            /** Format: uuid */
+                            id: string;
+                            number: string;
+                        } | null;
+                        supplierBillNo: string | null;
+                        /** Format: date */
+                        billDate: string;
+                        /** Format: date */
+                        dueDate: string;
+                        /** @enum {string} */
+                        status: "POSTED" | "VOIDED";
+                        lineCount: number;
+                        units: number;
+                        total?: string | null;
+                        /** Format: date-time */
+                        receivedAt: string;
+                        receivedBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        note: string | null;
+                        money: {
+                            subtotal: string;
+                            discount: string;
+                            transportCost: string;
+                            total: string;
+                            paid: string;
+                        } | null;
+                        lines: {
+                            /** Format: uuid */
+                            variantId: string;
+                            productName: string;
+                            variantLabel: string;
+                            sku: string;
+                            quantity: number;
+                            returned: number;
+                            barcode: string | null;
+                            retailPrice: string;
+                            unitPrice?: string | null;
+                            landedUnitCost?: string | null;
+                        }[];
+                        payments: {
+                            /** Format: uuid */
+                            id: string;
+                            number: string;
+                            amount: string;
+                            /** @enum {string} */
+                            status: "POSTED" | "VOIDED";
+                        }[];
+                        /** Format: date-time */
+                        voidedAt: string | null;
+                        voidedBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        voidReason: string | null;
+                        can: {
+                            void: boolean;
+                            return: boolean;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    voidGoodsReceipt: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    reason: string;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        number: string;
+                        supplier: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        location: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        order: {
+                            /** Format: uuid */
+                            id: string;
+                            number: string;
+                        } | null;
+                        supplierBillNo: string | null;
+                        /** Format: date */
+                        billDate: string;
+                        /** Format: date */
+                        dueDate: string;
+                        /** @enum {string} */
+                        status: "POSTED" | "VOIDED";
+                        lineCount: number;
+                        units: number;
+                        total?: string | null;
+                        /** Format: date-time */
+                        receivedAt: string;
+                        receivedBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        note: string | null;
+                        money: {
+                            subtotal: string;
+                            discount: string;
+                            transportCost: string;
+                            total: string;
+                            paid: string;
+                        } | null;
+                        lines: {
+                            /** Format: uuid */
+                            variantId: string;
+                            productName: string;
+                            variantLabel: string;
+                            sku: string;
+                            quantity: number;
+                            returned: number;
+                            barcode: string | null;
+                            retailPrice: string;
+                            unitPrice?: string | null;
+                            landedUnitCost?: string | null;
+                        }[];
+                        payments: {
+                            /** Format: uuid */
+                            id: string;
+                            number: string;
+                            amount: string;
+                            /** @enum {string} */
+                            status: "POSTED" | "VOIDED";
+                        }[];
+                        /** Format: date-time */
+                        voidedAt: string | null;
+                        voidedBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        voidReason: string | null;
+                        can: {
+                            void: boolean;
+                            return: boolean;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    listPurchaseReturns: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+                supplierId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: {
+                            /** Format: uuid */
+                            id: string;
+                            number: string;
+                            supplier: {
+                                /** Format: uuid */
+                                id: string;
+                                code: string;
+                                name: string;
+                            };
+                            location: {
+                                /** Format: uuid */
+                                id: string;
+                                code: string;
+                                name: string;
+                            };
+                            receipt: {
+                                /** Format: uuid */
+                                id: string;
+                                number: string;
+                            } | null;
+                            /** @enum {string} */
+                            status: "POSTED" | "VOIDED";
+                            lineCount: number;
+                            units: number;
+                            total?: string | null;
+                            /** Format: date-time */
+                            createdAt: string;
+                            createdBy: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                        }[];
+                        meta: {
+                            page: number;
+                            pageSize: number;
+                            totalItems: number;
+                            totalPages: number;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    returnToSupplier: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** Format: uuid */
+                    supplierId: string;
+                    /** Format: uuid */
+                    locationId: string;
+                    /** Format: uuid */
+                    receiptId: string | null;
+                    note: string | null;
+                    lines: {
+                        /** Format: uuid */
+                        variantId: string;
+                        quantity: number;
+                    }[];
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        number: string;
+                        supplier: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        location: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        receipt: {
+                            /** Format: uuid */
+                            id: string;
+                            number: string;
+                        } | null;
+                        /** @enum {string} */
+                        status: "POSTED" | "VOIDED";
+                        lineCount: number;
+                        units: number;
+                        total?: string | null;
+                        /** Format: date-time */
+                        createdAt: string;
+                        createdBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        note: string | null;
+                        lines: {
+                            /** Format: uuid */
+                            variantId: string;
+                            productName: string;
+                            variantLabel: string;
+                            sku: string;
+                            quantity: number;
+                            unitCost?: string | null;
+                        }[];
+                        /** Format: date-time */
+                        voidedAt: string | null;
+                        voidedBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        voidReason: string | null;
+                        can: {
+                            void: boolean;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    getPurchaseReturn: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        number: string;
+                        supplier: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        location: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        receipt: {
+                            /** Format: uuid */
+                            id: string;
+                            number: string;
+                        } | null;
+                        /** @enum {string} */
+                        status: "POSTED" | "VOIDED";
+                        lineCount: number;
+                        units: number;
+                        total?: string | null;
+                        /** Format: date-time */
+                        createdAt: string;
+                        createdBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        note: string | null;
+                        lines: {
+                            /** Format: uuid */
+                            variantId: string;
+                            productName: string;
+                            variantLabel: string;
+                            sku: string;
+                            quantity: number;
+                            unitCost?: string | null;
+                        }[];
+                        /** Format: date-time */
+                        voidedAt: string | null;
+                        voidedBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        voidReason: string | null;
+                        can: {
+                            void: boolean;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    voidPurchaseReturn: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    reason: string;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        number: string;
+                        supplier: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        location: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        receipt: {
+                            /** Format: uuid */
+                            id: string;
+                            number: string;
+                        } | null;
+                        /** @enum {string} */
+                        status: "POSTED" | "VOIDED";
+                        lineCount: number;
+                        units: number;
+                        total?: string | null;
+                        /** Format: date-time */
+                        createdAt: string;
+                        createdBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        note: string | null;
+                        lines: {
+                            /** Format: uuid */
+                            variantId: string;
+                            productName: string;
+                            variantLabel: string;
+                            sku: string;
+                            quantity: number;
+                            unitCost?: string | null;
+                        }[];
+                        /** Format: date-time */
+                        voidedAt: string | null;
+                        voidedBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        voidReason: string | null;
+                        can: {
+                            void: boolean;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    listProductionReceipts: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: {
+                            /** Format: uuid */
+                            id: string;
+                            number: string;
+                            location: {
+                                /** Format: uuid */
+                                id: string;
+                                code: string;
+                                name: string;
+                            };
+                            /** @enum {string} */
+                            status: "POSTED" | "VOIDED";
+                            lineCount: number;
+                            units: number;
+                            /** Format: date-time */
+                            createdAt: string;
+                            createdBy: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                        }[];
+                        meta: {
+                            page: number;
+                            pageSize: number;
+                            totalItems: number;
+                            totalPages: number;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    receiveProduction: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** Format: uuid */
+                    locationId: string;
+                    note: string | null;
+                    lines: {
+                        /** Format: uuid */
+                        variantId: string;
+                        quantity: number;
+                        unitCost: string | null;
+                    }[];
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        number: string;
+                        location: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        /** @enum {string} */
+                        status: "POSTED" | "VOIDED";
+                        lineCount: number;
+                        units: number;
+                        /** Format: date-time */
+                        createdAt: string;
+                        createdBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        note: string | null;
+                        lines: {
+                            /** Format: uuid */
+                            variantId: string;
+                            productName: string;
+                            variantLabel: string;
+                            sku: string;
+                            quantity: number;
+                            unitCost?: string | null;
+                        }[];
+                        /** Format: date-time */
+                        voidedAt: string | null;
+                        voidedBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        voidReason: string | null;
+                        can: {
+                            void: boolean;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    getProductionReceipt: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        number: string;
+                        location: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        /** @enum {string} */
+                        status: "POSTED" | "VOIDED";
+                        lineCount: number;
+                        units: number;
+                        /** Format: date-time */
+                        createdAt: string;
+                        createdBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        note: string | null;
+                        lines: {
+                            /** Format: uuid */
+                            variantId: string;
+                            productName: string;
+                            variantLabel: string;
+                            sku: string;
+                            quantity: number;
+                            unitCost?: string | null;
+                        }[];
+                        /** Format: date-time */
+                        voidedAt: string | null;
+                        voidedBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        voidReason: string | null;
+                        can: {
+                            void: boolean;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    voidProductionReceipt: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    reason: string;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        number: string;
+                        location: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        /** @enum {string} */
+                        status: "POSTED" | "VOIDED";
+                        lineCount: number;
+                        units: number;
+                        /** Format: date-time */
+                        createdAt: string;
+                        createdBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        note: string | null;
+                        lines: {
+                            /** Format: uuid */
+                            variantId: string;
+                            productName: string;
+                            variantLabel: string;
+                            sku: string;
+                            quantity: number;
+                            unitCost?: string | null;
+                        }[];
+                        /** Format: date-time */
+                        voidedAt: string | null;
+                        voidedBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        voidReason: string | null;
+                        can: {
+                            void: boolean;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    listRestock: {
+        parameters: {
+            query: {
+                locationId: string;
+                supplierId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        location: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        rows: {
+                            /** Format: uuid */
+                            variantId: string;
+                            productName: string;
+                            variantLabel: string;
+                            sku: string;
+                            barcode: string | null;
+                            onHand: number;
+                            reorderLevel: number | null;
+                            onOrder: number;
+                            sold30: number;
+                            suggested: number;
+                            lastPurchase: {
+                                supplier: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    name: string;
+                                };
+                                /** Format: date-time */
+                                at: string;
+                                unitCost?: string | null;
+                            } | null;
+                        }[];
+                    };
+                };
+            };
+        };
+    };
+    exportRestock: {
+        parameters: {
+            query: {
+                locationId: string;
+                supplierId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description An Excel workbook. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    listCustomers: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+                search?: string;
+                filter?: "all" | "owing" | "inactive";
+                kind?: "RETAIL" | "WHOLESALE";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                            phone: string;
+                            /** @enum {string} */
+                            kind: "RETAIL" | "WHOLESALE";
+                            isActive: boolean;
+                            balance: string;
+                            creditLimit: string | null;
+                            /** Format: date-time */
+                            lastActivityAt: string | null;
+                        }[];
+                        meta: {
+                            page: number;
+                            pageSize: number;
+                            totalItems: number;
+                            totalPages: number;
+                        };
+                        owedTotal: string;
+                    };
+                };
+            };
+        };
+    };
+    createCustomer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    name: string;
+                    phone: string;
+                    address: string | null;
+                    note: string | null;
+                    /** @enum {string} */
+                    kind: "RETAIL" | "WHOLESALE";
+                    creditLimit?: string | null;
+                    creditDays?: number | null;
+                    openingBalance: string;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        code: string;
+                        name: string;
+                        phone: string;
+                        /** @enum {string} */
+                        kind: "RETAIL" | "WHOLESALE";
+                        isActive: boolean;
+                        balance: string;
+                        creditLimit: string | null;
+                        /** Format: date-time */
+                        lastActivityAt: string | null;
+                        address: string | null;
+                        note: string | null;
+                        /** Format: date-time */
+                        createdAt: string;
+                        createdBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        purchases: {
+                            count: number;
+                            total: string;
+                        };
+                        paidTotal: string;
+                        mergedInto: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        } | null;
+                        creditDays: number | null;
+                        aging: {
+                            buckets: {
+                                current: string;
+                                days31to60: string;
+                                days61to90: string;
+                                over90: string;
+                            };
+                            overdue: string;
+                            oldestDays: number | null;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    getCustomerAging: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+                kind?: "all" | "RETAIL" | "WHOLESALE";
+                search?: string;
+                filter?: "all" | "overdue" | "over_limit";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                            /** @enum {string} */
+                            kind: "RETAIL" | "WHOLESALE";
+                            balance: string;
+                            creditLimit: string | null;
+                            creditDays: number | null;
+                            buckets: {
+                                current: string;
+                                days31to60: string;
+                                days61to90: string;
+                                over90: string;
+                            };
+                            overdue: string;
+                            oldestDays: number | null;
+                        }[];
+                        meta: {
+                            page: number;
+                            pageSize: number;
+                            totalItems: number;
+                            totalPages: number;
+                        };
+                        totals: {
+                            current: string;
+                            days31to60: string;
+                            days61to90: string;
+                            over90: string;
+                            balance: string;
+                            overdue: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    getCustomerContext: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        collectAt: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        }[];
+                        shop: string;
+                    };
+                };
+            };
+        };
+    };
+    getCustomer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        code: string;
+                        name: string;
+                        phone: string;
+                        /** @enum {string} */
+                        kind: "RETAIL" | "WHOLESALE";
+                        isActive: boolean;
+                        balance: string;
+                        creditLimit: string | null;
+                        /** Format: date-time */
+                        lastActivityAt: string | null;
+                        address: string | null;
+                        note: string | null;
+                        /** Format: date-time */
+                        createdAt: string;
+                        createdBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        purchases: {
+                            count: number;
+                            total: string;
+                        };
+                        paidTotal: string;
+                        mergedInto: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        } | null;
+                        creditDays: number | null;
+                        aging: {
+                            buckets: {
+                                current: string;
+                                days31to60: string;
+                                days61to90: string;
+                                over90: string;
+                            };
+                            overdue: string;
+                            oldestDays: number | null;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    updateCustomer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    name: string;
+                    phone: string;
+                    address: string | null;
+                    note: string | null;
+                    /** @enum {string} */
+                    kind: "RETAIL" | "WHOLESALE";
+                    creditLimit?: string | null;
+                    creditDays?: number | null;
+                    isActive: boolean;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        code: string;
+                        name: string;
+                        phone: string;
+                        /** @enum {string} */
+                        kind: "RETAIL" | "WHOLESALE";
+                        isActive: boolean;
+                        balance: string;
+                        creditLimit: string | null;
+                        /** Format: date-time */
+                        lastActivityAt: string | null;
+                        address: string | null;
+                        note: string | null;
+                        /** Format: date-time */
+                        createdAt: string;
+                        createdBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        purchases: {
+                            count: number;
+                            total: string;
+                        };
+                        paidTotal: string;
+                        mergedInto: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        } | null;
+                        creditDays: number | null;
+                        aging: {
+                            buckets: {
+                                current: string;
+                                days31to60: string;
+                                days61to90: string;
+                                over90: string;
+                            };
+                            overdue: string;
+                            oldestDays: number | null;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    getCustomerLedger: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            kind: "OPENING" | "SALE" | "PAYMENT" | "RETURN" | "SALE_VOID" | "PAYMENT_VOID" | "MERGE";
+                            amount: string;
+                            balanceAfter: string;
+                            /** Format: date-time */
+                            at: string;
+                            by: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                            location: {
+                                /** Format: uuid */
+                                id: string;
+                                code: string;
+                                name: string;
+                            } | null;
+                            sale: {
+                                /** Format: uuid */
+                                id: string;
+                                number: string;
+                            } | null;
+                            payment: {
+                                /** Format: uuid */
+                                id: string;
+                                number: string;
+                                /** @enum {string} */
+                                method: "CASH" | "CARD" | "BKASH" | "NAGAD" | "ROCKET" | "BANK";
+                                voided: boolean;
+                            } | null;
+                            return: {
+                                /** Format: uuid */
+                                id: string;
+                                number: string;
+                            } | null;
+                            other: {
+                                /** Format: uuid */
+                                id: string;
+                                code: string;
+                                name: string;
+                            } | null;
+                            note: string | null;
+                        }[];
+                        meta: {
+                            page: number;
+                            pageSize: number;
+                            totalItems: number;
+                            totalPages: number;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    collectCustomerPayment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** Format: uuid */
+                    idempotencyKey: string;
+                    /** Format: uuid */
+                    locationId: string;
+                    /** @enum {string} */
+                    method: "CASH" | "CARD" | "BKASH" | "NAGAD" | "ROCKET" | "BANK";
+                    amount: string;
+                    reference: string | null;
+                    note: string | null;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        number: string;
+                        customer: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        location: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        /** @enum {string} */
+                        method: "CASH" | "CARD" | "BKASH" | "NAGAD" | "ROCKET" | "BANK";
+                        amount: string;
+                        reference: string | null;
+                        note: string | null;
+                        receivedBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        /** Format: date-time */
+                        at: string;
+                        balanceAfter: string;
+                        voided: {
+                            /** Format: date-time */
+                            at: string;
+                            reason: string;
+                            by: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                        } | null;
+                    };
+                };
+            };
+        };
+    };
+    getCustomerPayment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                paymentId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        number: string;
+                        customer: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        location: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        /** @enum {string} */
+                        method: "CASH" | "CARD" | "BKASH" | "NAGAD" | "ROCKET" | "BANK";
+                        amount: string;
+                        reference: string | null;
+                        note: string | null;
+                        receivedBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        /** Format: date-time */
+                        at: string;
+                        balanceAfter: string;
+                        voided: {
+                            /** Format: date-time */
+                            at: string;
+                            reason: string;
+                            by: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                        } | null;
+                    };
+                };
+            };
+        };
+    };
+    voidCustomerPayment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                paymentId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    reason: string;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        number: string;
+                        customer: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        location: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        /** @enum {string} */
+                        method: "CASH" | "CARD" | "BKASH" | "NAGAD" | "ROCKET" | "BANK";
+                        amount: string;
+                        reference: string | null;
+                        note: string | null;
+                        receivedBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        /** Format: date-time */
+                        at: string;
+                        balanceAfter: string;
+                        voided: {
+                            /** Format: date-time */
+                            at: string;
+                            reason: string;
+                            by: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                        } | null;
+                    };
+                };
+            };
+        };
+    };
+    mergeCustomer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** Format: uuid */
+                    fromId: string;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        code: string;
+                        name: string;
+                        phone: string;
+                        /** @enum {string} */
+                        kind: "RETAIL" | "WHOLESALE";
+                        isActive: boolean;
+                        balance: string;
+                        creditLimit: string | null;
+                        /** Format: date-time */
+                        lastActivityAt: string | null;
+                        address: string | null;
+                        note: string | null;
+                        /** Format: date-time */
+                        createdAt: string;
+                        createdBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        purchases: {
+                            count: number;
+                            total: string;
+                        };
+                        paidTotal: string;
+                        mergedInto: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        } | null;
+                        creditDays: number | null;
+                        aging: {
+                            buckets: {
+                                current: string;
+                                days31to60: string;
+                                days61to90: string;
+                                over90: string;
+                            };
+                            overdue: string;
+                            oldestDays: number | null;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    getBusinessProfile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        name: string;
+                        phone: string;
+                        address: string;
+                    };
+                };
+            };
+        };
+    };
+    setBusinessProfile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    name: string;
+                    phone: string;
+                    address: string;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        name: string;
+                        phone: string;
+                        address: string;
+                    };
+                };
+            };
+        };
+    };
+    getSalesSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        receiptFooter: string;
+                        /** @default null */
+                        cashAlert: string | null;
+                        /** @default 7 */
+                        returnDays: number | null;
+                    };
+                };
+            };
+        };
+    };
+    setSalesSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    receiptFooter: string;
+                    /** @default null */
+                    cashAlert?: string | null;
+                    /** @default 7 */
+                    returnDays?: number | null;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        receiptFooter: string;
+                        /** @default null */
+                        cashAlert: string | null;
+                        /** @default 7 */
+                        returnDays: number | null;
+                    };
+                };
+            };
+        };
+    };
+    getSmsSetup: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        settings: {
+                            enabled: boolean;
+                            /** @enum {string} */
+                            provider: "bulksmsbd" | "smsgat" | "alpha" | "automas";
+                            senderId: string;
+                            testMode: boolean;
+                        };
+                        gateways: {
+                            /** @enum {string} */
+                            provider: "bulksmsbd" | "smsgat" | "alpha" | "automas";
+                            connected: boolean;
+                            keyHint: string | null;
+                            /** Format: date-time */
+                            connectedAt: string | null;
+                        }[];
+                    };
+                };
+            };
+        };
+    };
+    saveSmsSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    enabled: boolean;
+                    /** @enum {string} */
+                    provider: "bulksmsbd" | "smsgat" | "alpha" | "automas";
+                    senderId: string;
+                    testMode: boolean;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        settings: {
+                            enabled: boolean;
+                            /** @enum {string} */
+                            provider: "bulksmsbd" | "smsgat" | "alpha" | "automas";
+                            senderId: string;
+                            testMode: boolean;
+                        };
+                        gateways: {
+                            /** @enum {string} */
+                            provider: "bulksmsbd" | "smsgat" | "alpha" | "automas";
+                            connected: boolean;
+                            keyHint: string | null;
+                            /** Format: date-time */
+                            connectedAt: string | null;
+                        }[];
+                    };
+                };
+            };
+        };
+    };
+    connectSmsGateway: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                provider: "bulksmsbd" | "smsgat" | "alpha" | "automas";
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    apiKey: string;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        settings: {
+                            enabled: boolean;
+                            /** @enum {string} */
+                            provider: "bulksmsbd" | "smsgat" | "alpha" | "automas";
+                            senderId: string;
+                            testMode: boolean;
+                        };
+                        gateways: {
+                            /** @enum {string} */
+                            provider: "bulksmsbd" | "smsgat" | "alpha" | "automas";
+                            connected: boolean;
+                            keyHint: string | null;
+                            /** Format: date-time */
+                            connectedAt: string | null;
+                        }[];
+                    };
+                };
+            };
+        };
+    };
+    disconnectSmsGateway: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                provider: "bulksmsbd" | "smsgat" | "alpha" | "automas";
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        settings: {
+                            enabled: boolean;
+                            /** @enum {string} */
+                            provider: "bulksmsbd" | "smsgat" | "alpha" | "automas";
+                            senderId: string;
+                            testMode: boolean;
+                        };
+                        gateways: {
+                            /** @enum {string} */
+                            provider: "bulksmsbd" | "smsgat" | "alpha" | "automas";
+                            connected: boolean;
+                            keyHint: string | null;
+                            /** Format: date-time */
+                            connectedAt: string | null;
+                        }[];
+                    };
+                };
+            };
+        };
+    };
+    getSmsBalance: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                provider: "bulksmsbd" | "smsgat" | "alpha" | "automas";
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        amount: number | null;
+                        currency: string | null;
+                    };
+                };
+            };
+        };
+    };
+    listSmsTemplates: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        templates: {
+                            /** @enum {string} */
+                            event: "sale" | "credit_sale" | "payment" | "reminder";
+                            enabled: boolean;
+                            body: string;
+                            isDefault: boolean;
+                            /** Format: date-time */
+                            updatedAt: string | null;
+                            updatedBy: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                        }[];
+                    };
+                };
+            };
+        };
+    };
+    saveSmsTemplate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                event: "sale" | "credit_sale" | "payment" | "reminder";
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    enabled: boolean;
+                    body: string;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        templates: {
+                            /** @enum {string} */
+                            event: "sale" | "credit_sale" | "payment" | "reminder";
+                            enabled: boolean;
+                            body: string;
+                            isDefault: boolean;
+                            /** Format: date-time */
+                            updatedAt: string | null;
+                            updatedBy: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                        }[];
+                    };
+                };
+            };
+        };
+    };
+    sendTestSms: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    to: string;
+                    body: string;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        /** @enum {string} */
+                        event: "sale" | "credit_sale" | "payment" | "reminder" | "test";
+                        phone: string;
+                        body: string;
+                        segments: number;
+                        /** @enum {string} */
+                        encoding: "GSM" | "UNICODE";
+                        /** @enum {string} */
+                        status: "QUEUED" | "RETRY" | "SENT" | "DELIVERED" | "FAILED" | "SKIPPED" | "VALIDATED" | "LOGGED";
+                        /** @enum {string|null} */
+                        provider: "bulksmsbd" | "smsgat" | "alpha" | "automas" | null;
+                        senderId: string | null;
+                        testMode: boolean;
+                        error: string | null;
+                        attempts: number;
+                        customer: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        } | null;
+                        sale: {
+                            /** Format: uuid */
+                            id: string;
+                            number: string;
+                        } | null;
+                        payment: {
+                            /** Format: uuid */
+                            id: string;
+                            number: string;
+                        } | null;
+                        sentBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        /** Format: date-time */
+                        createdAt: string;
+                        /** Format: date-time */
+                        sentAt: string | null;
+                        /** Format: date-time */
+                        deliveredAt: string | null;
+                    };
+                };
+            };
+        };
+    };
+    listSmsMessages: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+                status?: "QUEUED" | "RETRY" | "SENT" | "DELIVERED" | "FAILED" | "SKIPPED" | "VALIDATED" | "LOGGED";
+                event?: "sale" | "credit_sale" | "payment" | "reminder" | "test";
+                customerId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            event: "sale" | "credit_sale" | "payment" | "reminder" | "test";
+                            phone: string;
+                            body: string;
+                            segments: number;
+                            /** @enum {string} */
+                            encoding: "GSM" | "UNICODE";
+                            /** @enum {string} */
+                            status: "QUEUED" | "RETRY" | "SENT" | "DELIVERED" | "FAILED" | "SKIPPED" | "VALIDATED" | "LOGGED";
+                            /** @enum {string|null} */
+                            provider: "bulksmsbd" | "smsgat" | "alpha" | "automas" | null;
+                            senderId: string | null;
+                            testMode: boolean;
+                            error: string | null;
+                            attempts: number;
+                            customer: {
+                                /** Format: uuid */
+                                id: string;
+                                code: string;
+                                name: string;
+                            } | null;
+                            sale: {
+                                /** Format: uuid */
+                                id: string;
+                                number: string;
+                            } | null;
+                            payment: {
+                                /** Format: uuid */
+                                id: string;
+                                number: string;
+                            } | null;
+                            sentBy: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                            /** Format: date-time */
+                            createdAt: string;
+                            /** Format: date-time */
+                            sentAt: string | null;
+                            /** Format: date-time */
+                            deliveredAt: string | null;
+                        }[];
+                        meta: {
+                            page: number;
+                            pageSize: number;
+                            totalItems: number;
+                            totalPages: number;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    getSmsMessage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        /** @enum {string} */
+                        event: "sale" | "credit_sale" | "payment" | "reminder" | "test";
+                        phone: string;
+                        body: string;
+                        segments: number;
+                        /** @enum {string} */
+                        encoding: "GSM" | "UNICODE";
+                        /** @enum {string} */
+                        status: "QUEUED" | "RETRY" | "SENT" | "DELIVERED" | "FAILED" | "SKIPPED" | "VALIDATED" | "LOGGED";
+                        /** @enum {string|null} */
+                        provider: "bulksmsbd" | "smsgat" | "alpha" | "automas" | null;
+                        senderId: string | null;
+                        testMode: boolean;
+                        error: string | null;
+                        attempts: number;
+                        customer: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        } | null;
+                        sale: {
+                            /** Format: uuid */
+                            id: string;
+                            number: string;
+                        } | null;
+                        payment: {
+                            /** Format: uuid */
+                            id: string;
+                            number: string;
+                        } | null;
+                        sentBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        /** Format: date-time */
+                        createdAt: string;
+                        /** Format: date-time */
+                        sentAt: string | null;
+                        /** Format: date-time */
+                        deliveredAt: string | null;
+                    };
+                };
+            };
+        };
+    };
+    resendSms: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        /** @enum {string} */
+                        event: "sale" | "credit_sale" | "payment" | "reminder" | "test";
+                        phone: string;
+                        body: string;
+                        segments: number;
+                        /** @enum {string} */
+                        encoding: "GSM" | "UNICODE";
+                        /** @enum {string} */
+                        status: "QUEUED" | "RETRY" | "SENT" | "DELIVERED" | "FAILED" | "SKIPPED" | "VALIDATED" | "LOGGED";
+                        /** @enum {string|null} */
+                        provider: "bulksmsbd" | "smsgat" | "alpha" | "automas" | null;
+                        senderId: string | null;
+                        testMode: boolean;
+                        error: string | null;
+                        attempts: number;
+                        customer: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        } | null;
+                        sale: {
+                            /** Format: uuid */
+                            id: string;
+                            number: string;
+                        } | null;
+                        payment: {
+                            /** Format: uuid */
+                            id: string;
+                            number: string;
+                        } | null;
+                        sentBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        /** Format: date-time */
+                        createdAt: string;
+                        /** Format: date-time */
+                        sentAt: string | null;
+                        /** Format: date-time */
+                        deliveredAt: string | null;
+                    };
+                };
+            };
+        };
+    };
+    previewCustomerReminder: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        body: string;
+                    };
+                };
+            };
+        };
+    };
+    remindCustomer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    body: string | null;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        /** @enum {string} */
+                        event: "sale" | "credit_sale" | "payment" | "reminder" | "test";
+                        phone: string;
+                        body: string;
+                        segments: number;
+                        /** @enum {string} */
+                        encoding: "GSM" | "UNICODE";
+                        /** @enum {string} */
+                        status: "QUEUED" | "RETRY" | "SENT" | "DELIVERED" | "FAILED" | "SKIPPED" | "VALIDATED" | "LOGGED";
+                        /** @enum {string|null} */
+                        provider: "bulksmsbd" | "smsgat" | "alpha" | "automas" | null;
+                        senderId: string | null;
+                        testMode: boolean;
+                        error: string | null;
+                        attempts: number;
+                        customer: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        } | null;
+                        sale: {
+                            /** Format: uuid */
+                            id: string;
+                            number: string;
+                        } | null;
+                        payment: {
+                            /** Format: uuid */
+                            id: string;
+                            number: string;
+                        } | null;
+                        sentBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        /** Format: date-time */
+                        createdAt: string;
+                        /** Format: date-time */
+                        sentAt: string | null;
+                        /** Format: date-time */
+                        deliveredAt: string | null;
+                    };
+                };
+            };
+        };
+    };
+    listStockTransfers: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+                view?: "all" | "action" | "transit" | "discrepancy";
+                locationId?: string;
+                kind?: "STANDARD" | "INSTANT";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: {
+                            /** Format: uuid */
+                            id: string;
+                            number: string;
+                            /** @enum {string} */
+                            kind: "STANDARD" | "INSTANT";
+                            /** @enum {string} */
+                            status: "REQUESTED" | "APPROVED" | "DISPATCHED" | "RECEIVED" | "CANCELLED";
+                            /** @enum {string} */
+                            discrepancy: "NONE" | "OPEN" | "RESOLVED";
+                            from: {
+                                /** Format: uuid */
+                                id: string;
+                                code: string;
+                                name: string;
+                            };
+                            to: {
+                                /** Format: uuid */
+                                id: string;
+                                code: string;
+                                name: string;
+                            };
+                            lineCount: number;
+                            units: number;
+                            firstItem: string;
+                            /** Format: date-time */
+                            requestedAt: string;
+                            requestedBy: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                            /** Format: date-time */
+                            updatedAt: string;
+                        }[];
+                        meta: {
+                            page: number;
+                            pageSize: number;
+                            totalItems: number;
+                            totalPages: number;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    requestStockTransfer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @enum {string} */
+                    kind: "STANDARD" | "INSTANT";
+                    /** Format: uuid */
+                    fromLocationId: string;
+                    /** Format: uuid */
+                    toLocationId: string;
+                    note: string | null;
+                    lines: {
+                        /** Format: uuid */
+                        variantId: string;
+                        quantity: number;
+                    }[];
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        number: string;
+                        /** @enum {string} */
+                        kind: "STANDARD" | "INSTANT";
+                        /** @enum {string} */
+                        status: "REQUESTED" | "APPROVED" | "DISPATCHED" | "RECEIVED" | "CANCELLED";
+                        /** @enum {string} */
+                        discrepancy: "NONE" | "OPEN" | "RESOLVED";
+                        from: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        to: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        lineCount: number;
+                        units: number;
+                        firstItem: string;
+                        /** Format: date-time */
+                        requestedAt: string;
+                        requestedBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        /** Format: date-time */
+                        updatedAt: string;
+                        note: string | null;
+                        lines: {
+                            /** Format: uuid */
+                            variantId: string;
+                            productName: string;
+                            variantLabel: string;
+                            sku: string;
+                            barcode: string | null;
+                            requested: number;
+                            dispatched: number | null;
+                            received: number | null;
+                            availableAtSource: number;
+                            unitCost?: string | null;
+                        }[];
+                        approved: {
+                            /** Format: date-time */
+                            at: string;
+                            by: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                        } | null;
+                        dispatched: {
+                            /** Format: date-time */
+                            at: string;
+                            by: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                        } | null;
+                        received: {
+                            /** Format: date-time */
+                            at: string;
+                            by: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                        } | null;
+                        receiveNote: string | null;
+                        cancelled: {
+                            /** Format: date-time */
+                            at: string;
+                            by: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                            reason: string;
+                        } | null;
+                        resolved: {
+                            /** Format: date-time */
+                            at: string;
+                            by: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                            /** @enum {string} */
+                            resolution: "WRITTEN_OFF" | "BACK_TO_SOURCE" | "FOUND_AT_DESTINATION";
+                            note: string | null;
+                        } | null;
+                        can: {
+                            approve: boolean;
+                            dispatch: boolean;
+                            receive: boolean;
+                            cancel: boolean;
+                            resolve: boolean;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    countTransfersForMe: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        count: number;
+                    };
+                };
+            };
+        };
+    };
+    getStockTransfer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        number: string;
+                        /** @enum {string} */
+                        kind: "STANDARD" | "INSTANT";
+                        /** @enum {string} */
+                        status: "REQUESTED" | "APPROVED" | "DISPATCHED" | "RECEIVED" | "CANCELLED";
+                        /** @enum {string} */
+                        discrepancy: "NONE" | "OPEN" | "RESOLVED";
+                        from: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        to: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        lineCount: number;
+                        units: number;
+                        firstItem: string;
+                        /** Format: date-time */
+                        requestedAt: string;
+                        requestedBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        /** Format: date-time */
+                        updatedAt: string;
+                        note: string | null;
+                        lines: {
+                            /** Format: uuid */
+                            variantId: string;
+                            productName: string;
+                            variantLabel: string;
+                            sku: string;
+                            barcode: string | null;
+                            requested: number;
+                            dispatched: number | null;
+                            received: number | null;
+                            availableAtSource: number;
+                            unitCost?: string | null;
+                        }[];
+                        approved: {
+                            /** Format: date-time */
+                            at: string;
+                            by: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                        } | null;
+                        dispatched: {
+                            /** Format: date-time */
+                            at: string;
+                            by: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                        } | null;
+                        received: {
+                            /** Format: date-time */
+                            at: string;
+                            by: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                        } | null;
+                        receiveNote: string | null;
+                        cancelled: {
+                            /** Format: date-time */
+                            at: string;
+                            by: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                            reason: string;
+                        } | null;
+                        resolved: {
+                            /** Format: date-time */
+                            at: string;
+                            by: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                            /** @enum {string} */
+                            resolution: "WRITTEN_OFF" | "BACK_TO_SOURCE" | "FOUND_AT_DESTINATION";
+                            note: string | null;
+                        } | null;
+                        can: {
+                            approve: boolean;
+                            dispatch: boolean;
+                            receive: boolean;
+                            cancel: boolean;
+                            resolve: boolean;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    approveStockTransfer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        number: string;
+                        /** @enum {string} */
+                        kind: "STANDARD" | "INSTANT";
+                        /** @enum {string} */
+                        status: "REQUESTED" | "APPROVED" | "DISPATCHED" | "RECEIVED" | "CANCELLED";
+                        /** @enum {string} */
+                        discrepancy: "NONE" | "OPEN" | "RESOLVED";
+                        from: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        to: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        lineCount: number;
+                        units: number;
+                        firstItem: string;
+                        /** Format: date-time */
+                        requestedAt: string;
+                        requestedBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        /** Format: date-time */
+                        updatedAt: string;
+                        note: string | null;
+                        lines: {
+                            /** Format: uuid */
+                            variantId: string;
+                            productName: string;
+                            variantLabel: string;
+                            sku: string;
+                            barcode: string | null;
+                            requested: number;
+                            dispatched: number | null;
+                            received: number | null;
+                            availableAtSource: number;
+                            unitCost?: string | null;
+                        }[];
+                        approved: {
+                            /** Format: date-time */
+                            at: string;
+                            by: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                        } | null;
+                        dispatched: {
+                            /** Format: date-time */
+                            at: string;
+                            by: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                        } | null;
+                        received: {
+                            /** Format: date-time */
+                            at: string;
+                            by: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                        } | null;
+                        receiveNote: string | null;
+                        cancelled: {
+                            /** Format: date-time */
+                            at: string;
+                            by: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                            reason: string;
+                        } | null;
+                        resolved: {
+                            /** Format: date-time */
+                            at: string;
+                            by: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                            /** @enum {string} */
+                            resolution: "WRITTEN_OFF" | "BACK_TO_SOURCE" | "FOUND_AT_DESTINATION";
+                            note: string | null;
+                        } | null;
+                        can: {
+                            approve: boolean;
+                            dispatch: boolean;
+                            receive: boolean;
+                            cancel: boolean;
+                            resolve: boolean;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    dispatchStockTransfer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    lines: {
+                        /** Format: uuid */
+                        variantId: string;
+                        quantity: number;
+                    }[];
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        number: string;
+                        /** @enum {string} */
+                        kind: "STANDARD" | "INSTANT";
+                        /** @enum {string} */
+                        status: "REQUESTED" | "APPROVED" | "DISPATCHED" | "RECEIVED" | "CANCELLED";
+                        /** @enum {string} */
+                        discrepancy: "NONE" | "OPEN" | "RESOLVED";
+                        from: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        to: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        lineCount: number;
+                        units: number;
+                        firstItem: string;
+                        /** Format: date-time */
+                        requestedAt: string;
+                        requestedBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        /** Format: date-time */
+                        updatedAt: string;
+                        note: string | null;
+                        lines: {
+                            /** Format: uuid */
+                            variantId: string;
+                            productName: string;
+                            variantLabel: string;
+                            sku: string;
+                            barcode: string | null;
+                            requested: number;
+                            dispatched: number | null;
+                            received: number | null;
+                            availableAtSource: number;
+                            unitCost?: string | null;
+                        }[];
+                        approved: {
+                            /** Format: date-time */
+                            at: string;
+                            by: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                        } | null;
+                        dispatched: {
+                            /** Format: date-time */
+                            at: string;
+                            by: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                        } | null;
+                        received: {
+                            /** Format: date-time */
+                            at: string;
+                            by: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                        } | null;
+                        receiveNote: string | null;
+                        cancelled: {
+                            /** Format: date-time */
+                            at: string;
+                            by: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                            reason: string;
+                        } | null;
+                        resolved: {
+                            /** Format: date-time */
+                            at: string;
+                            by: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                            /** @enum {string} */
+                            resolution: "WRITTEN_OFF" | "BACK_TO_SOURCE" | "FOUND_AT_DESTINATION";
+                            note: string | null;
+                        } | null;
+                        can: {
+                            approve: boolean;
+                            dispatch: boolean;
+                            receive: boolean;
+                            cancel: boolean;
+                            resolve: boolean;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    receiveStockTransfer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    lines: {
+                        /** Format: uuid */
+                        variantId: string;
+                        quantity: number;
+                    }[];
+                    note: string | null;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        number: string;
+                        /** @enum {string} */
+                        kind: "STANDARD" | "INSTANT";
+                        /** @enum {string} */
+                        status: "REQUESTED" | "APPROVED" | "DISPATCHED" | "RECEIVED" | "CANCELLED";
+                        /** @enum {string} */
+                        discrepancy: "NONE" | "OPEN" | "RESOLVED";
+                        from: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        to: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        lineCount: number;
+                        units: number;
+                        firstItem: string;
+                        /** Format: date-time */
+                        requestedAt: string;
+                        requestedBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        /** Format: date-time */
+                        updatedAt: string;
+                        note: string | null;
+                        lines: {
+                            /** Format: uuid */
+                            variantId: string;
+                            productName: string;
+                            variantLabel: string;
+                            sku: string;
+                            barcode: string | null;
+                            requested: number;
+                            dispatched: number | null;
+                            received: number | null;
+                            availableAtSource: number;
+                            unitCost?: string | null;
+                        }[];
+                        approved: {
+                            /** Format: date-time */
+                            at: string;
+                            by: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                        } | null;
+                        dispatched: {
+                            /** Format: date-time */
+                            at: string;
+                            by: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                        } | null;
+                        received: {
+                            /** Format: date-time */
+                            at: string;
+                            by: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                        } | null;
+                        receiveNote: string | null;
+                        cancelled: {
+                            /** Format: date-time */
+                            at: string;
+                            by: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                            reason: string;
+                        } | null;
+                        resolved: {
+                            /** Format: date-time */
+                            at: string;
+                            by: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                            /** @enum {string} */
+                            resolution: "WRITTEN_OFF" | "BACK_TO_SOURCE" | "FOUND_AT_DESTINATION";
+                            note: string | null;
+                        } | null;
+                        can: {
+                            approve: boolean;
+                            dispatch: boolean;
+                            receive: boolean;
+                            cancel: boolean;
+                            resolve: boolean;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    cancelStockTransfer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    reason: string;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        number: string;
+                        /** @enum {string} */
+                        kind: "STANDARD" | "INSTANT";
+                        /** @enum {string} */
+                        status: "REQUESTED" | "APPROVED" | "DISPATCHED" | "RECEIVED" | "CANCELLED";
+                        /** @enum {string} */
+                        discrepancy: "NONE" | "OPEN" | "RESOLVED";
+                        from: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        to: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        lineCount: number;
+                        units: number;
+                        firstItem: string;
+                        /** Format: date-time */
+                        requestedAt: string;
+                        requestedBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        /** Format: date-time */
+                        updatedAt: string;
+                        note: string | null;
+                        lines: {
+                            /** Format: uuid */
+                            variantId: string;
+                            productName: string;
+                            variantLabel: string;
+                            sku: string;
+                            barcode: string | null;
+                            requested: number;
+                            dispatched: number | null;
+                            received: number | null;
+                            availableAtSource: number;
+                            unitCost?: string | null;
+                        }[];
+                        approved: {
+                            /** Format: date-time */
+                            at: string;
+                            by: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                        } | null;
+                        dispatched: {
+                            /** Format: date-time */
+                            at: string;
+                            by: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                        } | null;
+                        received: {
+                            /** Format: date-time */
+                            at: string;
+                            by: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                        } | null;
+                        receiveNote: string | null;
+                        cancelled: {
+                            /** Format: date-time */
+                            at: string;
+                            by: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                            reason: string;
+                        } | null;
+                        resolved: {
+                            /** Format: date-time */
+                            at: string;
+                            by: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                            /** @enum {string} */
+                            resolution: "WRITTEN_OFF" | "BACK_TO_SOURCE" | "FOUND_AT_DESTINATION";
+                            note: string | null;
+                        } | null;
+                        can: {
+                            approve: boolean;
+                            dispatch: boolean;
+                            receive: boolean;
+                            cancel: boolean;
+                            resolve: boolean;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    resolveTransferDiscrepancy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @enum {string} */
+                    resolution: "WRITTEN_OFF" | "BACK_TO_SOURCE" | "FOUND_AT_DESTINATION";
+                    note: string | null;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        number: string;
+                        /** @enum {string} */
+                        kind: "STANDARD" | "INSTANT";
+                        /** @enum {string} */
+                        status: "REQUESTED" | "APPROVED" | "DISPATCHED" | "RECEIVED" | "CANCELLED";
+                        /** @enum {string} */
+                        discrepancy: "NONE" | "OPEN" | "RESOLVED";
+                        from: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        to: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        lineCount: number;
+                        units: number;
+                        firstItem: string;
+                        /** Format: date-time */
+                        requestedAt: string;
+                        requestedBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        /** Format: date-time */
+                        updatedAt: string;
+                        note: string | null;
+                        lines: {
+                            /** Format: uuid */
+                            variantId: string;
+                            productName: string;
+                            variantLabel: string;
+                            sku: string;
+                            barcode: string | null;
+                            requested: number;
+                            dispatched: number | null;
+                            received: number | null;
+                            availableAtSource: number;
+                            unitCost?: string | null;
+                        }[];
+                        approved: {
+                            /** Format: date-time */
+                            at: string;
+                            by: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                        } | null;
+                        dispatched: {
+                            /** Format: date-time */
+                            at: string;
+                            by: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                        } | null;
+                        received: {
+                            /** Format: date-time */
+                            at: string;
+                            by: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                        } | null;
+                        receiveNote: string | null;
+                        cancelled: {
+                            /** Format: date-time */
+                            at: string;
+                            by: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                            reason: string;
+                        } | null;
+                        resolved: {
+                            /** Format: date-time */
+                            at: string;
+                            by: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                            /** @enum {string} */
+                            resolution: "WRITTEN_OFF" | "BACK_TO_SOURCE" | "FOUND_AT_DESTINATION";
+                            note: string | null;
+                        } | null;
+                        can: {
+                            approve: boolean;
+                            dispatch: boolean;
+                            receive: boolean;
+                            cancel: boolean;
+                            resolve: boolean;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    getDaySummary: {
+        parameters: {
+            query: {
+                date: string;
+                locationId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        date: string;
+                        cashAlert: string | null;
+                        totals: {
+                            count: number;
+                            total: string;
+                            discount: string;
+                            byMethod: {
+                                /** @enum {string} */
+                                method: "CASH" | "CARD" | "BKASH" | "NAGAD" | "ROCKET" | "BANK" | "CREDIT" | "EXCHANGE";
+                                amount: string;
+                            }[];
+                            collected: {
+                                /** @enum {string} */
+                                method: "CASH" | "CARD" | "BKASH" | "NAGAD" | "ROCKET" | "BANK";
+                                amount: string;
+                            }[];
+                            returns: {
+                                count: number;
+                                value: string;
+                            };
+                            refunded: {
+                                /** @enum {string} */
+                                method: "CASH" | "CARD" | "BKASH" | "NAGAD" | "ROCKET" | "BANK";
+                                amount: string;
+                            }[];
+                            profit?: string | null;
+                        };
+                        stores: {
+                            count: number;
+                            total: string;
+                            discount: string;
+                            byMethod: {
+                                /** @enum {string} */
+                                method: "CASH" | "CARD" | "BKASH" | "NAGAD" | "ROCKET" | "BANK" | "CREDIT" | "EXCHANGE";
+                                amount: string;
+                            }[];
+                            collected: {
+                                /** @enum {string} */
+                                method: "CASH" | "CARD" | "BKASH" | "NAGAD" | "ROCKET" | "BANK";
+                                amount: string;
+                            }[];
+                            returns: {
+                                count: number;
+                                value: string;
+                            };
+                            refunded: {
+                                /** @enum {string} */
+                                method: "CASH" | "CARD" | "BKASH" | "NAGAD" | "ROCKET" | "BANK";
+                                amount: string;
+                            }[];
+                            profit?: string | null;
+                            location: {
+                                /** Format: uuid */
+                                id: string;
+                                code: string;
+                                name: string;
+                            };
+                            shifts: {
+                                /** Format: uuid */
+                                id: string;
+                                number: string;
+                                openedBy: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    fullName: string;
+                                } | null;
+                                /** Format: date-time */
+                                openedAt: string;
+                                /** Format: date-time */
+                                closedAt: string | null;
+                                expectedCash: string;
+                                countedCash: string | null;
+                                difference: string | null;
+                                flagged: boolean;
+                            }[];
+                        }[];
+                    };
+                };
+            };
+        };
+    };
+    getApprovalPin: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        isSet: boolean;
+                    };
+                };
+            };
+        };
+    };
+    setApprovalPin: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    pin: string;
+                    password: string;
+                };
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    getPosContext: {
+        parameters: {
+            query?: {
+                locationId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        stores: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        }[];
+                        store: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        } | null;
+                        shift: {
+                            /** Format: uuid */
+                            id: string;
+                            number: string;
+                            location: {
+                                /** Format: uuid */
+                                id: string;
+                                code: string;
+                                name: string;
+                            };
+                            /** @enum {string} */
+                            status: "OPEN" | "CLOSED";
+                            openedBy: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                            /** Format: date-time */
+                            openedAt: string;
+                            openingCash: string;
+                            sales: {
+                                count: number;
+                                total: string;
+                                byMethod: {
+                                    /** @enum {string} */
+                                    method: "CASH" | "CARD" | "BKASH" | "NAGAD" | "ROCKET" | "BANK" | "CREDIT" | "EXCHANGE";
+                                    amount: string;
+                                }[];
+                            };
+                            collected: string;
+                            refunded: string;
+                            cashIn: string;
+                            cashOut: string;
+                            expectedCash: string;
+                            movements: {
+                                /** Format: uuid */
+                                id: string;
+                                /** @enum {string} */
+                                kind: "IN" | "OUT";
+                                amount: string;
+                                reason: string;
+                                /** Format: date-time */
+                                at: string;
+                                by: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    fullName: string;
+                                } | null;
+                            }[];
+                            closedBy: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                            /** Format: date-time */
+                            closedAt: string | null;
+                            countedCash: string | null;
+                            difference: string | null;
+                            closeNote: string | null;
+                        } | null;
+                        discount: {
+                            allowed: boolean;
+                            percent: string | null;
+                            amount: string | null;
+                        };
+                        promotions: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                            percent: string;
+                            /** Format: uuid */
+                            productId: string | null;
+                            /** Format: uuid */
+                            categoryId: string | null;
+                        }[];
+                        business: {
+                            name: string;
+                            phone: string;
+                            address: string;
+                        };
+                        receiptFooter: string;
+                        customers: {
+                            find: boolean;
+                            add: boolean;
+                            credit: boolean;
+                            overLimit: boolean;
+                        };
+                        priceOverride: boolean;
+                    };
+                };
+            };
+        };
+    };
+    openShift: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** Format: uuid */
+                    locationId: string;
+                    openingCash: string;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        number: string;
+                        location: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        /** @enum {string} */
+                        status: "OPEN" | "CLOSED";
+                        openedBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        /** Format: date-time */
+                        openedAt: string;
+                        openingCash: string;
+                        sales: {
+                            count: number;
+                            total: string;
+                            byMethod: {
+                                /** @enum {string} */
+                                method: "CASH" | "CARD" | "BKASH" | "NAGAD" | "ROCKET" | "BANK" | "CREDIT" | "EXCHANGE";
+                                amount: string;
+                            }[];
+                        };
+                        collected: string;
+                        refunded: string;
+                        cashIn: string;
+                        cashOut: string;
+                        expectedCash: string;
+                        movements: {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            kind: "IN" | "OUT";
+                            amount: string;
+                            reason: string;
+                            /** Format: date-time */
+                            at: string;
+                            by: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                        }[];
+                        closedBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        /** Format: date-time */
+                        closedAt: string | null;
+                        countedCash: string | null;
+                        difference: string | null;
+                        closeNote: string | null;
+                    };
+                };
+            };
+        };
+    };
+    getShift: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        number: string;
+                        location: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        /** @enum {string} */
+                        status: "OPEN" | "CLOSED";
+                        openedBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        /** Format: date-time */
+                        openedAt: string;
+                        openingCash: string;
+                        sales: {
+                            count: number;
+                            total: string;
+                            byMethod: {
+                                /** @enum {string} */
+                                method: "CASH" | "CARD" | "BKASH" | "NAGAD" | "ROCKET" | "BANK" | "CREDIT" | "EXCHANGE";
+                                amount: string;
+                            }[];
+                        };
+                        collected: string;
+                        refunded: string;
+                        cashIn: string;
+                        cashOut: string;
+                        expectedCash: string;
+                        movements: {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            kind: "IN" | "OUT";
+                            amount: string;
+                            reason: string;
+                            /** Format: date-time */
+                            at: string;
+                            by: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                        }[];
+                        closedBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        /** Format: date-time */
+                        closedAt: string | null;
+                        countedCash: string | null;
+                        difference: string | null;
+                        closeNote: string | null;
+                    };
+                };
+            };
+        };
+    };
+    moveShiftCash: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @enum {string} */
+                    kind: "IN" | "OUT";
+                    amount: string;
+                    reason: string;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        number: string;
+                        location: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        /** @enum {string} */
+                        status: "OPEN" | "CLOSED";
+                        openedBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        /** Format: date-time */
+                        openedAt: string;
+                        openingCash: string;
+                        sales: {
+                            count: number;
+                            total: string;
+                            byMethod: {
+                                /** @enum {string} */
+                                method: "CASH" | "CARD" | "BKASH" | "NAGAD" | "ROCKET" | "BANK" | "CREDIT" | "EXCHANGE";
+                                amount: string;
+                            }[];
+                        };
+                        collected: string;
+                        refunded: string;
+                        cashIn: string;
+                        cashOut: string;
+                        expectedCash: string;
+                        movements: {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            kind: "IN" | "OUT";
+                            amount: string;
+                            reason: string;
+                            /** Format: date-time */
+                            at: string;
+                            by: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                        }[];
+                        closedBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        /** Format: date-time */
+                        closedAt: string | null;
+                        countedCash: string | null;
+                        difference: string | null;
+                        closeNote: string | null;
+                    };
+                };
+            };
+        };
+    };
+    closeShift: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    countedCash: string;
+                    note: string | null;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        number: string;
+                        location: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        /** @enum {string} */
+                        status: "OPEN" | "CLOSED";
+                        openedBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        /** Format: date-time */
+                        openedAt: string;
+                        openingCash: string;
+                        sales: {
+                            count: number;
+                            total: string;
+                            byMethod: {
+                                /** @enum {string} */
+                                method: "CASH" | "CARD" | "BKASH" | "NAGAD" | "ROCKET" | "BANK" | "CREDIT" | "EXCHANGE";
+                                amount: string;
+                            }[];
+                        };
+                        collected: string;
+                        refunded: string;
+                        cashIn: string;
+                        cashOut: string;
+                        expectedCash: string;
+                        movements: {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            kind: "IN" | "OUT";
+                            amount: string;
+                            reason: string;
+                            /** Format: date-time */
+                            at: string;
+                            by: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                        }[];
+                        closedBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        /** Format: date-time */
+                        closedAt: string | null;
+                        countedCash: string | null;
+                        difference: string | null;
+                        closeNote: string | null;
+                    };
+                };
+            };
+        };
+    };
+    listSales: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+                locationId?: string;
+                from?: string;
+                to?: string;
+                search?: string;
+                customerId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: {
+                            /** Format: uuid */
+                            id: string;
+                            number: string;
+                            location: {
+                                /** Format: uuid */
+                                id: string;
+                                code: string;
+                                name: string;
+                            };
+                            /** @enum {string} */
+                            status: "POSTED" | "VOIDED";
+                            cashier: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                            units: number;
+                            firstItem: string;
+                            lineCount: number;
+                            total: string;
+                            methods: ("CASH" | "CARD" | "BKASH" | "NAGAD" | "ROCKET" | "BANK" | "CREDIT" | "EXCHANGE")[];
+                            customer: {
+                                /** Format: uuid */
+                                id: string;
+                                code: string;
+                                name: string;
+                            } | null;
+                            /** @enum {string} */
+                            priceList: "RETAIL" | "WHOLESALE";
+                            /** Format: date-time */
+                            createdAt: string;
+                        }[];
+                        meta: {
+                            page: number;
+                            pageSize: number;
+                            totalItems: number;
+                            totalPages: number;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    createSale: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** Format: uuid */
+                    idempotencyKey: string;
+                    /** Format: uuid */
+                    locationId: string;
+                    lines: {
+                        /** Format: uuid */
+                        variantId: string;
+                        quantity: number;
+                        discount: string;
+                        unitPrice?: string | null;
+                    }[];
+                    billDiscount: string;
+                    /** Format: uuid */
+                    customerId?: string | null;
+                    payments: {
+                        /** @enum {string} */
+                        method: "CASH" | "CARD" | "BKASH" | "NAGAD" | "ROCKET" | "BANK" | "CREDIT" | "EXCHANGE";
+                        amount: string;
+                        reference: string | null;
+                        /** Format: uuid */
+                        returnId?: string | null;
+                    }[];
+                    cashTendered: string | null;
+                    expectedTotal: string;
+                    note: string | null;
+                    approval?: {
+                        username: string;
+                        pin: string;
+                    } | null;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        number: string;
+                        location: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        /** @enum {string} */
+                        status: "POSTED" | "VOIDED";
+                        cashier: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        units: number;
+                        firstItem: string;
+                        lineCount: number;
+                        total: string;
+                        methods: ("CASH" | "CARD" | "BKASH" | "NAGAD" | "ROCKET" | "BANK" | "CREDIT" | "EXCHANGE")[];
+                        customer: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        } | null;
+                        /** @enum {string} */
+                        priceList: "RETAIL" | "WHOLESALE";
+                        /** Format: date-time */
+                        createdAt: string;
+                        shiftNumber: string;
+                        approvedBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        lines: {
+                            /** Format: uuid */
+                            variantId: string;
+                            productName: string;
+                            variantLabel: string;
+                            sku: string;
+                            quantity: number;
+                            unitPrice: string;
+                            listPrice: string;
+                            discount: string;
+                            promoDiscount: string;
+                            promotion: string | null;
+                            total: string;
+                            unitCost?: string | null;
+                            /** Format: uuid */
+                            saleLineId: string;
+                            share: string;
+                            returned: {
+                                quantity: number;
+                                value: string;
+                            };
+                        }[];
+                        customerContact: {
+                            phone: string;
+                            address: string | null;
+                        } | null;
+                        returns: {
+                            /** Format: uuid */
+                            id: string;
+                            number: string;
+                            value: string;
+                            /** Format: date-time */
+                            createdAt: string;
+                        }[];
+                        voided: {
+                            /** Format: date-time */
+                            at: string;
+                            reason: string;
+                            by: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                            approvedBy: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                        } | null;
+                        age: {
+                            days: number;
+                            lateForReturn: boolean;
+                        };
+                        shiftOpen: boolean;
+                        gross: string;
+                        promoDiscount: string;
+                        lineDiscount: string;
+                        billDiscount: string;
+                        payments: {
+                            /** @enum {string} */
+                            method: "CASH" | "CARD" | "BKASH" | "NAGAD" | "ROCKET" | "BANK" | "CREDIT" | "EXCHANGE";
+                            amount: string;
+                            reference: string | null;
+                            returnNumber: string | null;
+                        }[];
+                        cashTendered: string | null;
+                        change: string;
+                        note: string | null;
+                        profit?: string | null;
+                    };
+                };
+            };
+        };
+    };
+    getSale: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        number: string;
+                        location: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        /** @enum {string} */
+                        status: "POSTED" | "VOIDED";
+                        cashier: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        units: number;
+                        firstItem: string;
+                        lineCount: number;
+                        total: string;
+                        methods: ("CASH" | "CARD" | "BKASH" | "NAGAD" | "ROCKET" | "BANK" | "CREDIT" | "EXCHANGE")[];
+                        customer: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        } | null;
+                        /** @enum {string} */
+                        priceList: "RETAIL" | "WHOLESALE";
+                        /** Format: date-time */
+                        createdAt: string;
+                        shiftNumber: string;
+                        approvedBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        lines: {
+                            /** Format: uuid */
+                            variantId: string;
+                            productName: string;
+                            variantLabel: string;
+                            sku: string;
+                            quantity: number;
+                            unitPrice: string;
+                            listPrice: string;
+                            discount: string;
+                            promoDiscount: string;
+                            promotion: string | null;
+                            total: string;
+                            unitCost?: string | null;
+                            /** Format: uuid */
+                            saleLineId: string;
+                            share: string;
+                            returned: {
+                                quantity: number;
+                                value: string;
+                            };
+                        }[];
+                        customerContact: {
+                            phone: string;
+                            address: string | null;
+                        } | null;
+                        returns: {
+                            /** Format: uuid */
+                            id: string;
+                            number: string;
+                            value: string;
+                            /** Format: date-time */
+                            createdAt: string;
+                        }[];
+                        voided: {
+                            /** Format: date-time */
+                            at: string;
+                            reason: string;
+                            by: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                            approvedBy: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                        } | null;
+                        age: {
+                            days: number;
+                            lateForReturn: boolean;
+                        };
+                        shiftOpen: boolean;
+                        gross: string;
+                        promoDiscount: string;
+                        lineDiscount: string;
+                        billDiscount: string;
+                        payments: {
+                            /** @enum {string} */
+                            method: "CASH" | "CARD" | "BKASH" | "NAGAD" | "ROCKET" | "BANK" | "CREDIT" | "EXCHANGE";
+                            amount: string;
+                            reference: string | null;
+                            returnNumber: string | null;
+                        }[];
+                        cashTendered: string | null;
+                        change: string;
+                        note: string | null;
+                        profit?: string | null;
+                    };
+                };
+            };
+        };
+    };
+    voidSale: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    reason: string;
+                    approval?: {
+                        username: string;
+                        pin: string;
+                    } | null;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        number: string;
+                        location: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        /** @enum {string} */
+                        status: "POSTED" | "VOIDED";
+                        cashier: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        units: number;
+                        firstItem: string;
+                        lineCount: number;
+                        total: string;
+                        methods: ("CASH" | "CARD" | "BKASH" | "NAGAD" | "ROCKET" | "BANK" | "CREDIT" | "EXCHANGE")[];
+                        customer: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        } | null;
+                        /** @enum {string} */
+                        priceList: "RETAIL" | "WHOLESALE";
+                        /** Format: date-time */
+                        createdAt: string;
+                        shiftNumber: string;
+                        approvedBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        lines: {
+                            /** Format: uuid */
+                            variantId: string;
+                            productName: string;
+                            variantLabel: string;
+                            sku: string;
+                            quantity: number;
+                            unitPrice: string;
+                            listPrice: string;
+                            discount: string;
+                            promoDiscount: string;
+                            promotion: string | null;
+                            total: string;
+                            unitCost?: string | null;
+                            /** Format: uuid */
+                            saleLineId: string;
+                            share: string;
+                            returned: {
+                                quantity: number;
+                                value: string;
+                            };
+                        }[];
+                        customerContact: {
+                            phone: string;
+                            address: string | null;
+                        } | null;
+                        returns: {
+                            /** Format: uuid */
+                            id: string;
+                            number: string;
+                            value: string;
+                            /** Format: date-time */
+                            createdAt: string;
+                        }[];
+                        voided: {
+                            /** Format: date-time */
+                            at: string;
+                            reason: string;
+                            by: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                            approvedBy: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                        } | null;
+                        age: {
+                            days: number;
+                            lateForReturn: boolean;
+                        };
+                        shiftOpen: boolean;
+                        gross: string;
+                        promoDiscount: string;
+                        lineDiscount: string;
+                        billDiscount: string;
+                        payments: {
+                            /** @enum {string} */
+                            method: "CASH" | "CARD" | "BKASH" | "NAGAD" | "ROCKET" | "BANK" | "CREDIT" | "EXCHANGE";
+                            amount: string;
+                            reference: string | null;
+                            returnNumber: string | null;
+                        }[];
+                        cashTendered: string | null;
+                        change: string;
+                        note: string | null;
+                        profit?: string | null;
+                    };
+                };
+            };
+        };
+    };
+    createSaleReturn: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** Format: uuid */
+                    idempotencyKey: string;
+                    /** Format: uuid */
+                    saleId: string;
+                    /** Format: uuid */
+                    locationId: string;
+                    lines: {
+                        /** Format: uuid */
+                        saleLineId: string;
+                        quantity: number;
+                    }[];
+                    toAccount: string;
+                    refund: {
+                        /** @enum {string} */
+                        method: "CASH" | "CARD" | "BKASH" | "NAGAD" | "ROCKET" | "BANK";
+                        amount: string;
+                        reference: string | null;
+                    } | null;
+                    exchange: string;
+                    reason: string | null;
+                    approval?: {
+                        username: string;
+                        pin: string;
+                    } | null;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        number: string;
+                        sale: {
+                            /** Format: uuid */
+                            id: string;
+                            number: string;
+                            /** Format: date-time */
+                            createdAt: string;
+                        };
+                        location: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        customer: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        } | null;
+                        lines: {
+                            /** Format: uuid */
+                            saleLineId: string;
+                            productName: string;
+                            variantLabel: string;
+                            sku: string;
+                            quantity: number;
+                            value: string;
+                        }[];
+                        value: string;
+                        toAccount: string;
+                        refund: {
+                            /** @enum {string} */
+                            method: "CASH" | "CARD" | "BKASH" | "NAGAD" | "ROCKET" | "BANK";
+                            amount: string;
+                            reference: string | null;
+                        } | null;
+                        exchange: string;
+                        exchangeLeft: string;
+                        late: boolean;
+                        reason: string | null;
+                        createdBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        approvedBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        /** Format: date-time */
+                        createdAt: string;
+                    };
+                };
+            };
+        };
+    };
+    findExchangeSlip: {
+        parameters: {
+            query: {
+                number: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        number: string;
+                        sale: {
+                            /** Format: uuid */
+                            id: string;
+                            number: string;
+                            /** Format: date-time */
+                            createdAt: string;
+                        };
+                        location: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        customer: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        } | null;
+                        lines: {
+                            /** Format: uuid */
+                            saleLineId: string;
+                            productName: string;
+                            variantLabel: string;
+                            sku: string;
+                            quantity: number;
+                            value: string;
+                        }[];
+                        value: string;
+                        toAccount: string;
+                        refund: {
+                            /** @enum {string} */
+                            method: "CASH" | "CARD" | "BKASH" | "NAGAD" | "ROCKET" | "BANK";
+                            amount: string;
+                            reference: string | null;
+                        } | null;
+                        exchange: string;
+                        exchangeLeft: string;
+                        late: boolean;
+                        reason: string | null;
+                        createdBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        approvedBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        /** Format: date-time */
+                        createdAt: string;
+                    };
+                };
+            };
+        };
+    };
+    getSaleReturn: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        number: string;
+                        sale: {
+                            /** Format: uuid */
+                            id: string;
+                            number: string;
+                            /** Format: date-time */
+                            createdAt: string;
+                        };
+                        location: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        };
+                        customer: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        } | null;
+                        lines: {
+                            /** Format: uuid */
+                            saleLineId: string;
+                            productName: string;
+                            variantLabel: string;
+                            sku: string;
+                            quantity: number;
+                            value: string;
+                        }[];
+                        value: string;
+                        toAccount: string;
+                        refund: {
+                            /** @enum {string} */
+                            method: "CASH" | "CARD" | "BKASH" | "NAGAD" | "ROCKET" | "BANK";
+                            amount: string;
+                            reference: string | null;
+                        } | null;
+                        exchange: string;
+                        exchangeLeft: string;
+                        late: boolean;
+                        reason: string | null;
+                        createdBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        approvedBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        /** Format: date-time */
+                        createdAt: string;
+                    };
+                };
+            };
+        };
+    };
+    listPromotions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        promotions: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                            percent: string;
+                            startsOn: string;
+                            endsOn: string;
+                            product: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                            } | null;
+                            category: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                            } | null;
+                            location: {
+                                /** Format: uuid */
+                                id: string;
+                                code: string;
+                                name: string;
+                            } | null;
+                            /** @enum {string} */
+                            state: "running" | "upcoming" | "ended";
+                            /** Format: date-time */
+                            endedAt: string | null;
+                            createdBy: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                            used: number;
+                        }[];
+                    };
+                };
+            };
+        };
+    };
+    createPromotion: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    name: string;
+                    percent: string;
+                    /** Format: date */
+                    startsOn: string;
+                    /** Format: date */
+                    endsOn: string;
+                    /** Format: uuid */
+                    productId: string | null;
+                    /** Format: uuid */
+                    categoryId: string | null;
+                    /** Format: uuid */
+                    locationId: string | null;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        name: string;
+                        percent: string;
+                        startsOn: string;
+                        endsOn: string;
+                        product: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                        } | null;
+                        category: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                        } | null;
+                        location: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        } | null;
+                        /** @enum {string} */
+                        state: "running" | "upcoming" | "ended";
+                        /** Format: date-time */
+                        endedAt: string | null;
+                        createdBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        used: number;
+                    };
+                };
+            };
+        };
+    };
+    endPromotion: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        name: string;
+                        percent: string;
+                        startsOn: string;
+                        endsOn: string;
+                        product: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                        } | null;
+                        category: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                        } | null;
+                        location: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        } | null;
+                        /** @enum {string} */
+                        state: "running" | "upcoming" | "ended";
+                        /** Format: date-time */
+                        endedAt: string | null;
+                        createdBy: {
+                            /** Format: uuid */
+                            id: string;
+                            fullName: string;
+                        } | null;
+                        used: number;
+                    };
+                };
+            };
+        };
+    };
+    getCustomerBalancesSheet: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description An Excel workbook. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    previewCustomerBalances: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    file: string;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        rows: number;
+                        withBalance: number;
+                        total: string;
+                        examples: {
+                            name: string;
+                            phone: string | null;
+                            balance: string;
+                        }[];
+                        issues: {
+                            row: number;
+                            column: string | null;
+                            /** @enum {string} */
+                            issue: "REQUIRED" | "TOO_LONG" | "TOO_SHORT" | "INVALID_PRICE" | "ZERO_PRICE" | "WHOLESALE_ABOVE_RETAIL" | "INVALID_BARCODE" | "BARCODE_LIKE_SKU" | "DUPLICATE_BARCODE" | "BARCODE_TAKEN" | "DUPLICATE_VARIANT" | "PRODUCT_EXISTS" | "CONFLICTING_VALUE" | "SWITCHED_OFF" | "TOO_MANY_VARIANTS" | "UNKNOWN_ITEM" | "DUPLICATE_ITEM" | "INVALID_QUANTITY" | "INVALID_COST" | "INVALID_PHONE" | "DUPLICATE_PHONE" | "PHONE_TAKEN" | "INVALID_AMOUNT" | "INVALID_DAYS" | "INVALID_TYPE";
+                            value: string | null;
+                        }[];
+                        issueCount: number;
+                    };
+                };
+            };
+        };
+    };
+    enterCustomerBalances: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    file: string;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        created: number;
+                        total: string;
+                    };
+                };
+            };
+        };
+    };
+    getSupplierBalancesSheet: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description An Excel workbook. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    previewSupplierBalances: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    file: string;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        rows: number;
+                        withBalance: number;
+                        total: string;
+                        examples: {
+                            name: string;
+                            phone: string | null;
+                            balance: string;
+                        }[];
+                        issues: {
+                            row: number;
+                            column: string | null;
+                            /** @enum {string} */
+                            issue: "REQUIRED" | "TOO_LONG" | "TOO_SHORT" | "INVALID_PRICE" | "ZERO_PRICE" | "WHOLESALE_ABOVE_RETAIL" | "INVALID_BARCODE" | "BARCODE_LIKE_SKU" | "DUPLICATE_BARCODE" | "BARCODE_TAKEN" | "DUPLICATE_VARIANT" | "PRODUCT_EXISTS" | "CONFLICTING_VALUE" | "SWITCHED_OFF" | "TOO_MANY_VARIANTS" | "UNKNOWN_ITEM" | "DUPLICATE_ITEM" | "INVALID_QUANTITY" | "INVALID_COST" | "INVALID_PHONE" | "DUPLICATE_PHONE" | "PHONE_TAKEN" | "INVALID_AMOUNT" | "INVALID_DAYS" | "INVALID_TYPE";
+                            value: string | null;
+                        }[];
+                        issueCount: number;
+                    };
+                };
+            };
+        };
+    };
+    enterSupplierBalances: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    file: string;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        created: number;
+                        total: string;
+                    };
+                };
+            };
+        };
+    };
+    listTransfers: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            direction: "IMPORT" | "EXPORT";
+                            /** @enum {string} */
+                            kind: "PRODUCTS_NEW" | "PRODUCTS_UPDATE" | "OPENING_STOCK" | "COUNT_SHEET_IN" | "CATALOGUE" | "PRICE_LIST" | "COUNT_SHEET_OUT" | "SALES_REPORT" | "CUSTOMER_BALANCES" | "SUPPLIER_BALANCES";
+                            fileName: string;
+                            rows: number;
+                            user: {
+                                /** Format: uuid */
+                                id: string;
+                                fullName: string;
+                            } | null;
+                            location: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                            } | null;
+                            /** Format: date-time */
+                            createdAt: string;
+                        }[];
+                        meta: {
+                            page: number;
+                            pageSize: number;
+                            totalItems: number;
+                            totalPages: number;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    getSalesReport: {
+        parameters: {
+            query: {
+                from: string;
+                to: string;
+                locationId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: date */
+                        from: string;
+                        /** Format: date */
+                        to: string;
+                        previous: {
+                            /** Format: date */
+                            from: string;
+                            /** Format: date */
+                            to: string;
+                        };
+                        locations: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        }[];
+                        figures: {
+                            sales: string;
+                            count: number;
+                            units: number;
+                            discount: string;
+                            returns: string;
+                            net: string;
+                            profit?: string | null;
+                            credit: string;
+                        };
+                        previousFigures: {
+                            sales: string;
+                            count: number;
+                            units: number;
+                            discount: string;
+                            returns: string;
+                            net: string;
+                            profit?: string | null;
+                            credit: string;
+                        };
+                        days: {
+                            /** Format: date */
+                            date: string;
+                            sales: string;
+                            count: number;
+                            previous: string;
+                        }[];
+                        byLocation: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                            code: string;
+                            sales: string;
+                            units: number;
+                            count: number;
+                            profit?: string | null;
+                        }[];
+                        byMethod: {
+                            /** @enum {string} */
+                            method: "CASH" | "CARD" | "BKASH" | "NAGAD" | "ROCKET" | "BANK" | "CREDIT" | "EXCHANGE";
+                            amount: string;
+                        }[];
+                        byCategory: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                            code: string;
+                            sales: string;
+                            units: number;
+                            count: number;
+                            profit?: string | null;
+                        }[];
+                        topProducts: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                            code: string;
+                            sales: string;
+                            units: number;
+                            count: number;
+                            profit?: string | null;
+                        }[];
+                        slowProducts: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                            code: string;
+                            sales: string;
+                            units: number;
+                            count: number;
+                            profit?: string | null;
+                            onHand: number;
+                        }[];
+                        bySeller: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                            code: string;
+                            sales: string;
+                            units: number;
+                            count: number;
+                            profit?: string | null;
+                        }[];
+                        belowCost?: {
+                            /** Format: uuid */
+                            saleId: string;
+                            number: string;
+                            /** Format: date-time */
+                            createdAt: string;
+                            product: string;
+                            sku: string;
+                            quantity: number;
+                            paidEach: string;
+                            costEach: string;
+                            loss: string;
+                        }[];
+                    };
+                };
+            };
+        };
+    };
+    getStockReport: {
+        parameters: {
+            query: {
+                from: string;
+                to: string;
+                locationId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: date */
+                        from: string;
+                        /** Format: date */
+                        to: string;
+                        locations: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        }[];
+                        byLocation: {
+                            location: {
+                                /** Format: uuid */
+                                id: string;
+                                code: string;
+                                name: string;
+                            };
+                            units: number;
+                            costValue?: string | null;
+                            retailValue: string;
+                        }[];
+                        movements: {
+                            /** @enum {string} */
+                            kind: "OPENING" | "ADJUSTMENT" | "PURCHASE" | "PURCHASE_RETURN" | "PRODUCTION" | "SALE" | "SALE_RETURN" | "SALE_VOID" | "TRANSFER_OUT" | "TRANSFER_IN" | "RECEIPT_VOID" | "RETURN_VOID" | "PRODUCTION_VOID";
+                            in: number;
+                            out: number;
+                        }[];
+                        days: {
+                            /** Format: date */
+                            date: string;
+                            in: number;
+                            out: number;
+                        }[];
+                        transfers: {
+                            sent: number;
+                            sentUnits: number;
+                            received: number;
+                            inTransit: number;
+                            inTransitUnits: number;
+                            short: number;
+                        };
+                        lowStock: {
+                            /** Format: uuid */
+                            variantId: string;
+                            /** Format: uuid */
+                            productId: string;
+                            name: string;
+                            sku: string;
+                            location: {
+                                /** Format: uuid */
+                                id: string;
+                                code: string;
+                                name: string;
+                            };
+                            onHand: number;
+                            reorderLevel: number;
+                        }[];
+                        lowStockCount: number;
+                    };
+                };
+            };
+        };
+    };
+    getPurchaseReport: {
+        parameters: {
+            query: {
+                from: string;
+                to: string;
+                locationId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: date */
+                        from: string;
+                        /** Format: date */
+                        to: string;
+                        previous: {
+                            /** Format: date */
+                            from: string;
+                            /** Format: date */
+                            to: string;
+                        };
+                        figures: {
+                            received: string;
+                            receiptCount: number;
+                            returned: string;
+                            paid: string;
+                        };
+                        previousFigures: {
+                            received: string;
+                            receiptCount: number;
+                            returned: string;
+                            paid: string;
+                        };
+                        owed: string;
+                        overdue: string;
+                        days: {
+                            /** Format: date */
+                            date: string;
+                            received: string;
+                            previous: string;
+                        }[];
+                        bySupplier: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                            received: string;
+                            returned: string;
+                            paid: string;
+                            owed: string;
+                            overdue: string;
+                        }[];
+                    };
+                };
+            };
+        };
+    };
+    getCashReport: {
+        parameters: {
+            query: {
+                from: string;
+                to: string;
+                locationId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: date */
+                        from: string;
+                        /** Format: date */
+                        to: string;
+                        locations: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                        }[];
+                        totals: {
+                            shifts: number;
+                            opening: string;
+                            cashSales: string;
+                            collected: string;
+                            refunded: string;
+                            cashIn: string;
+                            cashOut: string;
+                            expected: string;
+                            counted: string;
+                            difference: string;
+                            open: number;
+                        };
+                        days: {
+                            shifts: number;
+                            opening: string;
+                            cashSales: string;
+                            collected: string;
+                            refunded: string;
+                            cashIn: string;
+                            cashOut: string;
+                            expected: string;
+                            counted: string;
+                            difference: string;
+                            open: number;
+                            /** Format: date */
+                            date: string;
+                            location: {
+                                /** Format: uuid */
+                                id: string;
+                                code: string;
+                                name: string;
+                            };
+                        }[];
+                        mismatches: {
+                            /** Format: uuid */
+                            shiftId: string;
+                            number: string;
+                            location: {
+                                /** Format: uuid */
+                                id: string;
+                                code: string;
+                                name: string;
+                            };
+                            openedBy: string;
+                            /** Format: date-time */
+                            closedAt: string;
+                            expected: string;
+                            counted: string;
+                            difference: string;
+                        }[];
+                    };
+                };
+            };
+        };
+    };
+    exportSalesReport: {
+        parameters: {
+            query: {
+                from: string;
+                to: string;
+                locationId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description An Excel workbook. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    listRoles: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        roles: {
+                            /** Format: uuid */
+                            id: string;
+                            key: string;
+                            name: string;
+                            isSystem: boolean;
+                            requiresMfa: boolean;
+                            permissions: ("user.view" | "user.manage" | "role.manage" | "session.manage" | "audit.view" | "system.view" | "catalog.view" | "catalog.manage" | "price.update" | "cost.view" | "stock.view" | "stock.adjust" | "stock.approve" | "stock.opening" | "settings.manage" | "purchase.view" | "purchase.order" | "purchase.receive" | "purchase.void" | "supplier.pay" | "production.receive" | "transfer.view" | "transfer.request" | "transfer.approve" | "transfer.send" | "transfer.receive" | "sale.create" | "sale.view" | "discount.give" | "promotion.manage" | "customer.view" | "customer.manage" | "credit.give" | "customer.collect" | "sale.return" | "sale.return_late" | "sale.void" | "customer.payment_void" | "customer.merge" | "sale.price_override" | "credit.limit" | "credit.over_limit" | "sms.manage")[];
+                            userCount: number;
+                            discountLimit: {
+                                percent: string | null;
+                                amount: string | null;
+                            };
+                        }[];
+                    };
+                };
+            };
+        };
+    };
+    createRole: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    name: string;
+                    permissions: ("user.view" | "user.manage" | "role.manage" | "session.manage" | "audit.view" | "system.view" | "catalog.view" | "catalog.manage" | "price.update" | "cost.view" | "stock.view" | "stock.adjust" | "stock.approve" | "stock.opening" | "settings.manage" | "purchase.view" | "purchase.order" | "purchase.receive" | "purchase.void" | "supplier.pay" | "production.receive" | "transfer.view" | "transfer.request" | "transfer.approve" | "transfer.send" | "transfer.receive" | "sale.create" | "sale.view" | "discount.give" | "promotion.manage" | "customer.view" | "customer.manage" | "credit.give" | "customer.collect" | "sale.return" | "sale.return_late" | "sale.void" | "customer.payment_void" | "customer.merge" | "sale.price_override" | "credit.limit" | "credit.over_limit" | "sms.manage")[];
+                    requiresMfa: boolean;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        key: string;
+                        name: string;
+                        isSystem: boolean;
+                        requiresMfa: boolean;
+                        permissions: ("user.view" | "user.manage" | "role.manage" | "session.manage" | "audit.view" | "system.view" | "catalog.view" | "catalog.manage" | "price.update" | "cost.view" | "stock.view" | "stock.adjust" | "stock.approve" | "stock.opening" | "settings.manage" | "purchase.view" | "purchase.order" | "purchase.receive" | "purchase.void" | "supplier.pay" | "production.receive" | "transfer.view" | "transfer.request" | "transfer.approve" | "transfer.send" | "transfer.receive" | "sale.create" | "sale.view" | "discount.give" | "promotion.manage" | "customer.view" | "customer.manage" | "credit.give" | "customer.collect" | "sale.return" | "sale.return_late" | "sale.void" | "customer.payment_void" | "customer.merge" | "sale.price_override" | "credit.limit" | "credit.over_limit" | "sms.manage")[];
+                        userCount: number;
+                        discountLimit: {
+                            percent: string | null;
+                            amount: string | null;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    updateRole: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    name: string;
+                    permissions: ("user.view" | "user.manage" | "role.manage" | "session.manage" | "audit.view" | "system.view" | "catalog.view" | "catalog.manage" | "price.update" | "cost.view" | "stock.view" | "stock.adjust" | "stock.approve" | "stock.opening" | "settings.manage" | "purchase.view" | "purchase.order" | "purchase.receive" | "purchase.void" | "supplier.pay" | "production.receive" | "transfer.view" | "transfer.request" | "transfer.approve" | "transfer.send" | "transfer.receive" | "sale.create" | "sale.view" | "discount.give" | "promotion.manage" | "customer.view" | "customer.manage" | "credit.give" | "customer.collect" | "sale.return" | "sale.return_late" | "sale.void" | "customer.payment_void" | "customer.merge" | "sale.price_override" | "credit.limit" | "credit.over_limit" | "sms.manage")[];
+                    requiresMfa: boolean;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        key: string;
+                        name: string;
+                        isSystem: boolean;
+                        requiresMfa: boolean;
+                        permissions: ("user.view" | "user.manage" | "role.manage" | "session.manage" | "audit.view" | "system.view" | "catalog.view" | "catalog.manage" | "price.update" | "cost.view" | "stock.view" | "stock.adjust" | "stock.approve" | "stock.opening" | "settings.manage" | "purchase.view" | "purchase.order" | "purchase.receive" | "purchase.void" | "supplier.pay" | "production.receive" | "transfer.view" | "transfer.request" | "transfer.approve" | "transfer.send" | "transfer.receive" | "sale.create" | "sale.view" | "discount.give" | "promotion.manage" | "customer.view" | "customer.manage" | "credit.give" | "customer.collect" | "sale.return" | "sale.return_late" | "sale.void" | "customer.payment_void" | "customer.merge" | "sale.price_override" | "credit.limit" | "credit.over_limit" | "sms.manage")[];
+                        userCount: number;
+                        discountLimit: {
+                            percent: string | null;
+                            amount: string | null;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    deleteRole: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    setRoleDiscountLimit: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    percent: string | null;
+                    amount: string | null;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        key: string;
+                        name: string;
+                        isSystem: boolean;
+                        requiresMfa: boolean;
+                        permissions: ("user.view" | "user.manage" | "role.manage" | "session.manage" | "audit.view" | "system.view" | "catalog.view" | "catalog.manage" | "price.update" | "cost.view" | "stock.view" | "stock.adjust" | "stock.approve" | "stock.opening" | "settings.manage" | "purchase.view" | "purchase.order" | "purchase.receive" | "purchase.void" | "supplier.pay" | "production.receive" | "transfer.view" | "transfer.request" | "transfer.approve" | "transfer.send" | "transfer.receive" | "sale.create" | "sale.view" | "discount.give" | "promotion.manage" | "customer.view" | "customer.manage" | "credit.give" | "customer.collect" | "sale.return" | "sale.return_late" | "sale.void" | "customer.payment_void" | "customer.merge" | "sale.price_override" | "credit.limit" | "credit.over_limit" | "sms.manage")[];
+                        userCount: number;
+                        discountLimit: {
+                            percent: string | null;
+                            amount: string | null;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    listUsers: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+                search?: string;
+                status?: "all" | "active" | "inactive";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: {
+                            /** Format: uuid */
+                            id: string;
+                            username: string;
+                            fullName: string;
+                            phone: string | null;
+                            /** @enum {string} */
+                            locale: "bn" | "en";
+                            isActive: boolean;
+                            mustChangePassword: boolean;
+                            mfaEnrolled: boolean;
+                            lockedUntil: string | null;
+                            lastLoginAt: string | null;
+                            createdAt: string;
+                            roles: {
+                                role: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    key: string;
+                                    name: string;
+                                };
+                                location: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    code: string;
+                                    name: string;
+                                } | null;
+                            }[];
+                        }[];
+                        meta: {
+                            page: number;
+                            pageSize: number;
+                            totalItems: number;
+                            totalPages: number;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    createUser: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    username: string;
+                    fullName: string;
+                    phone?: string | null;
+                    /** @enum {string} */
+                    locale: "bn" | "en";
+                    roles: {
+                        /** Format: uuid */
+                        roleId: string;
+                        /** Format: uuid */
+                        locationId: string | null;
+                    }[];
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        user: {
+                            /** Format: uuid */
+                            id: string;
+                            username: string;
+                            fullName: string;
+                            phone: string | null;
+                            /** @enum {string} */
+                            locale: "bn" | "en";
+                            isActive: boolean;
+                            mustChangePassword: boolean;
+                            mfaEnrolled: boolean;
+                            lockedUntil: string | null;
+                            lastLoginAt: string | null;
+                            createdAt: string;
+                            roles: {
+                                role: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    key: string;
+                                    name: string;
+                                };
+                                location: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    code: string;
+                                    name: string;
+                                } | null;
+                            }[];
+                        };
+                        temporaryPassword: string;
+                    };
+                };
+            };
+        };
+    };
+    getUser: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        username: string;
+                        fullName: string;
+                        phone: string | null;
+                        /** @enum {string} */
+                        locale: "bn" | "en";
+                        isActive: boolean;
+                        mustChangePassword: boolean;
+                        mfaEnrolled: boolean;
+                        lockedUntil: string | null;
+                        lastLoginAt: string | null;
+                        createdAt: string;
+                        roles: {
+                            role: {
+                                /** Format: uuid */
+                                id: string;
+                                key: string;
+                                name: string;
+                            };
+                            location: {
+                                /** Format: uuid */
+                                id: string;
+                                code: string;
+                                name: string;
+                            } | null;
+                        }[];
+                    };
+                };
+            };
+        };
+    };
+    updateUser: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    fullName: string;
+                    phone: string | null;
+                    /** @enum {string} */
+                    locale: "bn" | "en";
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        username: string;
+                        fullName: string;
+                        phone: string | null;
+                        /** @enum {string} */
+                        locale: "bn" | "en";
+                        isActive: boolean;
+                        mustChangePassword: boolean;
+                        mfaEnrolled: boolean;
+                        lockedUntil: string | null;
+                        lastLoginAt: string | null;
+                        createdAt: string;
+                        roles: {
+                            role: {
+                                /** Format: uuid */
+                                id: string;
+                                key: string;
+                                name: string;
+                            };
+                            location: {
+                                /** Format: uuid */
+                                id: string;
+                                code: string;
+                                name: string;
+                            } | null;
+                        }[];
+                    };
+                };
+            };
+        };
+    };
+    setUserRoles: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    roles: {
+                        /** Format: uuid */
+                        roleId: string;
+                        /** Format: uuid */
+                        locationId: string | null;
+                    }[];
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        username: string;
+                        fullName: string;
+                        phone: string | null;
+                        /** @enum {string} */
+                        locale: "bn" | "en";
+                        isActive: boolean;
+                        mustChangePassword: boolean;
+                        mfaEnrolled: boolean;
+                        lockedUntil: string | null;
+                        lastLoginAt: string | null;
+                        createdAt: string;
+                        roles: {
+                            role: {
+                                /** Format: uuid */
+                                id: string;
+                                key: string;
+                                name: string;
+                            };
+                            location: {
+                                /** Format: uuid */
+                                id: string;
+                                code: string;
+                                name: string;
+                            } | null;
+                        }[];
+                    };
+                };
+            };
+        };
+    };
+    deactivateUser: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        username: string;
+                        fullName: string;
+                        phone: string | null;
+                        /** @enum {string} */
+                        locale: "bn" | "en";
+                        isActive: boolean;
+                        mustChangePassword: boolean;
+                        mfaEnrolled: boolean;
+                        lockedUntil: string | null;
+                        lastLoginAt: string | null;
+                        createdAt: string;
+                        roles: {
+                            role: {
+                                /** Format: uuid */
+                                id: string;
+                                key: string;
+                                name: string;
+                            };
+                            location: {
+                                /** Format: uuid */
+                                id: string;
+                                code: string;
+                                name: string;
+                            } | null;
+                        }[];
+                    };
+                };
+            };
+        };
+    };
+    activateUser: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        username: string;
+                        fullName: string;
+                        phone: string | null;
+                        /** @enum {string} */
+                        locale: "bn" | "en";
+                        isActive: boolean;
+                        mustChangePassword: boolean;
+                        mfaEnrolled: boolean;
+                        lockedUntil: string | null;
+                        lastLoginAt: string | null;
+                        createdAt: string;
+                        roles: {
+                            role: {
+                                /** Format: uuid */
+                                id: string;
+                                key: string;
+                                name: string;
+                            };
+                            location: {
+                                /** Format: uuid */
+                                id: string;
+                                code: string;
+                                name: string;
+                            } | null;
+                        }[];
+                    };
+                };
+            };
+        };
+    };
+    resetUserPassword: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        user: {
+                            /** Format: uuid */
+                            id: string;
+                            username: string;
+                            fullName: string;
+                            phone: string | null;
+                            /** @enum {string} */
+                            locale: "bn" | "en";
+                            isActive: boolean;
+                            mustChangePassword: boolean;
+                            mfaEnrolled: boolean;
+                            lockedUntil: string | null;
+                            lastLoginAt: string | null;
+                            createdAt: string;
+                            roles: {
+                                role: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    key: string;
+                                    name: string;
+                                };
+                                location: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    code: string;
+                                    name: string;
+                                } | null;
+                            }[];
+                        };
+                        temporaryPassword: string;
+                    };
+                };
+            };
+        };
+    };
+    resetUserMfa: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        username: string;
+                        fullName: string;
+                        phone: string | null;
+                        /** @enum {string} */
+                        locale: "bn" | "en";
+                        isActive: boolean;
+                        mustChangePassword: boolean;
+                        mfaEnrolled: boolean;
+                        lockedUntil: string | null;
+                        lastLoginAt: string | null;
+                        createdAt: string;
+                        roles: {
+                            role: {
+                                /** Format: uuid */
+                                id: string;
+                                key: string;
+                                name: string;
+                            };
+                            location: {
+                                /** Format: uuid */
+                                id: string;
+                                code: string;
+                                name: string;
+                            } | null;
+                        }[];
+                    };
+                };
+            };
+        };
+    };
+    unlockUser: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        username: string;
+                        fullName: string;
+                        phone: string | null;
+                        /** @enum {string} */
+                        locale: "bn" | "en";
+                        isActive: boolean;
+                        mustChangePassword: boolean;
+                        mfaEnrolled: boolean;
+                        lockedUntil: string | null;
+                        lastLoginAt: string | null;
+                        createdAt: string;
+                        roles: {
+                            role: {
+                                /** Format: uuid */
+                                id: string;
+                                key: string;
+                                name: string;
+                            };
+                            location: {
+                                /** Format: uuid */
+                                id: string;
+                                code: string;
+                                name: string;
+                            } | null;
+                        }[];
+                    };
+                };
+            };
+        };
+    };
+    revokeUserSessions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };
