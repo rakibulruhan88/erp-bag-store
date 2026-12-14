@@ -61,7 +61,7 @@
     "subtitle": "Today's business at a glance",
     "emptyTitle": "Nothing to show yet",
     "emptyBody": "Once sales begin, today's sales, profit and stock will appear here.",
-    "pinMissing": "You approve bigger discounts at the counter, but have no approval PIN yet. Without it, a cashier cannot get your approval.",
+    "pinMissing": "You have no approval PIN yet. Cashiers can still ask you from their counter, and you approve on your screen; set a PIN only to approve in person at a counter.",
     "setPin": "Set approval PIN",
     "waitingTitle": "{count, plural, one {# stock adjustment waits for you} other {# stock adjustments wait for you}}",
     "salesToday": "Sales today",
@@ -421,7 +421,14 @@
     "PRICE_TYPED_RETAIL": "A price can be typed by hand only for a wholesale customer.",
     "PRICE_OVERRIDE_NOT_ALLOWED": "You may not change prices on a sale here.",
     "CREDIT_LIMIT_EXCEEDED": "This would take the customer past their credit limit. A manager can approve it.",
-    "CREDIT_LIMIT_NOT_ALLOWED": "You may not set a customer's credit limit or days to pay."
+    "CREDIT_LIMIT_NOT_ALLOWED": "You may not set a customer's credit limit or days to pay.",
+    "APPROVAL_REQUEST_INVALID": "That approval is not for this counter. Ask again.",
+    "APPROVAL_REQUEST_CHANGED": "The cart changed after it was approved. Ask again.",
+    "APPROVAL_REQUEST_USED": "That approval was already used. Ask again.",
+    "APPROVAL_REQUEST_NOT_APPROVED": "The admin has not approved this.",
+    "APPROVAL_REQUEST_EXPIRED": "The approval ran out of time. Ask again.",
+    "APPROVAL_REQUEST_CLOSED": "This request was already answered, withdrawn or ran out of time.",
+    "APPROVAL_NOT_NEEDED": "Nothing here needs approval."
   },
   "roleNames": {
     "owner": "Owner",
@@ -842,7 +849,11 @@
     "customer_payment_void": "Voided a customer’s payment",
     "customer_merge": "Merged two customer records",
     "price_tiers": "Quantity prices changed",
-    "audit_export": "Audit log exported"
+    "audit_export": "Audit log exported",
+    "settings_controls": "Correction checks changed",
+    "approval_request": "Approval asked",
+    "approval_approve": "Approval given",
+    "approval_decline": "Approval declined"
   },
   "catalogData": {
     "title": "Brands and options",
@@ -1216,7 +1227,11 @@
       "RETURN_VOID": "Return to supplier voided",
       "PRODUCTION_VOID": "Factory receipt voided",
       "SALE_VOID": "Sale voided"
-    }
+    },
+    "toggleProduct": "{name}: show or hide variants",
+    "variantCount": "{count, plural, one {# variant} other {# variants}}",
+    "openProduct": "Open {name}",
+    "variantsNeedStock": "{count, plural, one {# needs stock} other {# need stock}}"
   },
   "stockHistory": {
     "title": "Stock history",
@@ -1317,7 +1332,11 @@
     "cashAlert": "Alert when a drawer is off by more than",
     "cashAlertHint": "In taka. The day summary marks any shift whose counted cash differs from what it should be by more than this.",
     "returnDays": "Days to take goods back",
-    "returnDaysHint": "After this, only a manager can take goods back, with a reason. Leave empty for no limit."
+    "returnDaysHint": "After this, only a manager can take goods back, with a reason. Leave empty for no limit.",
+    "controlsTitle": "Checks on corrections",
+    "controlsHint": "Stock corrections, voids and short deliveries are normally decided by a second person. While the owner runs the office alone, nobody else can check the owner's own.",
+    "ownerSelfApproval": "The owner may approve their own corrections",
+    "ownerSelfApprovalHint": "Each one is marked \"self-approved\" in the audit log. Switch this off once a second manager joins, so someone else must decide again."
   },
   "counts": {
     "title": "Stock counts",
@@ -2022,13 +2041,20 @@
     "wholesaleOnTyped": "Wholesale prices for {name}. Type a price in a line to change it.",
     "wholesaleBadge": "Wholesale",
     "creditLeft": "{amount} left of {limit}",
-    "creditLimitHit": "This takes the customer past their credit limit of {limit} (they owe {owed} now). Ask a manager to approve it."
+    "creditLimitHit": "This takes the customer past their credit limit of {limit} (they owe {owed} now). Ask a manager to approve it.",
+    "orPin": "Or a manager here types their username and PIN:"
   },
   "receipt": {
     "receiptNo": "Receipt",
     "cashier": "Cashier",
     "thanks": "Thank you",
-    "customer": "Customer"
+    "customer": "Customer",
+    "previousDue": "Previous due",
+    "dueThisBill": "On credit, this bill",
+    "dueNow": "Total due now",
+    "paymentTitle": "Payment received",
+    "paid": "Paid",
+    "receivedBy": "Received by"
   },
   "salesList": {
     "title": "Sales",
@@ -2102,7 +2128,9 @@
     "refunded": "Paid back",
     "saleReturned": "Returned",
     "wholesale": "Wholesale",
-    "printChallan": "Print challan"
+    "printChallan": "Print challan",
+    "customerDueTitle": "Customer's account",
+    "customerDueHint": "As it was when this sale was made. Payments and returns since then are on the customer's page."
   },
   "invoice": {
     "title": "Invoice",
@@ -2266,7 +2294,9 @@
       "days31to60": "31–60 days",
       "days61to90": "61–90 days",
       "over90": "Over 90 days"
-    }
+    },
+    "printReceipt": "Print receipt",
+    "receiptShort": "Receipt"
   },
   "sms": {
     "title": "SMS",
@@ -2643,5 +2673,44 @@
       "customers": "Customers",
       "sales": "Sales"
     }
+  },
+  "errorScreen": {
+    "title": "This page could not load",
+    "body": "The server may be restarting, or the connection dropped. You are still signed in. Try again in a few seconds.",
+    "retry": "Try again",
+    "trying": "Trying…"
+  },
+  "approvals": {
+    "title": "Approvals",
+    "empty": "Nothing is waiting for you.",
+    "askAdmin": "Ask the admin",
+    "askHint": "The admin sees exactly this on their screen and approves it from there.",
+    "asking": "Sending…",
+    "askAgain": "Ask again",
+    "waiting": "Waiting for the admin…",
+    "waitingHint": "Keep this open. An answer holds for {minutes} minutes, for this cart only.",
+    "withdraw": "Withdraw",
+    "approvedBy": "Approved by {name}",
+    "declinedBy": "{name} declined",
+    "expired": "No answer in time. Ask again.",
+    "from": "{name}, {store}",
+    "needs": {
+      "DISCOUNT": "Discount above their limit",
+      "BELOW_FLOOR": "Below the lowest price",
+      "CREDIT_OVER_LIMIT": "Credit past the customer's limit",
+      "LATE_RETURN": "Return after the days allowed"
+    },
+    "moreLines": "and {count} more",
+    "discount": "Discount",
+    "total": "Total",
+    "onCredit": "On credit",
+    "owesNow": "Owes now",
+    "creditLimit": "Credit limit",
+    "customer": "Customer",
+    "returnOf": "Return from {number}, sold {days} days ago",
+    "approve": "Approve",
+    "approving": "Approving…",
+    "decline": "Decline",
+    "declining": "Declining…"
   }
 }

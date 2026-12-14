@@ -1,10 +1,16 @@
-import { DEFAULT_SALES_SETTINGS, EMPTY_BUSINESS_PROFILE, PERMISSIONS } from '@bag-erp/shared';
+import {
+  DEFAULT_CONTROL_SETTINGS,
+  DEFAULT_SALES_SETTINGS,
+  EMPTY_BUSINESS_PROFILE,
+  PERMISSIONS,
+} from '@bag-erp/shared';
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { AccessDenied } from '@/components/ui/access-denied';
 import { Card } from '@/components/ui/card';
 import { PageHeader } from '@/components/ui/page-header';
 import { BusinessProfileForm } from '@/features/settings/business-profile-form';
+import { ControlsForm } from '@/features/settings/controls-form';
 import { SalesSettingsForm } from '@/features/settings/sales-settings-form';
 import { serverApi } from '@/lib/api';
 import { userCan } from '@/lib/session';
@@ -19,9 +25,10 @@ export default async function SettingsPage() {
     return <AccessDenied />;
   }
   const [t, api] = await Promise.all([getTranslations('settings'), serverApi()]);
-  const [{ data: business }, { data: sales }] = await Promise.all([
+  const [{ data: business }, { data: sales }, { data: controls }] = await Promise.all([
     api.GET('/api/v1/settings/business'),
     api.GET('/api/v1/settings/sales'),
+    api.GET('/api/v1/settings/controls'),
   ]);
 
   return (
@@ -33,6 +40,9 @@ export default async function SettingsPage() {
         </Section>
         <Section title={t('receiptTitle')} hint={t('receiptBody')}>
           <SalesSettingsForm settings={sales ?? DEFAULT_SALES_SETTINGS} />
+        </Section>
+        <Section title={t('controlsTitle')} hint={t('controlsHint')}>
+          <ControlsForm settings={controls ?? DEFAULT_CONTROL_SETTINGS} />
         </Section>
       </div>
     </>

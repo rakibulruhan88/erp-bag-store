@@ -23,6 +23,7 @@ import { AuditService } from '../audit/audit.service.js';
 import { CountersService } from '../catalog/counters.service.js';
 import { InventoryService } from './inventory.service.js';
 import { assertAt, assertStockLocation, visibleLocations } from './stock-scope.js';
+import { SettingsService } from '../settings/settings.service.js';
 
 const OPTION = { select: { name: true } } as const;
 
@@ -59,6 +60,7 @@ export class AdjustmentsService {
     private readonly audit: AuditService,
     private readonly counters: CountersService,
     private readonly inventory: InventoryService,
+    private readonly settings: SettingsService,
   ) {}
 
   async list(actor: AuthUser, query: AdjustmentQuery): Promise<AdjustmentPage> {
@@ -116,6 +118,7 @@ export class AdjustmentsService {
     if (!row || !hasPermission(actor, PERMISSIONS.STOCK_VIEW, row.location.id)) {
       throw notFound();
     }
+    const selfOk = await this.settings.maySelfApprove(actor);
     const levels = new Map(
       (
         await this.prisma.stockLevel.findMany({
@@ -135,7 +138,7 @@ export class AdjustmentsService {
       stockCount: row.stockCount,
       canDecide:
         row.status === 'PENDING' &&
-        row.requestedById !== actor.id &&
+        (row.requestedById !== actor.id || selfOk) &&
         hasPermission(actor, PERMISSIONS.STOCK_APPROVE, row.location.id),
       items: row.items.map((item) => ({
         variantId: item.variantId,
@@ -236,7 +239,7 @@ export class AdjustmentsService {
           entityType: 'stock_adjustment',
           entityId: id,
           locationId: row.locationId,
-          after: { number: row.number, note: input.note },
+          after: { number: row.number, note: input.note, selfApproved: row.selfApproved },
         },
         tx,
       );
@@ -263,7 +266,7 @@ export class AdjustmentsService {
           entityType: 'stock_adjustment',
           entityId: id,
           locationId: row.locationId,
-          after: { number: row.number, note: input.note },
+          after: { number: row.number, note: input.note, selfApproved: row.selfApproved },
         },
         tx,
       );
@@ -358,7 +361,8 @@ export class AdjustmentsService {
       throw notFound();
     }
     assertAt(actor, PERMISSIONS.STOCK_APPROVE, row.locationId);
-    if (row.requestedById === actor.id) {
+    const own = row.requestedById === actor.id;
+    if (own && !(await this.settings.maySelfApprove(actor))) {
       throw rejection(
         HttpStatus.FORBIDDEN,
         'CANNOT_DECIDE_OWN',
@@ -372,7 +376,7 @@ export class AdjustmentsService {
         'This adjustment was already decided',
       );
     }
-    return row;
+    return { ...row, selfApproved: own };
   }
 
   private async nextNumber(tx: Prisma.TransactionClient): Promise<string> {

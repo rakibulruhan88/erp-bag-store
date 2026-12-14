@@ -103,7 +103,7 @@ export default async function AgingPage({
 
       <Card className="overflow-hidden">
         <div className="border-b border-border">
-          <nav aria-label={t('aging.title')} className="flex gap-1 overflow-x-auto px-2 pt-2">
+          <nav aria-label={t('aging.title')} className="flex flex-wrap gap-x-1 px-2 pt-2">
             {FILTERS.map((option) => (
               <Link
                 key={option}

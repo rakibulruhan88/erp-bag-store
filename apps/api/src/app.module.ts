@@ -4,6 +4,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { APP_FILTER, APP_GUARD } from '@nestjs/core';
 import { minutes, normalizeIp, ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { ApiExceptionFilter } from './common/errors/api-exception.filter.js';
+import { SESSION_COOKIE } from '@bag-erp/shared';
 import { envSchema, type Env } from './config/env.js';
 import { AuditModule } from './modules/audit/audit.module.js';
 import { accountOf } from './modules/auth/account-tracker.js';
@@ -65,6 +66,7 @@ const isTestRun = () => process.env.NODE_ENV === 'test';
       inject: [ConfigService],
       useFactory: (config: ConfigService<Env, true>) => ({
         session: {
+          cookieName: SESSION_COOKIE,
           idleTtl: config.get('SESSION_IDLE_TTL', { infer: true }),
           absoluteTtl: config.get('SESSION_ABSOLUTE_TTL', { infer: true }),
           trustedOrigins: [config.get('WEB_ORIGIN', { infer: true })],

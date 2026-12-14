@@ -189,6 +189,11 @@ commit the regenerated files.
   as a SALE_VOID ledger entry. A customer payment is voided by a
   `customer_payment_voids` row (the payment is append-only) plus a
   PAYMENT_VOID entry; anything that counts payments filters `void: null`.
+- A sale with a customer keeps `customer_due_before`, read under
+  `CustomerLedger.lock()` in the sale's transaction; the sale returns
+  `customerDue` (before, this bill's credit, after), shown on the receipt,
+  the A4 invoice and the sale page when anything was or is owed. A customer
+  payment returns `balanceBefore` and `balanceAfter` for its printed receipt.
 - Customers are merged with a MERGE entry pair (`other_customer_id`); sales
   move, the duplicate is switched off with `merged_into_id`.
 - Wholesale is a price list, not a separate sale flow: a sale's `priceList`
@@ -212,6 +217,10 @@ commit the regenerated files.
   `TransfersService.record()`. The audit trail leaves as CSV only through
   `AuditQueryService.csv()`, every cell through `csvCell()` (formula-safe),
   and the export is itself audited.
+- The stock list (`StockQueryService.levels()`) pages by product: a page
+  holds whole products and `totalItems` counts products, so the Inventory
+  screen can fold a product's variants under one row (`StockTable`,
+  grouping in `features/inventory/stock-groups.ts`).
 - Shifts, and so sales, open at a store or the warehouse
   (`SELLING_LOCATION_TYPES`), never at the factory or head office.
 - SMS (`modules/sms`) goes out only through `SmsService`: it logs every
@@ -226,6 +235,21 @@ commit the regenerated files.
   in a module's `onModuleInit`, and fed with `JobsService.send()`.
 - A sale and a cash collection lock their shift `FOR SHARE`; closing takes it
   `FOR UPDATE`, so the drawer count includes every sale that got in.
+- An approval (`saleApprovalSchema`) is a PIN typed at the counter or
+  `{ requestId }`: a request the counter sent (`ApprovalRequestsService`,
+  `approval_requests`) and a manager elsewhere approved. It holds only for
+  the cart or return whose `saleFingerprint()` / `returnFingerprint()` it
+  was asked for, only for the asker, for `APPROVAL_MINUTES` after approval,
+  and once: `ApprovalsService.consume()` marks it USED inside the sale's or
+  return's transaction. What the approver sees is worked out by the server
+  (`SalesService.assess()`, a dry run of the sale), and only someone who
+  could approve it with a PIN sees or decides it.
+- Every second-person rule (`CANNOT_DECIDE_OWN`, `RECEIVER_IS_SENDER`) lets
+  the actor through when `SettingsService.maySelfApprove(actor)` is true: an
+  owner, while the `controls` setting `ownerSelfApproval` is on (the default,
+  for an owner running the office alone). The audit entry then carries
+  `selfApproved: true`, and the document's `can`/`canDecide` flags agree. A
+  new rule of this kind must do the same.
 - A stock count moves no stock. Submitting it writes one adjustment request
   through `AdjustmentsService.createRequest()` in the same transaction; a
   location has at most one open count (partial unique index). Scans add to
@@ -310,6 +334,9 @@ commit the regenerated files.
 - Pictures and videos are chosen with `<MediaPicker>` and shown with
   `<MediaThumb>` / `<MediaGallery>` (`src/features/media`). Dialogs use
   `<Dialog>` from `components/ui`.
+- `getCurrentUser()` returns `null` only on a 401. If the API cannot be
+  reached it throws, and `app/error.tsx` offers "Try again": an API restart
+  must never look like a sign-out.
 - Screens inside `(app)` get the user from `requireUser()`; check a permission
   with `userCan()` and render `<AccessDenied />` when it is missing. Hiding a
   screen is a courtesy only: the API is what enforces access.
@@ -337,6 +364,18 @@ professionally designed, never AI-generated.
   scales. The bevel on buttons is their resting shape.
 - `shadow-overlay` is for things that float (menus, dialogs, toasts).
 - Icons from `lucide-react` only. No emoji.
+- Menu sections open and close on a click of their name (`rows-open` /
+  `rows-closed`, a grid-row height transition); all start open, closed ones
+  are kept in the `nav-closed` cookie, and the section holding the current
+  page, and every section in the icon rail, always shows its items.
+- Nothing shows a horizontal scrollbar. Tables use `<Table>`, whose wrapper
+  `slide-x` slides on a narrow screen with no bar and a soft shadow on the
+  side where more columns are; a page's table should fit a 1024px screen
+  (stack secondary details under the main one, as Stock history does). Tab
+  rows wrap (`flex-wrap`) instead of scrolling.
+- Scroll areas that sit beside the page (the menu, side panels) use
+  `scroll-quiet` (thin, visible only on hover); a rail too narrow for a bar
+  uses `scroll-hidden`. Both in `globals.css`.
 - Numbers in tables use `tabular-nums` and align right.
 - Motion is short and smooth: 150–200ms, `ease-standard`, opacity and transform.
   No bounce. Nothing animates in the way of POS scanning or typing.
@@ -389,6 +428,9 @@ above (the Shopify admin brief) win where a skill disagrees. How they apply here
 - The Bash sandbox blocks `pnpm install/add`, Docker, Prisma migrate/seed, the
   e2e tests, `next build` and git writes. Run those with the sandbox off; run
   pnpm sandboxed and it leaves a stray `../.pnpm-store`.
+- Prisma 7's `migrate dev` does not regenerate the client: run
+  `pnpm --filter @bag-erp/api db:generate` after it, and after `pnpm openapi`
+  build the client with `pnpm --filter @bag-erp/api-client build`.
 - `head` is broken here; use `sed -n '1,20p'`. Use `</dev/null` with
   `prisma migrate dev` so it never waits on a prompt.
 - Dev servers start from `/Users/ruhan/Projects/.claude/launch.json`. If port
@@ -397,5 +439,5 @@ above (the Shopify admin brief) win where a skill disagrees. How they apply here
 - Signing in as owner, `ho.manager`, a store manager or the accountant shows
   the two-step setup; choose "Skip for now" for a browser check. If you do
   enrol one for a test, delete that user's `mfa_*` rows and sessions
-  afterwards so the user can enrol their own phone. The session cookie is `__Host-sid` (Secure), so curl
+  afterwards so the user can enrol their own phone. The session cookie is `__Host-bagerp-sid` (`SESSION_COOKIE` in `packages/shared`) (Secure), so curl
   must send it by hand with `-H 'Cookie: ...'` over plain http.

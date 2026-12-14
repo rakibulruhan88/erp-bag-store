@@ -1,10 +1,14 @@
 import type { ComponentProps } from 'react';
 import { cn } from '@/lib/cn';
 
-/** A table that scrolls sideways on a narrow screen instead of breaking the page. */
+/**
+ * A table that, on a screen too narrow for it, slides sideways inside its
+ * card instead of breaking the page: no scrollbar, a soft edge shadow where
+ * more columns are (`slide-x` in globals.css).
+ */
 export function Table({ className, ...props }: ComponentProps<'table'>) {
   return (
-    <div className="overflow-x-auto">
+    <div className="slide-x">
       <table className={cn('w-full text-left', className)} {...props} />
     </div>
   );

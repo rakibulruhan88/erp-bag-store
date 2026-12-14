@@ -10,9 +10,10 @@ import { StockQueryService } from './stock-query.service.js';
 import { StockSheetsController } from './stock-sheets.controller.js';
 import { StockSheetsService } from './stock-sheets.service.js';
 import { StockValueService } from './stock-value.service.js';
+import { SettingsModule } from '../settings/settings.module.js';
 
 @Module({
-  imports: [CatalogModule],
+  imports: [CatalogModule, SettingsModule],
   controllers: [InventoryController, StockCountsController, StockSheetsController],
   providers: [
     InventoryService,

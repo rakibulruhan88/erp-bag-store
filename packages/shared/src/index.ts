@@ -25,3 +25,4 @@ export * from './transfers.js';
 export * from './users.js';
 export * from './wholesale.js';
 export * from './opening-balances.js';
+export * from './approvals.js';

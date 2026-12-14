@@ -28,6 +28,7 @@ import { CountersService } from '../catalog/counters.service.js';
 import { InventoryService } from '../inventory/inventory.service.js';
 import { assertAt, assertStockLocation } from '../inventory/stock-scope.js';
 import { audienceOf, TransferEventsService } from './transfer-events.service.js';
+import { SettingsService } from '../settings/settings.service.js';
 
 type Tx = Prisma.TransactionClient;
 type Person = { id: string; fullName: string };
@@ -83,6 +84,7 @@ export class StockTransfersService {
     private readonly counters: CountersService,
     private readonly inventory: InventoryService,
     private readonly events: TransferEventsService,
+    private readonly settings: SettingsService,
   ) {}
 
   async list(actor: AuthUser, query: StockTransferQuery): Promise<StockTransferPage> {
@@ -117,6 +119,7 @@ export class StockTransfersService {
   }
 
   async get(actor: AuthUser, id: string): Promise<StockTransfer> {
+    const selfOk = await this.settings.maySelfApprove(actor);
     const row = await this.prisma.stockTransfer.findUnique({
       where: { id },
       select: {
@@ -234,11 +237,11 @@ export class StockTransfersService {
             }
           : null,
       can: {
-        approve: this.mayApprove(actor, locked),
+        approve: this.mayApprove(actor, locked, selfOk),
         dispatch: this.mayDispatch(actor, locked),
-        receive: this.mayReceive(actor, locked),
+        receive: this.mayReceive(actor, locked, selfOk),
         cancel: this.mayCancel(actor, locked),
-        resolve: this.mayResolve(actor, locked),
+        resolve: this.mayResolve(actor, locked, selfOk),
       },
     };
   }
@@ -322,7 +325,8 @@ export class StockTransfersService {
         throw wrongState('Only a standard transfer waiting for approval can be approved');
       }
       assertAt(actor, PERMISSIONS.TRANSFER_APPROVE, locked.from);
-      if (locked.requestedBy === actor.id) {
+      const selfApproved = locked.requestedBy === actor.id;
+      if (selfApproved && !(await this.settings.maySelfApprove(actor))) {
         throw rejection(
           HttpStatus.FORBIDDEN,
           'CANNOT_DECIDE_OWN',
@@ -333,7 +337,7 @@ export class StockTransfersService {
         where: { id },
         data: { status: 'APPROVED', approvedById: actor.id, approvedAt: new Date() },
       });
-      await this.record(tx, actor, 'transfer.approve', id, locked.from, {});
+      await this.record(tx, actor, 'transfer.approve', id, locked.from, { selfApproved });
     });
     return this.afterChange(actor, id);
   }
@@ -418,7 +422,8 @@ export class StockTransfersService {
           throw wrongState('Only goods on the way can be received');
         }
         assertAt(actor, PERMISSIONS.TRANSFER_RECEIVE, locked.to);
-        if (locked.dispatchedBy === actor.id) {
+        const selfApproved = locked.dispatchedBy === actor.id;
+        if (selfApproved && !(await this.settings.maySelfApprove(actor))) {
           throw rejection(
             HttpStatus.FORBIDDEN,
             'RECEIVER_IS_SENDER',
@@ -466,6 +471,7 @@ export class StockTransfersService {
           },
         });
         await this.record(tx, actor, 'transfer.receive', id, locked.to, {
+          selfApproved,
           units: lines.reduce((sum, line) => sum + line.quantity, 0),
           short,
         });
@@ -506,7 +512,8 @@ export class StockTransfersService {
           throw wrongState('Nothing is missing on this transfer');
         }
         assertAt(actor, PERMISSIONS.STOCK_APPROVE, locked.to);
-        if (locked.receivedBy === actor.id) {
+        const selfApproved = locked.receivedBy === actor.id;
+        if (selfApproved && !(await this.settings.maySelfApprove(actor))) {
           throw rejection(
             HttpStatus.FORBIDDEN,
             'CANNOT_DECIDE_OWN',
@@ -544,6 +551,7 @@ export class StockTransfersService {
           },
         });
         await this.record(tx, actor, 'transfer.resolve', id, locked.to, {
+          selfApproved,
           resolution: input.resolution,
           units: missing.reduce((sum, line) => sum + line.quantity, 0),
         });
@@ -561,11 +569,12 @@ export class StockTransfersService {
     );
   }
 
-  private mayApprove(actor: AuthUser, locked: Locked): boolean {
+  // `selfOk`: the owner may also decide what they started (SettingsService.maySelfApprove).
+  private mayApprove(actor: AuthUser, locked: Locked, selfOk: boolean): boolean {
     return (
       locked.kind === 'STANDARD' &&
       locked.status === 'REQUESTED' &&
-      locked.requestedBy !== actor.id &&
+      (locked.requestedBy !== actor.id || selfOk) &&
       hasPermission(actor, PERMISSIONS.TRANSFER_APPROVE, locked.from)
     );
   }
@@ -576,10 +585,10 @@ export class StockTransfersService {
     );
   }
 
-  private mayReceive(actor: AuthUser, locked: Locked): boolean {
+  private mayReceive(actor: AuthUser, locked: Locked, selfOk: boolean): boolean {
     return (
       locked.status === 'DISPATCHED' &&
-      locked.dispatchedBy !== actor.id &&
+      (locked.dispatchedBy !== actor.id || selfOk) &&
       hasPermission(actor, PERMISSIONS.TRANSFER_RECEIVE, locked.to)
     );
   }
@@ -595,10 +604,10 @@ export class StockTransfersService {
     );
   }
 
-  private mayResolve(actor: AuthUser, locked: Locked): boolean {
+  private mayResolve(actor: AuthUser, locked: Locked, selfOk: boolean): boolean {
     return (
       locked.discrepancy === 'OPEN' &&
-      locked.receivedBy !== actor.id &&
+      (locked.receivedBy !== actor.id || selfOk) &&
       hasPermission(actor, PERMISSIONS.STOCK_APPROVE, locked.to)
     );
   }

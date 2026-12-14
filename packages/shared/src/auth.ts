@@ -4,6 +4,13 @@ import { ALL_PERMISSIONS, type Permission } from './permissions.js';
 
 export const USERNAME_PATTERN = /^[a-z0-9][a-z0-9._-]{2,31}$/;
 
+/**
+ * The sign-in cookie. Named after this app, not the library's default
+ * "__Host-sid": browsers share localhost cookies across ports, so two apps
+ * on one machine with the same name would keep signing each other out.
+ */
+export const SESSION_COOKIE = '__Host-bagerp-sid';
+
 export const PASSWORD_MIN_LENGTH = 10;
 export const PASSWORD_MAX_LENGTH = 128;
 

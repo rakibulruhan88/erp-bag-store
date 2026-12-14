@@ -4,9 +4,10 @@ import { InventoryModule } from '../inventory/inventory.module.js';
 import { StockTransfersController } from './stock-transfers.controller.js';
 import { StockTransfersService } from './stock-transfers.service.js';
 import { TransferEventsService } from './transfer-events.service.js';
+import { SettingsModule } from '../settings/settings.module.js';
 
 @Module({
-  imports: [CatalogModule, InventoryModule],
+  imports: [CatalogModule, InventoryModule, SettingsModule],
   controllers: [StockTransfersController],
   providers: [StockTransfersService, TransferEventsService],
 })

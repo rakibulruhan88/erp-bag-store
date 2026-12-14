@@ -15,7 +15,8 @@ export function purchaseLocations(user: AuthUser): Prisma.StringFilter | undefin
 /** Prices, bills and what is owed are cost information. */
 export function seesPurchaseMoney(user: AuthUser): boolean {
   return (
-    hasGlobalPermission(user, PERMISSIONS.COST_VIEW) || hasGlobalPermission(user, PERMISSIONS.SUPPLIER_PAY)
+    hasGlobalPermission(user, PERMISSIONS.COST_VIEW) ||
+    hasGlobalPermission(user, PERMISSIONS.SUPPLIER_PAY)
   );
 }
 

@@ -1,4 +1,12 @@
 import { hasPermission, PERMISSIONS, type AuthUser, type Permission } from '@bag-erp/shared';
+
+/** The menu sections a person has closed, comma-separated, kept for a year. */
+export const NAV_CLOSED_COOKIE = 'nav-closed';
+
+/** Reads the cookie's value into section keys. */
+export function closedSections(value: string | undefined): string[] {
+  return (value ?? '').split(',').filter((key) => /^[a-zA-Z]+$/.test(key));
+}
 import {
   Activity,
   ArrowLeftRight,

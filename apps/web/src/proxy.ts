@@ -1,6 +1,5 @@
+import { SESSION_COOKIE } from '@bag-erp/shared';
 import { NextResponse, type NextRequest } from 'next/server';
-
-const SESSION_COOKIE = '__Host-sid';
 
 /**
  * Sends a visitor with no session cookie straight to the sign-in page, before

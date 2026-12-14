@@ -21,6 +21,7 @@ import { AuditService } from '../audit/audit.service.js';
 import { CountersService } from '../catalog/counters.service.js';
 import { InventoryService } from '../inventory/inventory.service.js';
 import { assertAt, assertStockLocation, visibleLocations } from '../inventory/stock-scope.js';
+import { SettingsService } from '../settings/settings.service.js';
 
 const OPTION = { select: { name: true } } as const;
 const REFERENCE = 'production_receipt';
@@ -51,6 +52,7 @@ export class ProductionReceiptsService {
     private readonly audit: AuditService,
     private readonly counters: CountersService,
     private readonly inventory: InventoryService,
+    private readonly settings: SettingsService,
   ) {}
 
   async list(actor: AuthUser, query: ProductionReceiptQuery): Promise<ProductionReceiptPage> {
@@ -104,6 +106,7 @@ export class ProductionReceiptsService {
     if (!row || !hasPermission(actor, PERMISSIONS.STOCK_VIEW, row.locationId)) {
       throw notFound();
     }
+    const selfOk = await this.settings.maySelfApprove(actor);
     const people = await this.people([row.createdById, row.voidedById ?? []].flat());
     const seesCost = hasGlobalPermission(actor, PERMISSIONS.COST_VIEW);
     return {
@@ -123,7 +126,7 @@ export class ProductionReceiptsService {
       can: {
         void:
           row.status === 'POSTED' &&
-          row.createdById !== actor.id &&
+          (row.createdById !== actor.id || selfOk) &&
           hasPermission(actor, PERMISSIONS.STOCK_APPROVE, row.locationId),
       },
     };
@@ -198,6 +201,7 @@ export class ProductionReceiptsService {
   }
 
   async void(actor: AuthUser, id: string, input: VoidInput): Promise<ProductionReceipt> {
+    let selfApproved = false;
     await this.prisma.$transaction(async (tx) => {
       const rows = await tx.$queryRaw<
         Array<{ status: string; location_id: string; created_by_id: string }>
@@ -209,7 +213,8 @@ export class ProductionReceiptsService {
         throw notFound();
       }
       assertAt(actor, PERMISSIONS.STOCK_APPROVE, locked.location_id);
-      if (locked.created_by_id === actor.id) {
+      selfApproved = locked.created_by_id === actor.id;
+      if (selfApproved && !(await this.settings.maySelfApprove(actor))) {
         throw rejection(
           HttpStatus.FORBIDDEN,
           'CANNOT_DECIDE_OWN',
@@ -250,7 +255,7 @@ export class ProductionReceiptsService {
           entityType: REFERENCE,
           entityId: id,
           locationId: row.locationId,
-          after: { number: row.number, reason: input.reason },
+          after: { number: row.number, reason: input.reason, selfApproved },
         },
         tx,
       );

@@ -14,6 +14,7 @@ import { CountersService } from '../catalog/counters.service.js';
 import { assertAt } from '../inventory/stock-scope.js';
 import { SmsService } from '../sms/sms.service.js';
 import { CustomerLedger } from './customer-ledger.js';
+import { SettingsService } from '../settings/settings.service.js';
 
 const money = (value: Prisma.Decimal): string => value.toFixed(2);
 const notFound = () => rejection(HttpStatus.NOT_FOUND, 'PAYMENT_NOT_FOUND', 'No such payment');
@@ -31,6 +32,7 @@ export class CustomerPaymentsService {
     private readonly counters: CountersService,
     private readonly ledger: CustomerLedger,
     private readonly sms: SmsService,
+    private readonly settings: SettingsService,
   ) {}
 
   async collect(
@@ -171,6 +173,7 @@ export class CustomerPaymentsService {
       note: row.note,
       receivedBy: receiver,
       at: row.createdAt.toISOString(),
+      balanceBefore: money((after[0]?.balance ?? new Prisma.Decimal(0)).plus(row.amount)),
       balanceAfter: money(after[0]?.balance ?? new Prisma.Decimal(0)),
       voided: row.void
         ? { at: row.void.createdAt.toISOString(), reason: row.void.reason, by: voider }
@@ -206,7 +209,8 @@ export class CustomerPaymentsService {
       throw notFound();
     }
     assertAt(actor, PERMISSIONS.CUSTOMER_PAYMENT_VOID, payment.locationId);
-    if (payment.receivedById === actor.id) {
+    const selfApproved = payment.receivedById === actor.id;
+    if (selfApproved && !(await this.settings.maySelfApprove(actor))) {
       throw rejection(
         HttpStatus.FORBIDDEN,
         'CANNOT_DECIDE_OWN',
@@ -256,6 +260,7 @@ export class CustomerPaymentsService {
             amount: money(payment.amount),
             method: payment.method,
             reason: input.reason,
+            selfApproved,
           },
         },
         tx,

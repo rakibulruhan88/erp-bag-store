@@ -4,6 +4,7 @@ import type { Sale } from '@bag-erp/shared';
 import { useFormatter, useLocale, useTranslations } from 'next-intl';
 import { Portal } from 'radix-ui';
 import { formatMoney, formatNumber } from '@/lib/format';
+import { showsDue } from './customer-due';
 import type { ReceiptBusiness } from './receipt';
 
 /** A sale on A4, for a customer who wants a proper invoice. Paper only. */
@@ -115,6 +116,13 @@ export function InvoicePrint({
               value={money(payment.amount)}
             />
           ))}
+          {showsDue(sale.customerDue) ? (
+            <div className="mt-2 space-y-1 border-t border-black pt-2">
+              <Row term={t('receipt.previousDue')} value={money(sale.customerDue.before)} />
+              <Row term={t('receipt.dueThisBill')} value={money(sale.customerDue.thisBill)} />
+              <Row term={t('receipt.dueNow')} value={money(sale.customerDue.after)} strong />
+            </div>
+          ) : null}
         </div>
         <footer className="mt-12 flex items-end justify-between gap-8 text-xs">
           <p className="max-w-sm">{footer}</p>

@@ -20,9 +20,10 @@ import {
 import { SupplierLedger } from './supplier-ledger.js';
 import { SupplierPaymentsService } from './supplier-payments.service.js';
 import { SuppliersService } from './suppliers.service.js';
+import { SettingsModule } from '../settings/settings.module.js';
 
 @Module({
-  imports: [CatalogModule, InventoryModule],
+  imports: [CatalogModule, InventoryModule, SettingsModule],
   controllers: [
     SuppliersController,
     SupplierPaymentsController,

@@ -1,5 +1,6 @@
 import { HttpStatus, Injectable } from '@nestjs/common';
 import {
+  type ApprovalNeed,
   type AuthUser,
   belowMinimum,
   bestPromotion,
@@ -35,11 +36,12 @@ import { AuditService } from '../audit/audit.service.js';
 import { CountersService } from '../catalog/counters.service.js';
 import { CustomerLedger } from '../customers/customer-ledger.js';
 import { SettingsService } from '../settings/settings.service.js';
+import { saleFingerprint } from './approval-fingerprint.js';
 import { SmsService } from '../sms/sms.service.js';
 import { InventoryService } from '../inventory/inventory.service.js';
 import { assertAt } from '../inventory/stock-scope.js';
 import { PromotionsService } from '../promotions/promotions.service.js';
-import { ApprovalsService } from './approvals.service.js';
+import { ApprovalsService, type RemoteContext } from './approvals.service.js';
 import { SaleReturnsService } from './sale-returns.service.js';
 import { discountLimitAt } from './discount-limits.js';
 import { ShiftsService } from './shifts.service.js';
@@ -136,6 +138,7 @@ export class SalesService {
         billDiscount: true,
         cashTendered: true,
         change: true,
+        customerDueBefore: true,
         note: true,
         approvedById: true,
         voidedAt: true,
@@ -284,17 +287,54 @@ export class SalesService {
       })),
       cashTendered: row.cashTendered ? money(row.cashTendered) : null,
       change: money(row.change),
+      customerDue: dueAround(row.customerDueBefore, row.payments),
       note: row.note,
       ...(seesCost ? { profit: costKnown ? money(row.total.minus(cost)) : null } : {}),
     };
   }
 
   async create(actor: AuthUser, input: CreateSaleInput): Promise<Sale> {
+    return this.run(actor, input, null);
+  }
+
+  /**
+   * What this cart needs a manager to approve, with its figures, for a
+   * request sent to a manager elsewhere. Runs every check a sale does, and
+   * stops before anything is saved.
+   */
+  async assess(actor: AuthUser, input: CreateSaleInput): Promise<SaleAssessment> {
+    const assessment: SaleAssessment = {
+      needs: [],
+      figures: null,
+      unitPrices: [],
+      credit: null,
+      creditLimit: null,
+      owed: null,
+    };
+    await this.run(actor, input, assessment);
+    return assessment;
+  }
+
+  private run(actor: AuthUser, input: CreateSaleInput, assessment: null): Promise<Sale>;
+  private run(actor: AuthUser, input: CreateSaleInput, assessment: SaleAssessment): Promise<null>;
+  private async run(
+    actor: AuthUser,
+    input: CreateSaleInput,
+    assessment: SaleAssessment | null,
+  ): Promise<Sale | null> {
     assertAt(actor, PERMISSIONS.SALE_CREATE, input.locationId);
-    const repeated = await this.findByKey(actor, input.idempotencyKey);
-    if (repeated) {
-      return this.get(actor, repeated);
+    if (!assessment) {
+      const repeated = await this.findByKey(actor, input.idempotencyKey);
+      if (repeated) {
+        return this.get(actor, repeated);
+      }
     }
+    const remote: RemoteContext = {
+      actorId: actor.id,
+      locationId: input.locationId,
+      kind: 'SALE',
+      fingerprint: saleFingerprint(input),
+    };
 
     const customerId = input.customerId ?? null;
     const buyer = customerId
@@ -439,7 +479,14 @@ export class SalesService {
       })),
       sale,
     );
-    if (!withinLimit || below.length > 0) {
+    if (assessment && (!withinLimit || below.length > 0)) {
+      if (below.length > 0) {
+        assessment.needs.push('BELOW_FLOOR');
+      }
+      if (!withinLimit) {
+        assessment.needs.push('DISCOUNT');
+      }
+    } else if (!withinLimit || below.length > 0) {
       if (!input.approval) {
         if (below.length > 0) {
           throw rejection(
@@ -461,6 +508,7 @@ export class SalesService {
         input.approval,
         sale.afterPromo,
         sale.discount,
+        remote,
       );
     }
     const paid = input.payments.reduce(
@@ -515,7 +563,11 @@ export class SalesService {
         _sum: { amount: true },
       });
       const balance = owed._sum.amount ?? ZERO;
-      if (overLimit(balance)) {
+      if (overLimit(balance) && assessment) {
+        assessment.needs.push('CREDIT_OVER_LIMIT');
+        assessment.creditLimit = creditCap;
+        assessment.owed = money(balance);
+      } else if (overLimit(balance)) {
         if (!input.approval) {
           throw limitExceeded(balance);
         }
@@ -524,14 +576,31 @@ export class SalesService {
           input.approval,
           PERMISSIONS.CREDIT_OVER_LIMIT,
           [actor.id],
+          remote,
         );
       }
     }
 
+    if (assessment) {
+      assessment.figures = {
+        gross: sale.gross,
+        afterPromo: sale.afterPromo,
+        discount: sale.discount,
+        total: sale.total,
+      };
+      assessment.unitPrices = unitPrices;
+      assessment.credit = credit ? money(new Prisma.Decimal(credit.amount)) : null;
+      return null;
+    }
+
     try {
+      // Read under the customer's lock inside the transaction; kept on the sale.
+      let dueBefore: Prisma.Decimal | null = null;
       const id = await this.prisma.$transaction(
         async (tx) => {
           const shift = await this.shifts.openAt(tx, actor, input.locationId);
+          // An approval given from elsewhere is used up with this sale, once.
+          await this.approvals.consume(tx, input.approval);
           const slips = input.payments.filter((payment) => payment.method === 'EXCHANGE');
           if (slips.length > 0) {
             const left = await this.returns.lockSlips(
@@ -565,6 +634,7 @@ export class SalesService {
             if (wentOver && !mayGoOver && !overApprovedById) {
               throw limitExceeded(customer.balance);
             }
+            dueBefore = customer.balance;
           }
           const number = `INV-${String(await this.counters.next('sale', tx)).padStart(5, '0')}`;
           const created = await tx.sale.create({
@@ -584,6 +654,7 @@ export class SalesService {
               total: new Prisma.Decimal(sale.total),
               cashTendered: tendered,
               change,
+              customerDueBefore: dueBefore,
               note: input.note,
               lines: {
                 create: input.lines.map((line, index) => ({
@@ -708,8 +779,11 @@ export class SalesService {
     ) {
       throw notFound();
     }
+    // The owner running the office alone may void a sale they made themselves.
+    const selfApproved = sale.cashierId === actor.id && (await this.settings.maySelfApprove(actor));
     const mayVoid =
-      hasPermission(actor, PERMISSIONS.SALE_VOID, sale.locationId) && actor.id !== sale.cashierId;
+      hasPermission(actor, PERMISSIONS.SALE_VOID, sale.locationId) &&
+      (actor.id !== sale.cashierId || selfApproved);
     if (!mayVoid && !hasPermission(actor, PERMISSIONS.SALE_CREATE, sale.locationId)) {
       throw rejection(HttpStatus.FORBIDDEN, 'FORBIDDEN', 'You may not void sales here');
     }
@@ -826,6 +900,7 @@ export class SalesService {
               total: money(sale.total),
               reason: input.reason,
               approvedBy: approvedById,
+              selfApproved,
             },
           },
           tx,
@@ -890,4 +965,32 @@ export class SalesService {
     });
     return new Map(rows.map((row) => [row.id, row]));
   }
+}
+
+/**
+ * The customer's account around a sale: owed before, added on credit by this
+ * bill, owed after. `null` when the sale kept no "before" (no customer, or
+ * made before it was kept).
+ */
+function dueAround(
+  before: Prisma.Decimal | null,
+  payments: Array<{ method: string; amount: Prisma.Decimal }>,
+): Sale['customerDue'] {
+  if (before === null) {
+    return null;
+  }
+  const thisBill = payments
+    .filter((payment) => payment.method === 'CREDIT')
+    .reduce((sum, payment) => sum.plus(payment.amount), new Prisma.Decimal(0));
+  return { before: money(before), thisBill: money(thisBill), after: money(before.plus(thisBill)) };
+}
+
+/** What a cart needs a manager for, and its figures (`SalesService.assess`). */
+export interface SaleAssessment {
+  needs: ApprovalNeed[];
+  figures: { gross: string; afterPromo: string; discount: string; total: string } | null;
+  unitPrices: string[];
+  credit: string | null;
+  creditLimit: string | null;
+  owed: string | null;
 }

@@ -181,7 +181,7 @@ describe('Two-factor sign-in', () => {
     });
 
     it('refuses the second step without a half-open session', async () => {
-      await verify('__Host-sid=made-up', { code: '123456' }).expect(401);
+      await verify('__Host-bagerp-sid=made-up', { code: '123456' }).expect(401);
     });
 
     it('locks out guessing, the right code included', async () => {

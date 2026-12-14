@@ -13,6 +13,8 @@ import { SaleReturnsService } from './sale-returns.service.js';
 import { SalesController } from './sales.controller.js';
 import { SalesService } from './sales.service.js';
 import { ShiftsService } from './shifts.service.js';
+import { ApprovalRequestsController } from './approval-requests.controller.js';
+import { ApprovalRequestsService } from './approval-requests.service.js';
 
 @Module({
   imports: [
@@ -24,7 +26,7 @@ import { ShiftsService } from './shifts.service.js';
     SettingsModule,
     SmsModule,
   ],
-  controllers: [SalesController],
+  controllers: [SalesController, ApprovalRequestsController],
   exports: [ShiftsService],
   providers: [
     FieldCipher,
@@ -32,6 +34,7 @@ import { ShiftsService } from './shifts.service.js';
     SaleReturnsService,
     ShiftsService,
     ApprovalsService,
+    ApprovalRequestsService,
     DaySummaryService,
   ],
 })

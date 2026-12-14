@@ -101,6 +101,8 @@ export function PosScreen({
   const [pending, setPending] = useState(false);
   const [done, setDone] = useState<Sale | null>(null);
   const [approval, setApproval] = useState<SaleApproval | null>(null);
+  /** Who approved: typed at the counter, or answered from elsewhere. */
+  const [approverName, setApproverName] = useState<string | null>(null);
   const [askingApproval, setAskingApproval] = useState(false);
   const [otherStoresFor, setOtherStoresFor] = useState<string | null>(null);
   /** The sale just completed, shown until the next one starts; the stored cart is already empty. */
@@ -300,6 +302,47 @@ export function PosScreen({
     setNotice(t('pos.pricesChanged'));
   }
 
+  /** The sale as the API takes it: to complete it, or to ask a manager elsewhere about it. */
+  const saleBody = useCallback(
+    (given: SaleApproval | null) => {
+      if (!totals.sale || !settled || !storeId) {
+        return null;
+      }
+      // A payment line left at nothing (say, cash when the card paid it all)
+      // is not a payment: it is left out rather than refused by the server.
+      const paid = payments
+        .map((payment, index) => ({
+          method: payment.method,
+          amount: settled.amounts[index] ?? '0',
+          reference: payment.reference.trim() || null,
+          returnId: payment.slip?.id ?? null,
+        }))
+        .filter((payment) => !isZeroMoney(payment.amount));
+      // The box, or what was typed in the cash line beyond the bill.
+      const cashTendered = paid.some((payment) => payment.method === 'CASH')
+        ? settled.tendered
+        : null;
+      return {
+        idempotencyKey: saleKey,
+        locationId: storeId,
+        lines: lines.map((line, index) => ({
+          variantId: line.variantId,
+          quantity: line.quantity,
+          discount: moneyOf(line.discount) ?? '0',
+          unitPrice: isTypedPrice(line, priceList) ? (totals.prices[index] ?? null) : null,
+        })),
+        billDiscount: moneyOf(billDiscount) ?? '0',
+        customerId: customer?.id ?? null,
+        payments: paid,
+        cashTendered,
+        expectedTotal: totals.sale.total,
+        note: null,
+        approval: given,
+      };
+    },
+    [totals, settled, storeId, payments, saleKey, lines, billDiscount, customer, priceList],
+  );
+
   const complete = useCallback(async () => {
     if (!canComplete || !totals.sale || !settled || !storeId || pending) {
       return;
@@ -307,40 +350,13 @@ export function PosScreen({
     setPending(true);
     setFailure(null);
     setNotice(null);
-    // A payment line left at nothing (say, cash when the card paid it all)
-    // is not a payment: it is left out rather than refused by the server.
-    const paid = payments
-      .map((payment, index) => ({
-        method: payment.method,
-        amount: settled.amounts[index] ?? '0',
-        reference: payment.reference.trim() || null,
-        returnId: payment.slip?.id ?? null,
-      }))
-      .filter((payment) => !isZeroMoney(payment.amount));
-    // The box, or what was typed in the cash line beyond the bill.
-    const cashTendered = paid.some((payment) => payment.method === 'CASH')
-      ? settled.tendered
-      : null;
+    const body = saleBody(discountNeedsApproval || creditOver !== null ? approval : null);
+    if (!body) {
+      setPending(false);
+      return;
+    }
     try {
-      const { data, error } = await browserApi.POST('/api/v1/sales', {
-        body: {
-          idempotencyKey: saleKey,
-          locationId: storeId,
-          lines: lines.map((line, index) => ({
-            variantId: line.variantId,
-            quantity: line.quantity,
-            discount: moneyOf(line.discount) ?? '0',
-            unitPrice: isTypedPrice(line, priceList) ? (totals.prices[index] ?? null) : null,
-          })),
-          billDiscount: moneyOf(billDiscount) ?? '0',
-          customerId: customer?.id ?? null,
-          payments: paid,
-          cashTendered,
-          expectedTotal: totals.sale.total,
-          note: null,
-          approval: discountNeedsApproval || creditOver !== null ? approval : null,
-        },
-      });
+      const { data, error } = await browserApi.POST('/api/v1/sales', { body });
       const reason = data ? null : errorKeyOf(error);
       if (data) {
         // Shown as sold, while the stored cart is emptied so nothing can be sold twice.
@@ -355,7 +371,8 @@ export function PosScreen({
           reason === 'APPROVAL_INVALID' ||
           reason === 'APPROVAL_LOCKED' ||
           reason === 'APPROVER_LIMIT' ||
-          reason === 'CANNOT_DECIDE_OWN'
+          reason === 'CANNOT_DECIDE_OWN' ||
+          reason?.startsWith('APPROVAL_REQUEST_')
         ) {
           setApproval(null);
         }
@@ -389,6 +406,7 @@ export function PosScreen({
     billDiscount,
     payments,
     approval,
+    saleBody,
     discountNeedsApproval,
     customer,
     updateCart,
@@ -673,7 +691,7 @@ export function PosScreen({
                       })
                     : null
                 }
-                approvedBy={approval?.username ?? null}
+                approvedBy={approval ? approverName : null}
                 onAskApproval={() => setAskingApproval(true)}
                 onClearApproval={() => setApproval(null)}
                 customer={customer}
@@ -695,10 +713,17 @@ export function PosScreen({
                 ? 'discount'
                 : 'credit'
           }
-          onDone={(given) => {
+          send={() => {
+            const body = saleBody(null);
+            return body
+              ? browserApi.POST('/api/v1/approval-requests/sale', { body })
+              : Promise.resolve({ error: undefined });
+          }}
+          onDone={(given, name) => {
             setAskingApproval(false);
             if (given) {
               setApproval(given);
+              setApproverName(name);
             }
           }}
         />

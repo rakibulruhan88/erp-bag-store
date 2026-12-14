@@ -290,11 +290,18 @@ export type PosContext = z.infer<typeof posContextSchema>;
 
 // Sales
 
-/** A manager at the counter: their username and approval PIN. */
-export const saleApprovalSchema = z.object({
-  username: z.string().trim().min(1).max(60),
-  pin: z.string().regex(/^\d{4,6}$/),
-});
+/**
+ * A manager's approval: their username and PIN typed at the counter, or a
+ * request they approved from wherever they are (`approval_requests`), which
+ * holds only for the cart or return it was asked for.
+ */
+export const saleApprovalSchema = z.union([
+  z.object({
+    username: z.string().trim().min(1).max(60),
+    pin: z.string().regex(/^\d{4,6}$/),
+  }),
+  z.object({ requestId: z.uuid() }),
+]);
 export type SaleApproval = z.infer<typeof saleApprovalSchema>;
 
 /** Setting one's own approval PIN, confirmed with one's password. */
@@ -489,6 +496,15 @@ export const saleSchema = saleSummarySchema.extend({
   ),
   cashTendered: z.string().nullable(),
   change: z.string(),
+  /**
+   * The customer's account around this sale: what they owed before it, what
+   * this bill added on credit, and what they owed after. Fixed when the sale
+   * was made, so a reprint shows the same; `null` without a customer, or for
+   * sales made before this was kept.
+   */
+  customerDue: z
+    .object({ before: z.string(), thisBill: z.string(), after: z.string() })
+    .nullable(),
   note: z.string().nullable(),
   /** Total less what the goods cost; only for those who see costs, `null` while a cost is unknown. */
   profit: z.string().nullable().optional(),

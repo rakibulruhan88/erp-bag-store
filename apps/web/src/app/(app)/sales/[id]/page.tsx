@@ -1,4 +1,4 @@
-import { hasPermission, PERMISSIONS, type Sale } from '@bag-erp/shared';
+import { hasPermission, OWNER_ROLE_KEY, PERMISSIONS, type Sale } from '@bag-erp/shared';
 import { ArrowLeft } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -14,6 +14,7 @@ import { VoidSaleButton } from '@/features/sales/void-sale-button';
 import { serverApi } from '@/lib/api';
 import { formatMoney, formatNumber } from '@/lib/format';
 import { requireUser } from '@/lib/session';
+import { showsDue } from '@/features/pos/customer-due';
 
 const UUID = /^[0-9a-f-]{36}$/i;
 
@@ -37,11 +38,15 @@ export default async function SalePage({ params }: { params: Promise<{ id: strin
     notFound();
   }
   const api = await serverApi();
-  const [{ data: row }, { data: business }, { data: rules }] = await Promise.all([
+  const isOwner = me.grants.some((grant) => grant.role.key === OWNER_ROLE_KEY);
+  const [{ data: row }, { data: business }, { data: rules }, controls] = await Promise.all([
     api.GET('/api/v1/sales/{id}', { params: { path: { id } } }),
     api.GET('/api/v1/settings/business'),
     api.GET('/api/v1/settings/sales'),
+    // Only an owner may decide their own work, and only while this is on.
+    isOwner ? api.GET('/api/v1/settings/controls') : Promise.resolve(null),
   ]);
+  const selfOk = controls?.data?.ownerSelfApproval === true;
   if (!row) {
     notFound();
   }
@@ -58,7 +63,8 @@ export default async function SalePage({ params }: { params: Promise<{ id: strin
     hasPermission(me, PERMISSIONS.SALE_RETURN) &&
     sale.lines.some((line) => line.returned.quantity < line.quantity);
   const voidsAlone =
-    hasPermission(me, PERMISSIONS.SALE_VOID, sale.location.id) && me.id !== sale.cashier?.id;
+    hasPermission(me, PERMISSIONS.SALE_VOID, sale.location.id) &&
+    (me.id !== sale.cashier?.id || selfOk);
   const canVoid =
     posted &&
     sale.shiftOpen &&
@@ -235,6 +241,20 @@ export default async function SalePage({ params }: { params: Promise<{ id: strin
               </p>
             ) : null}
           </Card>
+          {showsDue(sale.customerDue) ? (
+            <Card className="p-4">
+              <h2 className="mb-3 text-sm font-semibold">{t('salesList.customerDueTitle')}</h2>
+              <dl className="space-y-1.5 tabular-nums">
+                <Line term={t('receipt.previousDue')} value={money(sale.customerDue.before)} />
+                <Line term={t('receipt.dueThisBill')} value={money(sale.customerDue.thisBill)} />
+                <div className="flex justify-between gap-3 border-t border-border pt-1.5 font-semibold">
+                  <dt>{t('receipt.dueNow')}</dt>
+                  <dd>{money(sale.customerDue.after)}</dd>
+                </div>
+              </dl>
+              <p className="mt-2 text-xs text-muted-foreground">{t('salesList.customerDueHint')}</p>
+            </Card>
+          ) : null}
           {sale.returns.length > 0 ? (
             <Card className="p-4">
               <h2 className="mb-3 text-sm font-semibold">{t('salesList.returnsTitle')}</h2>

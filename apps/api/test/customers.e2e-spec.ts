@@ -227,7 +227,9 @@ describe('Customers, credit and collection', () => {
         ).body,
       );
       expect(sale.customer).toMatchObject({ id: customer.id, code: 'CUS-00001' });
+      expect(sale.customerDue).toEqual({ before: '0.00', thisBill: '1000.00', after: '1000.00' });
       expect(await balanceOf(customer.id)).toBe('1000.00');
+
 
       const ledger = customerLedgerPageSchema.parse(
         (await call('get', `customers/${customer.id}/ledger`, cashier).expect(200)).body,
@@ -239,6 +241,38 @@ describe('Customers, credit and collection', () => {
         (await call('get', 'sales', cashier).query({ customerId: customer.id }).expect(200)).body,
       );
       expect(purchases.items.map((item) => item.id)).toEqual([sale.id]);
+
+      // The next bill shows what was owed before it, and keeps showing it.
+      const next = saleSchema.parse(
+        (
+          await sell(cashier, [{ method: 'CREDIT', amount: '1500', reference: null }], {
+            customerId: customer.id,
+          }).expect(200)
+        ).body,
+      );
+      expect(next.customerDue).toEqual({
+        before: '1000.00',
+        thisBill: '1500.00',
+        after: '2500.00',
+      });
+      await collect(cashier, customer.id, { amount: '2500' }).expect(200);
+      const reread = saleSchema.parse(
+        (await call('get', `sales/${next.id}`, cashier).expect(200)).body,
+      );
+      expect(reread.customerDue).toEqual(next.customerDue);
+      const cashOnly = saleSchema.parse(
+        (
+          await sell(cashier, [{ method: 'CASH', amount: '1500', reference: null }], {
+            customerId: customer.id,
+          }).expect(200)
+        ).body,
+      );
+      expect(cashOnly.customerDue).toEqual({ before: '0.00', thisBill: '0.00', after: '0.00' });
+      const walkIn = saleSchema.parse(
+        (await sell(cashier, [{ method: 'CASH', amount: '1500', reference: null }]).expect(200))
+          .body,
+      );
+      expect(walkIn.customerDue).toBeNull();
     });
 
     it('needs a customer, the right to give credit, and an active customer', async () => {
@@ -285,6 +319,7 @@ describe('Customers, credit and collection', () => {
         number: 'CPY-00001',
         method: 'CASH',
         amount: '750.00',
+        balanceBefore: '2000.00',
         balanceAfter: '1250.00',
       });
       expect(await balanceOf(customer.id)).toBe('1250.00');

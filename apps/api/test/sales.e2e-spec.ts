@@ -13,7 +13,7 @@ import {
 import { randomUUID } from 'node:crypto';
 import request from 'supertest';
 import { InventoryService } from '../src/modules/inventory/inventory.service.js';
-import { createLocation, signIn, signInWithMfa } from './support/actors.js';
+import { createLocation, ownerSession, signIn, signInWithMfa } from './support/actors.js';
 import {
   createTestApp,
   createUser,
@@ -387,6 +387,17 @@ describe('Sales at the counter', () => {
       // An unknown name still reads as a plain mismatch.
       const unknown = await overLimit({ username: 'nobody', pin: '4321' }).expect(403);
       expect(reasonOf(unknown.body)).toBe('APPROVAL_INVALID');
+    });
+
+    it('lets the owner void a sale they made themselves, marked in the audit log', async () => {
+      const owner = await ownerSession(context.app, context.prisma);
+      await openShift(owner);
+      const sale = saleSchema.parse((await sell(owner).expect(200)).body);
+      await call('post', `sales/${sale.id}/void`, owner).send({ reason: 'Wrong item' }).expect(200);
+      const entry = await context.prisma.auditLog.findFirstOrThrow({
+        where: { action: 'sale.void', entityId: sale.id },
+      });
+      expect(entry.after).toMatchObject({ selfApproved: true });
     });
 
     it('is not given by the seller, or by someone with too small a limit', async () => {

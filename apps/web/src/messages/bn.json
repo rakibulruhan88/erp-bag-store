@@ -61,7 +61,7 @@
     "subtitle": "আজকের ব্যবসার সারসংক্ষেপ",
     "emptyTitle": "এখনো কোনো হিসাব নেই",
     "emptyBody": "বিক্রি শুরু হলে আজকের বিক্রি, লাভ আর stock-এর হিসাব এখানে দেখা যাবে।",
-    "pinMissing": "আপনি counter-এ বড় ছাড়ের অনুমোদন দেন, কিন্তু এখনো approval PIN বসাননি। PIN ছাড়া cashier আপনার অনুমোদন নিতে পারবেন না।",
+    "pinMissing": "আপনার এখনো approval PIN নেই। তবু cashier counter থেকে আপনাকে জিজ্ঞেস করতে পারেন, আর আপনি নিজের screen থেকে অনুমোদন দেবেন। শুধু counter-এ গিয়ে নিজে অনুমোদন দিতে চাইলে PIN বসান।",
     "setPin": "Approval PIN বসান",
     "waitingTitle": "{count}টা stock adjustment আপনার অনুমোদনের অপেক্ষায়",
     "salesToday": "আজকের বিক্রি",
@@ -421,7 +421,14 @@
     "PRICE_TYPED_RETAIL": "হাতে দাম লেখা যায় শুধু wholesale customer-এর বিক্রিতে।",
     "PRICE_OVERRIDE_NOT_ALLOWED": "এখানে বিক্রিতে দাম বদলানোর অনুমতি আপনার নেই।",
     "CREDIT_LIMIT_EXCEEDED": "এতে customer-এর বাকি তাঁর সীমা ছাড়িয়ে যাবে। Manager অনুমোদন দিতে পারেন।",
-    "CREDIT_LIMIT_NOT_ALLOWED": "Customer-এর বাকির সীমা বা পরিশোধের দিন ঠিক করার অনুমতি আপনার নেই।"
+    "CREDIT_LIMIT_NOT_ALLOWED": "Customer-এর বাকির সীমা বা পরিশোধের দিন ঠিক করার অনুমতি আপনার নেই।",
+    "APPROVAL_REQUEST_INVALID": "এই অনুমোদন এই counter-এর জন্য নয়। আবার জিজ্ঞেস করুন।",
+    "APPROVAL_REQUEST_CHANGED": "অনুমোদনের পরে cart বদলেছে। আবার জিজ্ঞেস করুন।",
+    "APPROVAL_REQUEST_USED": "এই অনুমোদন আগেই ব্যবহার হয়েছে। আবার জিজ্ঞেস করুন।",
+    "APPROVAL_REQUEST_NOT_APPROVED": "Admin এটা অনুমোদন দেননি।",
+    "APPROVAL_REQUEST_EXPIRED": "অনুমোদনের সময় শেষ। আবার জিজ্ঞেস করুন।",
+    "APPROVAL_REQUEST_CLOSED": "এই অনুরোধের উত্তর আগেই হয়েছে, ফেরত নেওয়া হয়েছে, বা সময় শেষ।",
+    "APPROVAL_NOT_NEEDED": "এখানে অনুমোদনের দরকার নেই।"
   },
   "roleNames": {
     "owner": "Owner",
@@ -842,7 +849,11 @@
     "customer_payment_void": "Customer-এর আদায় বাতিল করেছেন",
     "customer_merge": "দুটো customer record merge করেছেন",
     "price_tiers": "পরিমাণের দাম বদল",
-    "audit_export": "Audit log নামানো"
+    "audit_export": "Audit log নামানো",
+    "settings_controls": "সংশোধনের যাচাইয়ের নিয়ম বদলেছে",
+    "approval_request": "অনুমোদন চাওয়া হয়েছে",
+    "approval_approve": "অনুমোদন দেওয়া হয়েছে",
+    "approval_decline": "অনুমোদন দেওয়া হয়নি"
   },
   "catalogData": {
     "title": "Brand ও option",
@@ -1216,7 +1227,11 @@
       "RETURN_VOID": "Supplier-কে ফেরত বাতিল",
       "PRODUCTION_VOID": "কারখানার রেকর্ড বাতিল",
       "SALE_VOID": "বিক্রি void"
-    }
+    },
+    "toggleProduct": "{name}: variant দেখান বা লুকান",
+    "variantCount": "{count}টা variant",
+    "openProduct": "{name} খুলুন",
+    "variantsNeedStock": "{count}টায় মাল কম"
   },
   "stockHistory": {
     "title": "Stock-এর ইতিহাস",
@@ -1317,7 +1332,11 @@
     "cashAlert": "Drawer-এ এর বেশি গরমিল হলে সতর্ক করুন",
     "cashAlertHint": "টাকায়। গোনা cash আর থাকার কথার পার্থক্য এর বেশি হলে দিনের হিসাবে সেই shift দাগানো থাকবে।",
     "returnDays": "কত দিনের মধ্যে ফেরত নেওয়া যাবে",
-    "returnDaysHint": "এর পরে শুধু manager কারণসহ ফেরত নিতে পারবেন। সীমা না চাইলে ফাঁকা রাখুন।"
+    "returnDaysHint": "এর পরে শুধু manager কারণসহ ফেরত নিতে পারবেন। সীমা না চাইলে ফাঁকা রাখুন।",
+    "controlsTitle": "সংশোধনের যাচাই",
+    "controlsHint": "Stock-এর হিসাব বদল, বিক্রি বা আদায় বাতিল, আর কম আসা মালের নিষ্পত্তি সাধারণত আরেকজন অনুমোদন দেন। Owner একা অফিস চালালে owner-এর নিজের কাজ যাচাই করার কেউ থাকে না।",
+    "ownerSelfApproval": "Owner নিজের কাজ নিজে অনুমোদন দিতে পারবেন",
+    "ownerSelfApprovalHint": "প্রতিটা audit log-এ \"নিজে অনুমোদিত\" হিসেবে দাগানো থাকে। আরেকজন manager এলে এটা বন্ধ করুন, তখন আবার অন্য কাউকে অনুমোদন দিতে হবে।"
   },
   "counts": {
     "title": "Stock গোনা",
@@ -2022,13 +2041,20 @@
     "wholesaleOnTyped": "{name}-এর জন্য wholesale দাম। বদলাতে চাইলে লাইনে দাম লিখুন।",
     "wholesaleBadge": "Wholesale",
     "creditLeft": "সীমা {limit}, বাকি দেওয়া যাবে {amount}",
-    "creditLimitHit": "এতে customer-এর বাকি তাঁর সীমা {limit} ছাড়িয়ে যাবে (এখন বাকি {owed})। Manager-এর অনুমোদন নিন।"
+    "creditLimitHit": "এতে customer-এর বাকি তাঁর সীমা {limit} ছাড়িয়ে যাবে (এখন বাকি {owed})। Manager-এর অনুমোদন নিন।",
+    "orPin": "অথবা এখানে থাকা manager username আর PIN দিন:"
   },
   "receipt": {
     "receiptNo": "Receipt",
     "cashier": "Cashier",
     "thanks": "ধন্যবাদ",
-    "customer": "Customer"
+    "customer": "Customer",
+    "previousDue": "আগের বাকি",
+    "dueThisBill": "এই bill-এ বাকি",
+    "dueNow": "এখন মোট বাকি",
+    "paymentTitle": "টাকা পাওয়ার রসিদ",
+    "paid": "দিয়েছেন",
+    "receivedBy": "নিয়েছেন"
   },
   "salesList": {
     "title": "বিক্রি",
@@ -2102,7 +2128,9 @@
     "refunded": "ফেরত দেওয়া টাকা",
     "saleReturned": "ফেরত",
     "wholesale": "Wholesale",
-    "printChallan": "Challan ছাপুন"
+    "printChallan": "Challan ছাপুন",
+    "customerDueTitle": "Customer-এর হিসাব",
+    "customerDueHint": "এই বিক্রির সময় যেমন ছিল। পরের আদায় আর ফেরত customer-এর পাতায় দেখা যাবে।"
   },
   "invoice": {
     "title": "Invoice",
@@ -2266,7 +2294,9 @@
       "days31to60": "৩১–৬০ দিন",
       "days61to90": "৬১–৯০ দিন",
       "over90": "৯০ দিনের বেশি"
-    }
+    },
+    "printReceipt": "Receipt print করুন",
+    "receiptShort": "Receipt"
   },
   "sms": {
     "title": "SMS",
@@ -2643,5 +2673,44 @@
       "customers": "Customer",
       "sales": "বিক্রি"
     }
+  },
+  "errorScreen": {
+    "title": "পাতাটা খোলা যায়নি",
+    "body": "Server হয়তো আবার চালু হচ্ছে, অথবা connection কেটে গেছে। আপনি sign in অবস্থাতেই আছেন। কয়েক সেকেন্ড পরে আবার চেষ্টা করুন।",
+    "retry": "আবার চেষ্টা করুন",
+    "trying": "চেষ্টা হচ্ছে…"
+  },
+  "approvals": {
+    "title": "অনুমোদন",
+    "empty": "আপনার জন্য কিছু অপেক্ষায় নেই।",
+    "askAdmin": "Admin-কে জিজ্ঞেস করুন",
+    "askHint": "Admin নিজের screen-এ ঠিক এটাই দেখে সেখান থেকে অনুমোদন দেবেন।",
+    "asking": "পাঠানো হচ্ছে…",
+    "askAgain": "আবার জিজ্ঞেস করুন",
+    "waiting": "Admin-এর উত্তরের অপেক্ষা…",
+    "waitingHint": "এটা খোলা রাখুন। উত্তর {minutes} মিনিট চলে, শুধু এই cart-এর জন্য।",
+    "withdraw": "ফেরত নিন",
+    "approvedBy": "{name} অনুমোদন দিয়েছেন",
+    "declinedBy": "{name} রাজি হননি",
+    "expired": "সময়মতো উত্তর আসেনি। আবার জিজ্ঞেস করুন।",
+    "from": "{name}, {store}",
+    "needs": {
+      "DISCOUNT": "সীমার বেশি ছাড়",
+      "BELOW_FLOOR": "সর্বনিম্ন দামের নিচে",
+      "CREDIT_OVER_LIMIT": "Customer-এর বাকির সীমা পার",
+      "LATE_RETURN": "সময় পেরোনোর পর ফেরত"
+    },
+    "moreLines": "আরও {count}টা",
+    "discount": "ছাড়",
+    "total": "মোট",
+    "onCredit": "বাকিতে",
+    "owesNow": "এখন বাকি",
+    "creditLimit": "বাকির সীমা",
+    "customer": "Customer",
+    "returnOf": "{number} থেকে ফেরত, {days} দিন আগে বিক্রি",
+    "approve": "অনুমোদন দিন",
+    "approving": "দেওয়া হচ্ছে…",
+    "decline": "না করুন",
+    "declining": "হচ্ছে…"
   }
 }

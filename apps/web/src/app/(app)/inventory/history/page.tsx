@@ -15,6 +15,17 @@ import { cn } from '@/lib/cn';
 import { formatMoney, formatNumber } from '@/lib/format';
 import { requireUser } from '@/lib/session';
 
+/** Where each kind of document that moves stock is shown. */
+const DOCUMENT_PAGES: Partial<Record<string, string>> = {
+  stock_adjustment: '/inventory/adjustments',
+  sale: '/sales',
+  sale_return: '/sale-returns',
+  stock_transfer: '/transfers',
+  goods_receipt: '/purchases/receipts',
+  purchase_return: '/purchases/returns',
+  production_receipt: '/production',
+};
+
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('stockHistory');
   return { title: t('title') };
@@ -114,19 +125,20 @@ export default async function StockHistoryPage({
               <Th className="text-right">{t('stockHistory.change')}</Th>
               <Th className="text-right">{t('stockHistory.after')}</Th>
               {showsCost ? <Th className="text-right">{t('stockHistory.unitCost')}</Th> : null}
-              <Th>{t('stockHistory.reference')}</Th>
-              <Th>{t('stockHistory.by')}</Th>
             </TableHead>
             <tbody>
               {rows.map((row) => (
                 <Tr key={row.id}>
-                  <Td className="whitespace-nowrap text-muted-foreground tabular-nums">
-                    {format.dateTime(new Date(row.createdAt), {
-                      dateStyle: 'medium',
-                      timeStyle: 'short',
-                    })}
+                  <Td className="w-32 tabular-nums">
+                    <span className="whitespace-nowrap">
+                      {format.dateTime(new Date(row.createdAt), { dateStyle: 'medium' })}
+                    </span>
+                    <span className="block text-xs text-muted-foreground">
+                      {format.dateTime(new Date(row.createdAt), { timeStyle: 'short' })}
+                      {row.by ? ` · ${row.by.fullName}` : null}
+                    </span>
                   </Td>
-                  <Td>
+                  <Td className="min-w-40">
                     <Link
                       href={`/inventory/history?variantId=${row.variant.id}`}
                       className="hover:underline"
@@ -141,7 +153,27 @@ export default async function StockHistoryPage({
                     </span>
                   </Td>
                   <Td className="whitespace-nowrap">{row.location.code}</Td>
-                  <Td className="whitespace-nowrap">{t(`stock.kinds.${row.kind}`)}</Td>
+                  <Td>
+                    {t(`stock.kinds.${row.kind}`)}
+                    {row.reference ? (
+                      DOCUMENT_PAGES[row.reference.type] ? (
+                        <Link
+                          href={`${DOCUMENT_PAGES[row.reference.type]}/${row.reference.id}`}
+                          lang="en"
+                          className="block text-xs text-link tabular-nums hover:underline"
+                        >
+                          {row.reference.label}
+                        </Link>
+                      ) : (
+                        <span
+                          lang="en"
+                          className="block text-xs text-muted-foreground tabular-nums"
+                        >
+                          {row.reference.label}
+                        </span>
+                      )
+                    ) : null}
+                  </Td>
                   <Td
                     className={cn(
                       'text-right font-medium tabular-nums',
@@ -156,20 +188,6 @@ export default async function StockHistoryPage({
                       {row.unitCost ? formatMoney(row.unitCost, locale) : '—'}
                     </Td>
                   ) : null}
-                  <Td className="whitespace-nowrap">
-                    {row.reference?.type === 'stock_adjustment' ? (
-                      <Link
-                        href={`/inventory/adjustments/${row.reference.id}`}
-                        lang="en"
-                        className="tabular-nums text-xs text-link hover:underline"
-                      >
-                        {row.reference.label}
-                      </Link>
-                    ) : (
-                      (row.reference?.label ?? '—')
-                    )}
-                  </Td>
-                  <Td className="text-muted-foreground">{row.by?.fullName ?? '—'}</Td>
                 </Tr>
               ))}
             </tbody>

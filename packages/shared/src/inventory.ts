@@ -72,6 +72,10 @@ export const stockRowSchema = z.object({
 });
 export type StockRow = z.infer<typeof stockRowSchema>;
 
+/**
+ * One row per variant, grouped by product: a page holds whole products and
+ * `meta.totalItems` counts products, not variants.
+ */
 export const stockLevelPageSchema = pageSchema(stockRowSchema).extend({
   locations: z.array(stockLocationSchema),
 });

@@ -14,6 +14,8 @@ import { browserApi } from '@/lib/browser-api';
 import { cn } from '@/lib/cn';
 import { formatMoney } from '@/lib/format';
 import { explain } from '@/features/purchasing/explain';
+import type { ReceiptBusiness } from '@/features/pos/receipt';
+import { PrintPaymentButton } from './payment-receipt';
 
 type Method = (typeof MONEY_METHODS)[number];
 interface Place {
@@ -28,11 +30,14 @@ export function TakePaymentButton({
   name,
   owed,
   stores,
+  business,
 }: {
   customerId: string;
   name: string;
   owed: string;
   stores: Place[];
+  /** For the printed receipt. */
+  business: ReceiptBusiness;
 }) {
   const t = useTranslations();
   const locale = useLocale();
@@ -106,9 +111,12 @@ export function TakePaymentButton({
         title={title}
         footer={
           done ? (
-            <Button variant="primary" onClick={() => show(false)} autoFocus>
-              {t('common.done')}
-            </Button>
+            <>
+              <PrintPaymentButton payment={done} business={business} />
+              <Button variant="primary" onClick={() => show(false)} autoFocus>
+                {t('common.done')}
+              </Button>
+            </>
           ) : (
             <>
               <Button onClick={() => show(false)} disabled={pending}>

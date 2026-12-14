@@ -82,18 +82,26 @@ export class StockQueryService {
       ],
     };
 
-    const [variants, total] = await this.prisma.$transaction([
-      this.prisma.productVariant.findMany({
-        where,
-        select: {
-          ...VARIANT,
-          stockLevels: { select: { locationId: true, qtyOnHand: true, reorderLevel: true } },
-        },
-        orderBy: [{ product: { name: 'asc' } }, { position: 'asc' }],
+    // A page holds whole products, so a product's variants never split
+    // across two pages: the screen folds them under one product row.
+    const productWhere: Prisma.ProductWhereInput = { variants: { some: where } };
+    const [products, total] = await this.prisma.$transaction([
+      this.prisma.product.findMany({
+        where: productWhere,
+        select: { id: true },
+        orderBy: [{ name: 'asc' }, { id: 'asc' }],
         ...toOffset(query),
       }),
-      this.prisma.productVariant.count({ where }),
+      this.prisma.product.count({ where: productWhere }),
     ]);
+    const variants = await this.prisma.productVariant.findMany({
+      where: { AND: [where, { productId: { in: products.map((product) => product.id) } }] },
+      select: {
+        ...VARIANT,
+        stockLevels: { select: { locationId: true, qtyOnHand: true, reorderLevel: true } },
+      },
+      orderBy: [{ product: { name: 'asc' } }, { productId: 'asc' }, { position: 'asc' }],
+    });
 
     return {
       ...toPage(
@@ -203,17 +211,7 @@ export class StockQueryService {
       this.prisma.stockMovement.count({ where }),
     ]);
 
-    const adjustmentIds = rows.flatMap((row) =>
-      row.referenceType === 'stock_adjustment' && row.referenceId ? [row.referenceId] : [],
-    );
-    const numbers = new Map(
-      (
-        await this.prisma.stockAdjustment.findMany({
-          where: { id: { in: adjustmentIds } },
-          select: { id: true, number: true },
-        })
-      ).map((row) => [row.id, row.number]),
-    );
+    const numbers = await this.documentNumbers(rows);
     const people = new Map(
       (
         await this.prisma.user.findMany({
@@ -278,5 +276,41 @@ export class StockQueryService {
       locationId,
       after: { sku: variant.sku, reorderLevel: input.reorderLevel },
     });
+  }
+
+  /**
+   * The number of each document that moved stock (INV-00012, TRF-00003, …),
+   * so the history shows it instead of the document's kind.
+   */
+  private async documentNumbers(
+    rows: Array<{ referenceType: string | null; referenceId: string | null }>,
+  ): Promise<Map<string, string>> {
+    const idsOf = (type: string) =>
+      rows.flatMap((row) =>
+        row.referenceType === type && row.referenceId ? [row.referenceId] : [],
+      );
+    const select = { id: true, number: true } as const;
+    const found = await Promise.all([
+      this.prisma.stockAdjustment.findMany({
+        where: { id: { in: idsOf('stock_adjustment') } },
+        select,
+      }),
+      this.prisma.sale.findMany({ where: { id: { in: idsOf('sale') } }, select }),
+      this.prisma.saleReturn.findMany({ where: { id: { in: idsOf('sale_return') } }, select }),
+      this.prisma.stockTransfer.findMany({
+        where: { id: { in: idsOf('stock_transfer') } },
+        select,
+      }),
+      this.prisma.goodsReceipt.findMany({ where: { id: { in: idsOf('goods_receipt') } }, select }),
+      this.prisma.purchaseReturn.findMany({
+        where: { id: { in: idsOf('purchase_return') } },
+        select,
+      }),
+      this.prisma.productionReceipt.findMany({
+        where: { id: { in: idsOf('production_receipt') } },
+        select,
+      }),
+    ]);
+    return new Map(found.flat().map((row) => [row.id, row.number]));
   }
 }

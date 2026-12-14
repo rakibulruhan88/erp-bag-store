@@ -4,6 +4,7 @@ import type { Sale } from '@bag-erp/shared';
 import { useFormatter, useLocale, useTranslations } from 'next-intl';
 import { Portal } from 'radix-ui';
 import { formatMoney, formatNumber } from '@/lib/format';
+import { showsDue } from './customer-due';
 
 export interface ReceiptBusiness {
   name: string;
@@ -98,6 +99,13 @@ export function ReceiptPrint({
             <Row term={t('pos.change')} value={money(sale.change)} />
           ) : null}
         </dl>
+        {showsDue(sale.customerDue) ? (
+          <dl className="mt-1.5 space-y-0.5 border-t border-dashed border-black pt-1.5 tabular-nums">
+            <Row term={t('receipt.previousDue')} value={money(sale.customerDue.before)} />
+            <Row term={t('receipt.dueThisBill')} value={money(sale.customerDue.thisBill)} />
+            <Row term={t('receipt.dueNow')} value={money(sale.customerDue.after)} strong />
+          </dl>
+        ) : null}
         <div className="mt-2 border-t border-dashed border-black pt-1.5 text-center">
           {footer ? <p>{footer}</p> : null}
           <p className="mt-1">{t('receipt.thanks')}</p>

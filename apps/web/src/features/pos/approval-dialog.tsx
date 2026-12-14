@@ -7,16 +7,22 @@ import { Button } from '@/components/ui/button';
 import { Dialog } from '@/components/ui/dialog';
 import { Field } from '@/components/ui/field';
 import { FormError } from '@/components/ui/form-error';
+import { RemoteApproval } from '@/features/approvals/remote-approval';
 
 /**
- * A manager at the counter types their username and approval PIN. The PIN
- * is checked by the API when the sale is completed, never stored here.
+ * A manager's approval: asked of the admin wherever they are (the usual way
+ * with one admin and a cashier per store), or a manager at the counter types
+ * their username and PIN. Either is checked by the API when the sale is
+ * completed; nothing is stored here.
  */
 export function ApprovalDialog({
   onDone,
+  send,
   reason,
 }: {
-  onDone: (approval: SaleApproval | null) => void;
+  onDone: (approval: SaleApproval | null, approverName: string) => void;
+  /** Sends the cart on screen as a request to a manager elsewhere. */
+  send: () => Promise<{ data?: unknown; error?: unknown }>;
   /** What needs a manager: a big discount, an item below its lowest price, or credit past a limit. */
   reason: 'discount' | 'floor' | 'credit';
 }) {
@@ -36,17 +42,17 @@ export function ApprovalDialog({
       setFailure(tSecurity('pinBad'));
       return;
     }
-    onDone({ username: username.trim(), pin });
+    onDone({ username: username.trim(), pin }, username.trim());
   }
 
   return (
     <Dialog
       open
-      onOpenChange={(next) => !next && onDone(null)}
+      onOpenChange={(next) => !next && onDone(null, '')}
       title={t('approvalTitle')}
       footer={
         <>
-          <Button onClick={() => onDone(null)}>{tCommon('cancel')}</Button>
+          <Button onClick={() => onDone(null, '')}>{tCommon('cancel')}</Button>
           <Button variant="primary" className="min-w-24" onClick={approve}>
             {t('approve')}
           </Button>
@@ -67,6 +73,8 @@ export function ApprovalDialog({
               ? t('approvalBodyCredit')
               : t('approvalBody')}
         </p>
+        <RemoteApproval send={send} onApproved={(requestId, name) => onDone({ requestId }, name)} />
+        <p className="pt-1 text-xs font-medium text-muted-foreground">{t('orPin')}</p>
         {failure ? <FormError>{failure}</FormError> : null}
         <Field
           label={t('managerUsername')}

@@ -77,7 +77,7 @@ export default async function SecurityPage() {
             </div>
             {others.length > 0 ? <SignOutOthersButton /> : null}
           </div>
-          <div className="overflow-x-auto">
+          <div className="slide-x">
             <table className="w-full text-left">
               <thead>
                 <tr className="border-y border-border bg-surface-muted text-xs text-muted-foreground">

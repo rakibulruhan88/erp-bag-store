@@ -22,6 +22,7 @@ import { assertAt } from '../inventory/stock-scope.js';
 import { SettingsService } from '../settings/settings.service.js';
 import { ApprovalsService } from './approvals.service.js';
 import { ShiftsService } from './shifts.service.js';
+import { returnFingerprint } from './approval-fingerprint.js';
 
 type Tx = Prisma.TransactionClient;
 
@@ -149,6 +150,12 @@ export class SaleReturnsService {
           input.approval,
           PERMISSIONS.SALE_RETURN_LATE,
           [actor.id],
+          {
+            actorId: actor.id,
+            locationId: input.locationId,
+            kind: 'RETURN',
+            fingerprint: returnFingerprint(input),
+          },
         );
       }
     }
@@ -156,6 +163,8 @@ export class SaleReturnsService {
     try {
       const id = await this.prisma.$transaction(
         async (tx) => {
+          // An approval given from elsewhere is used up with this return, once.
+          await this.approvals.consume(tx, input.approval);
           // One return of a sale at a time, so two counters cannot both take
           // back its last piece.
           const locked = await tx.$queryRaw<Array<{ status: string }>>`
@@ -332,7 +341,7 @@ export class SaleReturnsService {
         throw rejection(
           HttpStatus.CONFLICT,
           'EXCHANGE_SLIP_OTHER_CUSTOMER',
-          "This slip belongs to another customer; choose that customer for the sale",
+          'This slip belongs to another customer; choose that customer for the sale',
         );
       }
       const spent = await tx.salePayment.aggregate({

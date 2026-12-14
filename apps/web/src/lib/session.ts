@@ -1,12 +1,18 @@
 import 'server-only';
-import { hasPermission, type AuthUser, type Permission } from '@bag-erp/shared';
+import {
+  authUserSchema,
+  hasPermission,
+  SESSION_COOKIE,
+  type AuthUser,
+  type Permission,
+} from '@bag-erp/shared';
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { cache } from 'react';
 import { serverApi } from './api';
 
-/** The session cookie @nestjs/authentication sets. Its value is opaque to the web app. */
-export const SESSION_COOKIE = '__Host-sid';
+/** The session cookie the API sets. Its value is opaque to the web app. */
+export { SESSION_COOKIE };
 
 /**
  * Set to the user's id when they choose "Skip for now" on the two-step setup.
@@ -16,17 +22,22 @@ export const SESSION_COOKIE = '__Host-sid';
 export const MFA_SKIP_COOKIE = 'mfa-skip';
 
 /**
- * The signed-in user, or `null`. Cached for the length of one request, so a
- * layout and its page can both ask without calling the API twice.
+ * The signed-in user, or `null` when the API says nobody is (401). Cached
+ * for the length of one request, so a layout and its page can both ask
+ * without calling the API twice. When the API cannot be reached (restarting,
+ * or the network is down) this throws, and the error screen offers to try
+ * again: sending the person to sign in would wrongly look like a sign-out.
  */
 export const getCurrentUser = cache(async (): Promise<AuthUser | null> => {
-  try {
-    const api = await serverApi();
-    const { data } = await api.GET('/api/v1/auth/me');
-    return (data as AuthUser | undefined) ?? null;
-  } catch {
+  const api = await serverApi();
+  const { data, response } = await api.GET('/api/v1/auth/me');
+  if (response.status === 401) {
     return null;
   }
+  if (!data) {
+    throw new Error(`The API could not say who is signed in (${response.status})`);
+  }
+  return authUserSchema.parse(data);
 });
 
 /** The signed-in user. Sends anyone else to the sign-in page. */

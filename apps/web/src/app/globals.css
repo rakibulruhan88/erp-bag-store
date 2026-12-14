@@ -13,6 +13,8 @@
   --surface: #ffffff;
   --surface-muted: #f7f7f7;
   --surface-hover: #fafafa;
+  /* The soft shadow at the edge of a table that slides sideways. */
+  --edge-shadow: rgb(0 0 0 / 0.12);
   --border: #e3e3e3;
   --border-strong: #8a8a8a;
   --foreground: #303030;
@@ -68,6 +70,7 @@
   --surface: #1f1f1f;
   --surface-muted: #262626;
   --surface-hover: #2a2a2a;
+  --edge-shadow: rgb(0 0 0 / 0.45);
   --border: #333333;
   --border-strong: #6b6b6b;
   --foreground: #e3e3e3;
@@ -254,6 +257,76 @@
 /* The page beside a side column (document pages, forms). */
 @utility grid-cols-main-aside {
   grid-template-columns: minmax(0, 2fr) minmax(17rem, 1fr);
+}
+
+/*
+ * A scroll area whose bar keeps out of sight: thin, and coloured only while
+ * the pointer is over it, like the Shopify admin's menu. Wheel, trackpad,
+ * touch and keys scroll it as always.
+ */
+@utility scroll-quiet {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+  transition: scrollbar-color 150ms var(--ease-standard);
+
+  &:hover,
+  &:focus-within {
+    scrollbar-color: var(--border-strong) transparent;
+  }
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+  &::-webkit-scrollbar-thumb {
+    border-radius: 3px;
+    background-color: transparent;
+  }
+  &:hover::-webkit-scrollbar-thumb {
+    background-color: var(--border-strong);
+  }
+}
+
+/*
+ * A table wider than its card on a narrow screen: it slides with a finger,
+ * trackpad or Shift and the wheel, with no scrollbar. A soft shadow shows
+ * on the side where more columns wait, and leaves once that side is reached
+ * (the surface-coloured covers scroll with the content, the shadows stay).
+ */
+@utility slide-x {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  background:
+    linear-gradient(to right, var(--surface) 40%, transparent) left / 2.5rem 100%,
+    linear-gradient(to left, var(--surface) 40%, transparent) right / 2.5rem 100%,
+    radial-gradient(farthest-side at 0 50%, var(--edge-shadow), transparent) left / 0.75rem 100%,
+    radial-gradient(farthest-side at 100% 50%, var(--edge-shadow), transparent) right / 0.75rem 100%;
+  background-repeat: no-repeat;
+  background-attachment: local, local, scroll, scroll;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/*
+ * A section that opens and closes by animating its height: a one-row grid
+ * whose row goes from its content's height (1fr) to nothing (0fr). The child
+ * needs min-height: 0 and overflow: hidden.
+ */
+@utility rows-open {
+  grid-template-rows: 1fr;
+}
+@utility rows-closed {
+  grid-template-rows: 0fr;
+}
+
+/* No bar at all, for a rail too narrow to give one room; it still scrolls. */
+@utility scroll-hidden {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

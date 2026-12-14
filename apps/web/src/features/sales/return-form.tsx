@@ -5,12 +5,13 @@ import {
   compareMoney,
   isZeroMoney,
   MONEY_METHODS,
+  type MoneyMethod,
   readCount,
   returnValue,
+  type Sale,
+  type SaleApproval,
   subtractMoney,
   toLatinDigits,
-  type MoneyMethod,
-  type Sale,
 } from '@bag-erp/shared';
 import { useRouter } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
@@ -28,6 +29,7 @@ import { browserApi } from '@/lib/browser-api';
 import { cn } from '@/lib/cn';
 import { formatMoney, formatNumber } from '@/lib/format';
 import { useLeaveGuard } from '@/lib/use-leave-guard';
+import { RemoteApproval } from '@/features/approvals/remote-approval';
 
 type Place = { id: string; code: string; name: string };
 type Mode = 'refund' | 'exchange' | 'account';
@@ -67,6 +69,8 @@ export function ReturnForm({
   const [reason, setReason] = useState('');
   const [username, setUsername] = useState('');
   const [pin, setPin] = useState('');
+  /** An approval given by a manager elsewhere, for exactly this return. */
+  const [remote, setRemote] = useState<{ requestId: string; name: string } | null>(null);
   const [pending, setPending] = useState(false);
   const [failure, setFailure] = useState<string | null>(null);
   const [key] = useState(() => crypto.randomUUID());
@@ -102,6 +106,23 @@ export function ReturnForm({
   const exchange = mode === 'exchange' ? worth : '0.00';
   const refund = subtractMoney(subtractMoney(worth, toAccount), exchange);
   const touched = chosen.length > 0 || reason.trim() !== '';
+
+  /** The return as the API takes it, to make it or to ask a manager about it. */
+  function body(approval: SaleApproval | null) {
+    return {
+      idempotencyKey: key,
+      saleId: sale.id,
+      locationId: storeId,
+      lines: chosen.map((row) => ({ saleLineId: row.line.saleLineId, quantity: row.count })),
+      toAccount,
+      refund: isZeroMoney(refund)
+        ? null
+        : { method, amount: refund, reference: reference.trim() || null },
+      exchange,
+      reason: reason.trim() || null,
+      approval,
+    };
+  }
   const leaveGuard = useLeaveGuard(touched && !pending);
 
   async function submit() {
@@ -113,26 +134,19 @@ export function ReturnForm({
       setFailure(t('errors.RETURN_REASON_REQUIRED'));
       return;
     }
-    if (needsManager && (username.trim() === '' || !/^\d{4,6}$/.test(pin))) {
+    if (needsManager && !remote && (username.trim() === '' || !/^\d{4,6}$/.test(pin))) {
       setFailure(t('errors.RETURN_LATE'));
       return;
     }
     setPending(true);
     setFailure(null);
+    const approval = !needsManager
+      ? null
+      : remote
+        ? { requestId: remote.requestId }
+        : { username: username.trim(), pin };
     const { data, error } = await browserApi.POST('/api/v1/sale-returns', {
-      body: {
-        idempotencyKey: key,
-        saleId: sale.id,
-        locationId: storeId,
-        lines: chosen.map((row) => ({ saleLineId: row.line.saleLineId, quantity: row.count })),
-        toAccount,
-        refund: isZeroMoney(refund)
-          ? null
-          : { method, amount: refund, reference: reference.trim() || null },
-        exchange,
-        reason: reason.trim() || null,
-        approval: needsManager ? { username: username.trim(), pin } : null,
-      },
+      body: body(approval),
     });
     if (data) {
       router.push(`/sale-returns/${data.id}`);
@@ -367,6 +381,17 @@ export function ReturnForm({
               />
             </label>
             {needsManager ? (
+              <RemoteApproval
+                send={() =>
+                  browserApi.POST('/api/v1/approval-requests/return', { body: body(null) })
+                }
+                onApproved={(requestId, name) => setRemote({ requestId, name })}
+              />
+            ) : null}
+            {needsManager && !remote ? (
+              <p className="text-xs font-medium text-muted-foreground">{t('pos.orPin')}</p>
+            ) : null}
+            {needsManager && !remote ? (
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
                 <Field
                   label={t('salesList.managerUsername')}

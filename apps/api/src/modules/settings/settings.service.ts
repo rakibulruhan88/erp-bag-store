@@ -1,6 +1,10 @@
 import { Injectable } from '@nestjs/common';
 import {
   businessProfileSchema,
+  controlSettingsSchema,
+  DEFAULT_CONTROL_SETTINGS,
+  OWNER_ROLE_KEY,
+  type ControlSettings,
   DEFAULT_SALES_SETTINGS,
   DEFAULT_SMS_SETTINGS,
   smsSettingsSchema,
@@ -17,6 +21,7 @@ import { AuditService } from '../audit/audit.service.js';
 const BUSINESS_PROFILE = 'business.profile';
 const SALES = 'sales.rules';
 const SMS = 'sms.settings';
+const CONTROLS = 'controls';
 
 /** The business's own details and rules, kept in the `settings` table. */
 @Injectable()
@@ -109,5 +114,42 @@ export class SettingsService {
       );
     });
     return input;
+  }
+
+  async controlSettings(): Promise<ControlSettings> {
+    const row = await this.prisma.setting.findUnique({ where: { key: CONTROLS } });
+    const parsed = controlSettingsSchema.safeParse(row?.value);
+    return parsed.success ? parsed.data : DEFAULT_CONTROL_SETTINGS;
+  }
+
+  async setControlSettings(actor: AuthUser, input: ControlSettings): Promise<ControlSettings> {
+    const before = await this.controlSettings();
+    await this.prisma.$transaction(async (tx) => {
+      await tx.setting.upsert({
+        where: { key: CONTROLS },
+        create: { key: CONTROLS, value: input },
+        update: { value: input },
+      });
+      await this.audit.record(
+        {
+          action: 'settings.controls',
+          actorUserId: actor.id,
+          entityType: 'setting',
+          before,
+          after: input,
+        },
+        tx,
+      );
+    });
+    return input;
+  }
+
+  /**
+   * Whether this person may decide their own work where a second person is
+   * normally needed: only an owner, and only while the business allows it.
+   */
+  async maySelfApprove(actor: AuthUser): Promise<boolean> {
+    const owner = actor.grants.some((grant) => grant.role.key === OWNER_ROLE_KEY);
+    return owner && (await this.controlSettings()).ownerSelfApproval;
   }
 }

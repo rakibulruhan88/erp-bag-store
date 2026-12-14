@@ -10,7 +10,7 @@ import {
   type Permission,
 } from '@bag-erp/shared';
 import request from 'supertest';
-import { createLocation, signIn, signInWithMfa } from './support/actors.js';
+import { createLocation, ownerSession, signIn, signInWithMfa } from './support/actors.js';
 import { createTestApp, createUser, resetDatabase, type TestApp } from './support/app.js';
 
 const { STOCK_VIEW, STOCK_ADJUST, STOCK_APPROVE, STOCK_OPENING, COST_VIEW, SYSTEM_VIEW } =
@@ -225,6 +225,40 @@ describe('Inventory', () => {
       expect(reasonOf(refused.body)).toBe('CANNOT_DECIDE_OWN');
     });
 
+    it('lets an owner running the office alone decide their own, marked, until switched off', async () => {
+      const owner = await ownerSession(context.app, context.prisma);
+      const own = adjustmentSchema.parse(
+        (
+          await requestAdjustment([{ variantId: black, quantity: 1 }], owner, s1, 'FOUND').expect(
+            200,
+          )
+        ).body,
+      );
+      expect(own.canDecide).toBe(true);
+      await post(`adjustments/${own.id}/approve`, { note: 'Counted again' }, owner).expect(200);
+      const entry = await context.prisma.auditLog.findFirstOrThrow({
+        where: { action: 'stock.adjustment_approve', entityId: own.id },
+      });
+      expect(entry.after).toMatchObject({ selfApproved: true });
+
+      // Once a second manager joins, the owner turns it off and the rule is back.
+      await http()
+        .put('/api/v1/settings/controls')
+        .set('Cookie', owner)
+        .send({ ownerSelfApproval: false })
+        .expect(200);
+      const next = adjustmentSchema.parse(
+        (
+          await requestAdjustment([{ variantId: black, quantity: 1 }], owner, s1, 'FOUND').expect(
+            200,
+          )
+        ).body,
+      );
+      expect(next.canDecide).toBe(false);
+      const refused = await post(`adjustments/${next.id}/approve`, { note: null }, owner);
+      expect(reasonOf(refused.body)).toBe('CANNOT_DECIDE_OWN');
+    });
+
     it('refuses approval that would leave stock below zero, and keeps the request pending', async () => {
       const requested = adjustmentSchema.parse(
         (await requestAdjustment([{ variantId: black, quantity: -11 }]).expect(200)).body,
@@ -363,6 +397,14 @@ describe('Inventory', () => {
         .expect(403);
       await http().put(path).set('Cookie', keeper).send({ reorderLevel: -1 }).expect(400);
       await http().put(path).set('Cookie', keeper).send({ reorderLevel: null }).expect(204);
+    });
+
+    it("pages by product, so a product's variants stay together", async () => {
+      const page = await levels({ pageSize: '1' });
+
+      expect(page.meta.totalItems).toBe(1);
+      expect(page.items.map((row) => row.sku)).toEqual(['P00001-01', 'P00001-02']);
+      expect(new Set(page.items.map((row) => row.productId)).size).toBe(1);
     });
 
     it('finds by name, SKU or barcode', async () => {

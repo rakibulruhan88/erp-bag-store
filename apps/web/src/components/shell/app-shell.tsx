@@ -1,17 +1,18 @@
 'use client';
 
 import { hasPermission, PERMISSIONS, type AuthUser } from '@bag-erp/shared';
-import { PanelLeft, Search, ShoppingBag } from 'lucide-react';
+import { ChevronDown, PanelLeft, Search, ShoppingBag } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
+import { ApprovalNotices } from '@/features/approvals/approval-notices';
 import { TransferNotices } from '@/features/transfers/transfer-notices';
 import { cn } from '@/lib/cn';
 import { CommandPalette, useShortcutKey } from './command-palette';
 import { LanguageMenu } from './language-menu';
-import { activeHref, navGroupsFor } from './navigation';
+import { activeHref, NAV_CLOSED_COOKIE, navGroupsFor } from './navigation';
 import { ThemeMenu } from './theme-menu';
 import { UserMenu } from './user-menu';
 
@@ -24,6 +25,11 @@ function rememberCollapsed(collapsed: boolean): void {
   document.cookie = `${SIDEBAR_COOKIE}=${value}; path=/; max-age=31536000; samesite=lax`;
 }
 
+function rememberClosed(closed: Set<string>): void {
+  const value = [...closed].join(',');
+  document.cookie = `${NAV_CLOSED_COOKIE}=${value}; path=/; max-age=31536000; samesite=lax`;
+}
+
 /**
  * The frame around every screen: a black top bar across the window, the menu
  * on a grey rail under it, and the page beside the menu. On a desktop the menu
@@ -32,10 +38,13 @@ function rememberCollapsed(collapsed: boolean): void {
 export function AppShell({
   user,
   initialCollapsed,
+  initialClosed,
   children,
 }: {
   user: AuthUser;
   initialCollapsed: boolean;
+  /** Menu sections the person closed before; every other one is open. */
+  initialClosed: string[];
   children: React.ReactNode;
 }) {
   const t = useTranslations();
@@ -43,6 +52,7 @@ export function AppShell({
   const groups = navGroupsFor(user);
   const current = activeHref(pathname, groups);
   const [collapsed, setCollapsed] = useState(initialCollapsed);
+  const [closed, setClosed] = useState(() => new Set(initialClosed));
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searching, setSearching] = useState(false);
   const shortcutKey = useShortcutKey();
@@ -58,6 +68,17 @@ export function AppShell({
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, []);
+
+  function toggleSection(key: string) {
+    setClosed((before) => {
+      const next = new Set(before);
+      if (!next.delete(key)) {
+        next.add(key);
+      }
+      rememberClosed(next);
+      return next;
+    });
+  }
 
   function toggleSidebar() {
     if (window.matchMedia(DESKTOP_QUERY).matches) {
@@ -113,6 +134,10 @@ export function AppShell({
             <span className="max-lg:hidden">{t('palette.pos')}</span>
           </Link>
         ) : null}
+        {hasPermission(user, PERMISSIONS.SALE_RETURN_LATE) ||
+        hasPermission(user, PERMISSIONS.CREDIT_OVER_LIMIT) ? (
+          <ApprovalNotices />
+        ) : null}
         {hasPermission(user, PERMISSIONS.TRANSFER_VIEW) ? <TransferNotices /> : null}
         <LanguageMenu signedIn tone="topbar" />
         <ThemeMenu tone="topbar" />
@@ -140,57 +165,96 @@ export function AppShell({
             collapsed && 'md:w-14',
           )}
         >
-          <nav aria-label={t('nav.label')} className="h-full overflow-x-hidden overflow-y-auto p-3">
-            {groups.map((group, index) => (
-              <div key={group.labelKey ?? index} className={index > 0 ? 'mt-4' : undefined}>
-                {group.labelKey ? (
-                  <p
+          <nav
+            aria-label={t('nav.label')}
+            className={cn(
+              'scroll-quiet h-full overflow-x-hidden overflow-y-auto p-3',
+              collapsed && 'md:scroll-hidden',
+            )}
+          >
+            {groups.map((group, index) => {
+              const key = group.labelKey;
+              // The icon rail shows every item; the page in use keeps its section open.
+              const holdsCurrent = group.items.some((item) => item.href === current);
+              const open = !key || collapsed || holdsCurrent || !closed.has(key);
+              const listId = key ? `nav-${key}` : undefined;
+              return (
+                <div key={key ?? index} className={index > 0 ? 'mt-3' : undefined}>
+                  {key ? (
+                    <button
+                      type="button"
+                      onClick={() => toggleSection(key)}
+                      aria-expanded={open}
+                      aria-controls={listId}
+                      disabled={holdsCurrent}
+                      tabIndex={collapsed ? -1 : undefined}
+                      className={cn(
+                        'group/section mb-0.5 flex h-7 w-full items-center gap-1 rounded-md px-2 text-left text-xs font-medium whitespace-nowrap text-muted-foreground',
+                        'transition-[color,opacity] duration-150 ease-standard enabled:hover:text-foreground',
+                        collapsed && 'md:pointer-events-none md:opacity-0',
+                      )}
+                    >
+                      <span className="flex-1 truncate">{t(`nav.${key}`)}</span>
+                      {holdsCurrent ? null : (
+                        <ChevronDown
+                          aria-hidden
+                          className={cn(
+                            'size-3.5 shrink-0 opacity-0 transition-[rotate,opacity] duration-200 ease-standard group-hover/section:opacity-100 group-focus-visible/section:opacity-100',
+                            !open && '-rotate-90 opacity-100',
+                          )}
+                        />
+                      )}
+                    </button>
+                  ) : null}
+                  <div
                     className={cn(
-                      'mb-1 px-2 text-xs font-medium whitespace-nowrap text-muted-foreground transition-opacity duration-150',
-                      collapsed && 'md:opacity-0',
+                      'grid transition-[grid-template-rows,opacity] duration-200 ease-standard',
+                      open ? 'rows-open' : 'rows-closed opacity-0',
                     )}
                   >
-                    {t(`nav.${group.labelKey}`)}
-                  </p>
-                ) : null}
-                <ul className="space-y-0.5">
-                  {group.items.map(({ href, labelKey, icon: Icon }) => {
-                    const active = href === current;
-                    const label = t(`nav.${labelKey}`);
-                    return (
-                      <li key={href}>
-                        <Link
-                          href={href}
-                          aria-current={active ? 'page' : undefined}
-                          title={collapsed ? label : undefined}
-                          onClick={() => setMobileOpen(false)}
-                          className={cn(
-                            'flex h-8 items-center gap-2.5 rounded-md px-2 font-medium whitespace-nowrap',
-                            'transition-colors duration-150 ease-standard',
-                            active
-                              ? 'bg-nav-active text-foreground'
-                              : 'text-foreground/75 hover:bg-nav-hover hover:text-foreground',
-                          )}
-                        >
-                          <Icon
-                            className={cn('size-4.5 shrink-0', !active && 'text-muted-foreground')}
-                            aria-hidden
-                          />
-                          <span
-                            className={cn(
-                              'truncate transition-opacity duration-150',
-                              collapsed && 'md:opacity-0',
-                            )}
-                          >
-                            {label}
-                          </span>
-                        </Link>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            ))}
+                    <ul id={listId} inert={!open} className="min-h-0 space-y-0.5 overflow-hidden">
+                      {group.items.map(({ href, labelKey, icon: Icon }) => {
+                        const active = href === current;
+                        const label = t(`nav.${labelKey}`);
+                        return (
+                          <li key={href}>
+                            <Link
+                              href={href}
+                              aria-current={active ? 'page' : undefined}
+                              title={collapsed ? label : undefined}
+                              onClick={() => setMobileOpen(false)}
+                              className={cn(
+                                'flex h-8 items-center gap-2.5 rounded-md px-2 font-medium whitespace-nowrap',
+                                'transition-colors duration-150 ease-standard',
+                                active
+                                  ? 'bg-nav-active text-foreground'
+                                  : 'text-foreground/75 hover:bg-nav-hover hover:text-foreground',
+                              )}
+                            >
+                              <Icon
+                                className={cn(
+                                  'size-4.5 shrink-0',
+                                  !active && 'text-muted-foreground',
+                                )}
+                                aria-hidden
+                              />
+                              <span
+                                className={cn(
+                                  'truncate transition-opacity duration-150',
+                                  collapsed && 'md:opacity-0',
+                                )}
+                              >
+                                {label}
+                              </span>
+                            </Link>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                </div>
+              );
+            })}
           </nav>
         </aside>
 

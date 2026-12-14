@@ -49,7 +49,7 @@ describe('Authentication and access', () => {
       expect(JSON.stringify(response.body)).not.toContain('passwordHash');
 
       const cookie = (response.headers['set-cookie'] as unknown as string[]).join(';');
-      expect(cookie).toContain('__Host-sid=');
+      expect(cookie).toContain('__Host-bagerp-sid=');
       expect(cookie).toMatch(/HttpOnly/i);
       expect(cookie).toMatch(/Secure/i);
       expect(cookie).toMatch(/SameSite=Lax/i);
@@ -162,7 +162,7 @@ describe('Authentication and access', () => {
     });
 
     it('refuses a made-up session cookie', async () => {
-      await http().get('/api/v1/auth/me').set('Cookie', '__Host-sid=made-up-token').expect(401);
+      await http().get('/api/v1/auth/me').set('Cookie', '__Host-bagerp-sid=made-up-token').expect(401);
     });
 
     it('ends the session on sign-out', async () => {

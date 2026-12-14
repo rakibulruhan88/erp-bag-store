@@ -33,7 +33,7 @@ interface Notice {
 const LEAVE_MS = 150;
 
 /** Two soft tones, so a store hears that the shop next door is asking. */
-function chime(): void {
+export function chime(): void {
   try {
     const audio = new AudioContext();
     [660, 880].forEach((frequency, index) => {

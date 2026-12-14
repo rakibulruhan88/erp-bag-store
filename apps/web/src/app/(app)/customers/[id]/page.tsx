@@ -29,6 +29,7 @@ import { serverApi } from '@/lib/api';
 import { cn } from '@/lib/cn';
 import { formatMoney } from '@/lib/format';
 import { requireUser } from '@/lib/session';
+import { PrintPaymentButton } from '@/features/customers/payment-receipt';
 
 const UUID = /^[0-9a-f-]{36}$/i;
 
@@ -61,16 +62,19 @@ export default async function CustomerPage({
   const page = Math.max(1, Number.parseInt(query.page ?? '1', 10) || 1);
   const api = await serverApi();
   const seesSales = hasPermission(me, PERMISSIONS.SALE_VIEW);
-  const [{ data: customer }, { data: ledger }, { data: context }, sales] = await Promise.all([
-    api.GET('/api/v1/customers/{id}', { params: { path: { id } } }),
-    api.GET('/api/v1/customers/{id}/ledger', {
-      params: { path: { id }, query: { page, pageSize: 25 } },
-    }),
-    api.GET('/api/v1/customers/context'),
-    seesSales
-      ? api.GET('/api/v1/sales', { params: { query: { customerId: id, pageSize: 5 } } })
-      : Promise.resolve(null),
-  ]);
+  const [{ data: customer }, { data: ledger }, { data: context }, sales, { data: profile }] =
+    await Promise.all([
+      api.GET('/api/v1/customers/{id}', { params: { path: { id } } }),
+      api.GET('/api/v1/customers/{id}/ledger', {
+        params: { path: { id }, query: { page, pageSize: 25 } },
+      }),
+      api.GET('/api/v1/customers/context'),
+      seesSales
+        ? api.GET('/api/v1/sales', { params: { query: { customerId: id, pageSize: 5 } } })
+        : Promise.resolve(null),
+      api.GET('/api/v1/settings/business'),
+    ]);
+  const business = profile ?? { name: '', phone: '', address: '' };
   if (!customer) {
     notFound();
   }
@@ -135,6 +139,7 @@ export default async function CustomerPage({
               name={customer.name}
               owed={customer.balance}
               stores={context?.collectAt ?? []}
+              business={business}
             />
           ) : null}
         </span>
@@ -238,6 +243,15 @@ export default async function CustomerPage({
                       </Td>
                       <Td className="text-right font-medium whitespace-nowrap tabular-nums">
                         {money(entry.balanceAfter)}
+                        {entry.kind === 'PAYMENT' && entry.payment && !entry.payment.voided ? (
+                          <span className="block">
+                            <PrintPaymentButton
+                              paymentId={entry.payment.id}
+                              business={business}
+                              compact
+                            />
+                          </span>
+                        ) : null}
                         {voidsPayments &&
                         entry.kind === 'PAYMENT' &&
                         entry.payment &&

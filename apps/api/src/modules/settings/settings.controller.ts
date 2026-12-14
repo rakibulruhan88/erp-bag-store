@@ -4,7 +4,9 @@ import { ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
 import {
   businessProfileSchema,
   PERMISSIONS,
+  controlSettingsSchema,
   salesSettingsSchema,
+  type ControlSettings,
   type AuthUser,
   type BusinessProfile,
   type SalesSettings,
@@ -64,5 +66,28 @@ export class SettingsController {
     @Body({ schema: salesSettingsSchema }) input: SalesSettings,
   ): Promise<SalesSettings> {
     return this.settings.setSalesSettings(actor, input);
+  }
+
+  @RequireGlobalPermissions(PERMISSIONS.SETTINGS_MANAGE)
+  @Get('controls')
+  @ApiOperation({ operationId: 'getControlSettings', summary: 'How strictly work is checked' })
+  @ApiOkResponse({ schema: responseSchema(controlSettingsSchema) })
+  controls(): Promise<ControlSettings> {
+    return this.settings.controlSettings();
+  }
+
+  @RequireGlobalPermissions(PERMISSIONS.SETTINGS_MANAGE)
+  @SecondStepIfSetUp()
+  @Put('controls')
+  @ApiOperation({
+    operationId: 'setControlSettings',
+    summary: 'Change how strictly work is checked',
+  })
+  @ApiOkResponse({ schema: responseSchema(controlSettingsSchema) })
+  setControls(
+    @CurrentUser() actor: AuthUser,
+    @Body({ schema: controlSettingsSchema }) input: ControlSettings,
+  ): Promise<ControlSettings> {
+    return this.settings.setControlSettings(actor, input);
   }
 }

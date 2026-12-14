@@ -46,7 +46,7 @@ export function ReprintButton({
   };
 
   return (
-    <span className="flex gap-2">
+    <span className="flex flex-wrap gap-2">
       {sale.customer ? (
         <Button onClick={() => print('challan')}>
           <Truck aria-hidden />

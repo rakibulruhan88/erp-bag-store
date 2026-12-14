@@ -14,3 +14,17 @@ export const businessProfileSchema = z.object({
 export type BusinessProfile = z.infer<typeof businessProfileSchema>;
 
 export const EMPTY_BUSINESS_PROFILE: BusinessProfile = { name: '', phone: '', address: '' };
+
+/**
+ * How strictly work is checked. Most stock and money corrections need a
+ * second person (`CANNOT_DECIDE_OWN`). While one owner runs the office alone,
+ * nobody else can approve their own corrections, so the owner may; each such
+ * decision is marked in the audit log. Switch it off once a second manager
+ * joins.
+ */
+export const controlSettingsSchema = z.object({
+  ownerSelfApproval: z.boolean(),
+});
+export type ControlSettings = z.infer<typeof controlSettingsSchema>;
+
+export const DEFAULT_CONTROL_SETTINGS: ControlSettings = { ownerSelfApproval: true };

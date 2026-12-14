@@ -191,6 +191,8 @@ export const customerPaymentSchema = z.object({
   note: z.string().nullable(),
   receivedBy: person.nullable(),
   at: z.iso.datetime(),
+  /** What they owed just before this payment. */
+  balanceBefore: z.string(),
   /** What they still owe after this payment. */
   balanceAfter: z.string(),
   /** Set when the payment was voided: it no longer counts. */
