@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
+import { BrandMark, useBrandName } from '@/components/brand';
 import { Button } from '@/components/ui/button';
 import { ApprovalNotices } from '@/features/approvals/approval-notices';
 import { TransferNotices } from '@/features/transfers/transfer-notices';
@@ -48,6 +49,7 @@ export function AppShell({
   children: React.ReactNode;
 }) {
   const t = useTranslations();
+  const brandName = useBrandName();
   const pathname = usePathname();
   const groups = navGroupsFor(user);
   const current = activeHref(pathname, groups);
@@ -101,14 +103,11 @@ export function AppShell({
         >
           <PanelLeft aria-hidden />
         </Button>
-        <Link href="/" className="ml-1 flex items-center gap-2.5 rounded-md py-1 pr-2">
-          <span
-            aria-hidden
-            className="flex size-7 items-center justify-center rounded-md bg-topbar-foreground text-xs font-bold text-topbar"
-          >
-            BS
+        <Link href="/" className="ml-1 flex min-w-0 items-center gap-2.5 rounded-md py-1 pr-2">
+          <BrandMark className="size-7" tone="topbar" />
+          <span className="hidden max-w-48 truncate text-sm font-semibold sm:block">
+            {brandName}
           </span>
-          <span className="hidden text-sm font-semibold sm:block">{t('app.name')}</span>
         </Link>
         <div className="flex flex-1 justify-center px-2">
           <button
@@ -140,7 +139,7 @@ export function AppShell({
         ) : null}
         {hasPermission(user, PERMISSIONS.TRANSFER_VIEW) ? <TransferNotices /> : null}
         <LanguageMenu signedIn tone="topbar" />
-        <ThemeMenu tone="topbar" />
+        <ThemeMenu tone="topbar" saveToAccount />
         <UserMenu user={user} />
       </header>
 

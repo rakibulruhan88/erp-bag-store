@@ -1,6 +1,7 @@
 import { cookies } from 'next/headers';
 import { AppShell, SIDEBAR_COOKIE } from '@/components/shell/app-shell';
 import { closedSections, NAV_CLOSED_COOKIE } from '@/components/shell/navigation';
+import { PageLook } from '@/components/shell/page-look';
 import { requireUser } from '@/lib/session';
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
@@ -13,8 +14,10 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const closed = closedSections(cookieStore.get(NAV_CLOSED_COOKIE)?.value);
 
   return (
-    <AppShell user={user} initialCollapsed={collapsed} initialClosed={closed}>
-      {children}
-    </AppShell>
+    <PageLook user={user}>
+      <AppShell user={user} initialCollapsed={collapsed} initialClosed={closed}>
+        {children}
+      </AppShell>
+    </PageLook>
   );
 }

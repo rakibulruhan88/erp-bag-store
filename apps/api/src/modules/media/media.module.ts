@@ -3,12 +3,15 @@ import { ConfigService } from '@nestjs/config';
 import { MulterModule } from '@nestjs/platform-express';
 import { MAX_VIDEO_BYTES } from '@bag-erp/shared';
 import type { Env } from '../../config/env.js';
+import { SettingsModule } from '../settings/settings.module.js';
+import { BrandingController } from './branding.controller.js';
 import { incomingFolder, MediaStorage } from './media-storage.js';
 import { MediaController } from './media.controller.js';
 import { MediaService } from './media.service.js';
 
 @Module({
   imports: [
+    SettingsModule,
     MulterModule.registerAsync({
       inject: [ConfigService],
       useFactory: (config: ConfigService<Env, true>) => ({
@@ -22,7 +25,7 @@ import { MediaService } from './media.service.js';
       }),
     }),
   ],
-  controllers: [MediaController],
+  controllers: [MediaController, BrandingController],
   providers: [MediaStorage, MediaService],
 })
 export class MediaModule {}

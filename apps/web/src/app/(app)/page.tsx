@@ -1,4 +1,11 @@
-import { addDays, hasPermission, percentChange, PERMISSIONS, shopToday } from '@bag-erp/shared';
+import {
+  addDays,
+  hasPermission,
+  isZeroMoney,
+  percentChange,
+  PERMISSIONS,
+  shopToday,
+} from '@bag-erp/shared';
 import { ChartNoAxesColumn, ChevronRight, KeyRound } from 'lucide-react';
 import Link from 'next/link';
 import { getFormatter, getLocale, getTranslations } from 'next-intl/server';
@@ -65,15 +72,70 @@ export default async function DashboardPage() {
 
   return (
     <>
-      <PageHeader title={t('dashboard.title')} subtitle={t('dashboard.subtitle')} />
+      <PageHeader
+        title={t('dashboard.title')}
+        subtitle={format.dateTime(new Date(), { dateStyle: 'full' })}
+      />
       <div className="space-y-4">
-        {pinMissing ? (
-          <Card className="flex flex-wrap items-center gap-3 p-4">
-            <KeyRound className="size-5 text-warning" aria-hidden />
-            <p className="min-w-0 flex-1">{t('dashboard.pinMissing')}</p>
-            <Link href="/account/security" className="font-medium text-link hover:underline">
-              {t('dashboard.setPin')}
-            </Link>
+        {day && month ? (
+          <Card className="grid grid-cols-2 *:border-border *:even:border-l md:grid-cols-4 md:*:not-first:border-l max-md:*:nth-3:border-t max-md:*:nth-4:border-t">
+            <StatTile
+              hero
+              label={t('dashboard.salesToday')}
+              value={whole(day.figures.net)}
+              change={percentChange(day.figures.net, day.previousFigures.net)}
+              compareLabel={t('dashboard.vsYesterday')}
+              hint={t('dashboard.nothingYesterday')}
+            />
+            {day.figures.profit !== undefined ? (
+              <StatTile
+                label={t('dashboard.profitToday')}
+                value={day.figures.profit ? whole(day.figures.profit) : '—'}
+                change={
+                  day.figures.profit && day.previousFigures.profit
+                    ? percentChange(day.figures.profit, day.previousFigures.profit)
+                    : null
+                }
+                compareLabel={t('dashboard.vsYesterday')}
+                hint={
+                  day.figures.profit
+                    ? isZeroMoney(day.previousFigures.net)
+                      ? t('dashboard.nothingYesterday')
+                      : undefined
+                    : t('reports.profitUnknown')
+                }
+              />
+            ) : (
+              <StatTile
+                label={t('dashboard.salesCountToday')}
+                value={formatNumber(day.figures.count, locale)}
+                change={percentChange(String(day.figures.count), String(day.previousFigures.count))}
+                compareLabel={t('dashboard.vsYesterday')}
+              />
+            )}
+            {owed?.data ? (
+              <StatTile
+                label={t('dashboard.customersOwe')}
+                value={whole(owed.data.owedTotal)}
+                hint={t('dashboard.customersOweHint')}
+              />
+            ) : null}
+            {stockValue?.data ? (
+              <StatTile
+                label={t('dashboard.stockAtCost')}
+                value={whole(stockValue.data.totals.costValue)}
+                hint={t('dashboard.stockAtRetail', {
+                  amount: whole(stockValue.data.totals.retailValue),
+                })}
+              />
+            ) : (
+              <StatTile
+                label={t('dashboard.month')}
+                value={whole(month.figures.net)}
+                change={percentChange(month.figures.net, month.previousFigures.net)}
+                compareLabel={t('dashboard.vsMonthBefore')}
+              />
+            )}
           </Card>
         ) : null}
         {waiting.length > 0 ? (
@@ -108,112 +170,69 @@ export default async function DashboardPage() {
             </ul>
           </Card>
         ) : null}
+        {pinMissing ? (
+          <Card className="flex flex-wrap items-center gap-3 p-4">
+            <KeyRound className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+            <p className="min-w-52 flex-1">{t('dashboard.pinMissing')}</p>
+            <Link href="/account/security" className="font-medium text-link hover:underline">
+              {t('dashboard.setPin')}
+            </Link>
+          </Card>
+        ) : null}
         {day && month ? (
-          <>
-            <Card className="grid grid-cols-2 divide-border md:grid-cols-4 md:divide-x">
-              <StatTile
-                hero
-                label={t('dashboard.salesToday')}
-                value={whole(day.figures.net)}
-                change={percentChange(day.figures.net, day.previousFigures.net)}
-                compareLabel={t('dashboard.vsYesterday')}
-                hint={t('dashboard.nothingYesterday')}
+          <div className="grid items-start gap-4 lg:grid-cols-main-aside">
+            <Card className="min-w-0 p-4">
+              <TrendChart
+                title={t('dashboard.trendTitle')}
+                points={month.days.map((point) => ({
+                  date: point.date,
+                  value: point.sales,
+                  previous: point.previous,
+                }))}
+                currentLabel={t('dashboard.last30')}
+                previousLabel={t('dashboard.before30')}
               />
-              {day.figures.profit !== undefined ? (
-                <StatTile
-                  label={t('dashboard.profitToday')}
-                  value={day.figures.profit ? whole(day.figures.profit) : '—'}
-                  hint={day.figures.profit ? undefined : t('reports.profitUnknown')}
-                />
-              ) : (
-                <StatTile
-                  label={t('dashboard.salesCountToday')}
-                  value={formatNumber(day.figures.count, locale)}
-                  change={percentChange(
-                    String(day.figures.count),
-                    String(day.previousFigures.count),
-                  )}
-                  compareLabel={t('dashboard.vsYesterday')}
-                />
-              )}
-              {owed?.data ? (
-                <StatTile
-                  label={t('dashboard.customersOwe')}
-                  value={whole(owed.data.owedTotal)}
-                  hint={t('dashboard.customersOweHint')}
-                />
-              ) : null}
-              {stockValue?.data ? (
-                <StatTile
-                  label={t('dashboard.stockAtCost')}
-                  value={whole(stockValue.data.totals.costValue)}
-                  hint={t('dashboard.stockAtRetail', {
-                    amount: whole(stockValue.data.totals.retailValue),
-                  })}
-                />
-              ) : (
-                <StatTile
-                  label={t('dashboard.month')}
-                  value={whole(month.figures.net)}
-                  change={percentChange(month.figures.net, month.previousFigures.net)}
-                  compareLabel={t('dashboard.vsMonthBefore')}
-                />
-              )}
             </Card>
-            <div className="grid items-start gap-4 lg:grid-cols-main-aside">
-              <Card className="min-w-0 p-4">
-                <TrendChart
-                  title={t('dashboard.trendTitle')}
-                  points={month.days.map((point) => ({
-                    date: point.date,
-                    value: point.sales,
-                    previous: point.previous,
-                  }))}
-                  currentLabel={t('dashboard.last30')}
-                  previousLabel={t('dashboard.before30')}
-                />
-              </Card>
-              <div className="min-w-0 space-y-4">
-                {day.locations.length > 1 ? (
-                  <Card className="p-4">
-                    <h2 className="mb-3 text-sm font-semibold">{t('dashboard.todayByLocation')}</h2>
-                    <RankedBars
-                      label={t('dashboard.todayByLocation')}
-                      empty={t('dashboard.noSalesToday')}
-                      rows={day.byLocation.map((row) => ({
-                        key: row.id,
-                        name: row.name,
-                        detail: t('reports.salesCount', { count: formatNumber(row.count, locale) }),
-                        value: Number(row.sales),
-                        display: whole(row.sales),
-                      }))}
-                    />
-                  </Card>
-                ) : null}
+            <div className="min-w-0 space-y-4">
+              {day.locations.length > 1 && day.byLocation.length > 0 ? (
                 <Card className="p-4">
-                  <h2 className="mb-3 text-sm font-semibold">{t('dashboard.topThisMonth')}</h2>
+                  <h2 className="mb-3 text-sm font-semibold">{t('dashboard.todayByLocation')}</h2>
                   <RankedBars
-                    label={t('dashboard.topThisMonth')}
-                    empty={t('reports.none')}
-                    rows={month.topProducts.slice(0, 5).map((row) => ({
+                    label={t('dashboard.todayByLocation')}
+                    empty={t('dashboard.noSalesToday')}
+                    rows={day.byLocation.map((row) => ({
                       key: row.id,
                       name: row.name,
-                      detail: t('reports.piecesAndSales', {
-                        pieces: formatNumber(row.units, locale),
-                        sales: formatNumber(row.count, locale),
-                      }),
+                      detail: t('reports.salesCount', { count: formatNumber(row.count, locale) }),
                       value: Number(row.sales),
                       display: whole(row.sales),
-                      href: `/products/${row.id}`,
                     }))}
                   />
-                  <ButtonLink href="/reports/sales" size="sm" className="mt-4 w-full">
-                    {t('dashboard.openReport')}
-                  </ButtonLink>
                 </Card>
-              </div>
+              ) : null}
+              <Card className="p-4">
+                <h2 className="mb-3 text-sm font-semibold">{t('dashboard.topThisMonth')}</h2>
+                <RankedBars
+                  label={t('dashboard.topThisMonth')}
+                  empty={t('reports.none')}
+                  rows={month.topProducts.slice(0, 5).map((row) => ({
+                    key: row.id,
+                    name: row.name,
+                    detail: t('reports.piecesAndSales', {
+                      pieces: formatNumber(row.units, locale),
+                      sales: formatNumber(row.count, locale),
+                    }),
+                    value: Number(row.sales),
+                    display: whole(row.sales),
+                    href: `/products/${row.id}`,
+                  }))}
+                />
+                <ButtonLink href="/reports/sales" size="sm" className="mt-4 w-full">
+                  {t('dashboard.openReport')}
+                </ButtonLink>
+              </Card>
             </div>
-          </>
+          </div>
         ) : (
           <CardNotice icon={<ChartNoAxesColumn aria-hidden />} title={t('dashboard.emptyTitle')}>
             {t('dashboard.emptyBody')}

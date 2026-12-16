@@ -29,6 +29,11 @@ COPY . .
 # bakes its /api rewrite in at build time.
 ARG API_URL=http://api:4000
 ENV API_URL=$API_URL
+# A new id for every deploy (deploy script: DEPLOYMENT_ID). A page still open
+# from the previous version then reloads itself instead of calling server
+# actions that no longer exist. Empty: Next.js uses no deployment id.
+ARG NEXT_DEPLOYMENT_ID=
+ENV NEXT_DEPLOYMENT_ID=$NEXT_DEPLOYMENT_ID
 # prisma generate reads the config, which names DATABASE_URL; nothing connects.
 RUN DATABASE_URL=postgresql://build:build@localhost:5432/build \
     pnpm --filter @bag-erp/api db:generate \

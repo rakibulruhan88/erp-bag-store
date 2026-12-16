@@ -35,6 +35,7 @@ import { useStoredState } from '@/lib/use-stored-state';
 import {
   addToCart,
   isTypedPrice,
+  lineFromHit,
   listPriceOf,
   moneyOf,
   NEEDS_APPROVAL,
@@ -47,6 +48,7 @@ import {
 import { ApprovalDialog } from './approval-dialog';
 import { CartTable } from './cart-table';
 import { CheckoutPanel } from './checkout-panel';
+import { belongsToSearch, focusPlace } from './scan-focus';
 import type { CounterCustomer } from './customer-picker';
 import {
   cartKey,
@@ -63,6 +65,7 @@ import { OpenShift } from './open-shift';
 import { OtherStoresDialog } from './other-stores-dialog';
 import { ReceiptPrint } from './receipt';
 import { ShiftMenu } from './shift-menu';
+import { LocationDot } from '@/components/location-dot';
 
 const cashOnly = (): PaymentLine[] => [
   { key: crypto.randomUUID(), method: 'CASH', amount: '', reference: '' },
@@ -436,6 +439,9 @@ export function PosScreen({
       } else if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) {
         event.preventDefault();
         void complete();
+      } else if (belongsToSearch(event, focusPlace(event.target, document))) {
+        // A scan while a button has focus: the code goes to the search box.
+        searchRef.current?.focus();
       }
     }
     window.addEventListener('keydown', onKey);
@@ -455,7 +461,10 @@ export function PosScreen({
           {t('pos.admin')}
         </Link>
         <span className="mx-1 h-5 w-px bg-topbar-foreground/20" aria-hidden />
-        <span className="font-semibold">{shift?.location.name ?? context.store?.name ?? ''}</span>
+        <span className="inline-flex items-center gap-2 font-semibold">
+          {storeId ? <LocationDot locationId={storeId} className="size-2.5" /> : null}
+          {shift?.location.name ?? context.store?.name ?? ''}
+        </span>
         {shift ? (
           <ShiftMenu
             shift={shift}
@@ -483,13 +492,14 @@ export function PosScreen({
           }}
         />
       ) : (
-        <main className="grid min-h-0 flex-1 lg:grid-cols-pos">
-          <section className="flex min-h-0 flex-col gap-3 p-4">
-            <div className="flex items-start gap-2">
-              <div className="flex-1">
+        <main className="flex min-h-0 flex-1 flex-col max-lg:overflow-y-auto lg:grid lg:grid-cols-pos">
+          <section className="flex flex-col gap-3 p-4 max-lg:shrink-0 lg:min-h-0">
+            <div className="flex flex-wrap items-start gap-2">
+              <div className="min-w-60 flex-1">
                 <VariantSearchBox
                   onPick={add}
                   placeholder={t('pos.search')}
+                  priceOf={(hit) => money(listPriceOf(lineFromHit(hit), priceList))}
                   size="lg"
                   floating
                   inputRef={searchRef}
@@ -575,7 +585,7 @@ export function PosScreen({
                   : t('pos.wholesaleOn', { name: customer?.name ?? '' })}
               </p>
             ) : null}
-            <Card className="min-h-0 flex-1 overflow-auto">
+            <Card className="overflow-hidden lg:min-h-0 lg:flex-1 lg:overflow-y-auto">
               <CartTable
                 lines={lines}
                 lineTotals={totals.sale?.lineTotals ?? []}
@@ -609,9 +619,11 @@ export function PosScreen({
             </Card>
           </section>
 
-          <aside className="flex min-h-0 flex-col border-t border-border bg-surface lg:border-t-0 lg:border-l">
+          {/* On a narrow screen the panel's parts join the page, so the total and
+              the button that completes the sale can stay at its foot. */}
+          <aside className="contents border-border bg-surface lg:flex lg:min-h-0 lg:flex-col lg:border-l">
             {done ? (
-              <div className="flex flex-1 animate-fade-in flex-col justify-center gap-6 p-6">
+              <div className="flex flex-1 animate-fade-in flex-col justify-center gap-6 border-t border-border bg-surface p-6 lg:border-t-0">
                 <div className="space-y-1">
                   <CheckCircle2 className="size-8 text-success" aria-hidden />
                   <p className="text-lg font-semibold">{t('pos.done')}</p>

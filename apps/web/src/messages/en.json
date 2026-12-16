@@ -51,17 +51,16 @@
     "toggleSidebar": "Open or close the menu",
     "closeMenu": "Close the menu",
     "language": "Language",
-    "theme": "Theme",
+    "theme": "Light or dark",
     "themeLight": "Light",
     "themeDark": "Dark",
     "themeSystem": "Match device"
   },
   "dashboard": {
     "title": "Dashboard",
-    "subtitle": "Today's business at a glance",
     "emptyTitle": "Nothing to show yet",
     "emptyBody": "Once sales begin, today's sales, profit and stock will appear here.",
-    "pinMissing": "You have no approval PIN yet. Cashiers can still ask you from their counter, and you approve on your screen; set a PIN only to approve in person at a counter.",
+    "pinMissing": "You can already approve requests from your own screen. Set an approval PIN to also approve in person at a counter.",
     "setPin": "Set approval PIN",
     "waitingTitle": "{count, plural, one {# stock adjustment waits for you} other {# stock adjustments wait for you}}",
     "salesToday": "Sales today",
@@ -162,7 +161,8 @@
     "label": "Your account",
     "changePassword": "Change password",
     "allLocations": "All locations",
-    "security": "Security"
+    "security": "Security",
+    "appearance": "Appearance"
   },
   "accessDenied": {
     "title": "You do not have access to this page",
@@ -239,6 +239,7 @@
     "back": "Back",
     "search": "Search",
     "filter": "Show",
+    "clearFilter": "Clear filter",
     "all": "All",
     "previous": "Previous page",
     "next": "Next page",
@@ -298,7 +299,7 @@
     "FILE_TOO_LARGE": "The file is too large.",
     "EMPTY_FILE": "The file is empty.",
     "MEDIA_NOT_FOUND": "A chosen file no longer exists. Open the page again.",
-    "MEDIA_IN_USE": "A product uses this file, so it cannot be deleted.",
+    "MEDIA_IN_USE": "A product, a category or the business logo uses this file, so it cannot be deleted.",
     "NAME_REQUIRED": "Enter the product's name (at least 2 characters).",
     "CATEGORY_REQUIRED": "Choose a category.",
     "VARIANT_REQUIRED": "Keep at least one variant.",
@@ -428,7 +429,15 @@
     "APPROVAL_REQUEST_NOT_APPROVED": "The admin has not approved this.",
     "APPROVAL_REQUEST_EXPIRED": "The approval ran out of time. Ask again.",
     "APPROVAL_REQUEST_CLOSED": "This request was already answered, withdrawn or ran out of time.",
-    "APPROVAL_NOT_NEEDED": "Nothing here needs approval."
+    "APPROVAL_NOT_NEEDED": "Nothing here needs approval.",
+    "LOCATION_CODE_TAKEN": "Another place already has this code.",
+    "LOCATION_IN_USE": "Work has been done at this place, so it cannot be deleted. Close it instead.",
+    "LOCATION_HAS_STOCK": "This place still holds stock. Transfer it elsewhere or adjust it to zero first.",
+    "LOCATION_HAS_OPEN_SHIFT": "A shift is still open there. Close the shift first.",
+    "LOCATION_HAS_OPEN_TRANSFERS": "Transfers to or from this place are not finished yet.",
+    "LOCATION_HAS_STAFF": "Staff still work at this place. Move them to another place in Users first.",
+    "LOCATION_HAS_OPEN_WORK": "A stock count or a stock correction is still open there.",
+    "LOCATION_IS_HEAD_OFFICE": "The head office cannot be closed or deleted. It can be renamed."
   },
   "roleNames": {
     "owner": "Owner",
@@ -851,9 +860,17 @@
     "price_tiers": "Quantity prices changed",
     "audit_export": "Audit log exported",
     "settings_controls": "Correction checks changed",
+    "settings_appearance": "Look and colours changed",
     "approval_request": "Approval asked",
     "approval_approve": "Approval given",
-    "approval_decline": "Approval declined"
+    "approval_decline": "Approval declined",
+    "location_mark": "Place colour changed",
+    "settings_branding": "Changed the logo or icon",
+    "location_create": "Added a place",
+    "location_update": "Changed a place",
+    "location_close": "Closed a place",
+    "location_reopen": "Opened a place again",
+    "location_delete": "Deleted a place"
   },
   "catalogData": {
     "title": "Brands and options",
@@ -1184,6 +1201,7 @@
     "variantCount": "{count, plural, one {# variant} other {# variants}}"
   },
   "stock": {
+    "totalOf": "Total {count}",
     "title": "Inventory",
     "subtitle": "How many of each item are at each location",
     "allLocations": "All locations",
@@ -1317,16 +1335,18 @@
     "confirmBody": "{count, plural, one {# item} other {# items}}, {units} pieces in all, are added to stock now. This is recorded in the ledger for good; a mistake is corrected with an adjustment."
   },
   "settings": {
+    "cashAlertBad": "Write an amount in taka, like 50. Leave empty for no alert.",
+    "returnDaysBad": "Write whole days, like 7, up to 365. Leave empty for no limit.",
     "title": "Settings",
     "subtitle": "Your business details and the rules the software follows",
     "businessTitle": "Store details",
-    "businessHint": "Printed on barcode labels now, and on receipts and invoices later.",
+    "businessHint": "Printed on barcode labels, receipts and invoices.",
     "businessName": "Business name",
     "businessNameHint": "The name customers know you by, as it should be printed.",
     "phone": "Phone",
     "address": "Address",
-    "receiptTitle": "Receipt",
-    "receiptBody": "The last line printed on every receipt, such as how long goods can be exchanged.",
+    "receiptTitle": "Receipts, drawer and returns",
+    "receiptBody": "What the foot of every receipt says, when a drawer count is marked, and how long goods can come back.",
     "receiptFooter": "Receipt footer",
     "receiptFooterPlaceholder": "Goods can be exchanged within 7 days with this receipt.",
     "cashAlert": "Alert when a drawer is off by more than",
@@ -1336,7 +1356,84 @@
     "controlsTitle": "Checks on corrections",
     "controlsHint": "Stock corrections, voids and short deliveries are normally decided by a second person. While the owner runs the office alone, nobody else can check the owner's own.",
     "ownerSelfApproval": "The owner may approve their own corrections",
-    "ownerSelfApprovalHint": "Each one is marked \"self-approved\" in the audit log. Switch this off once a second manager joins, so someone else must decide again."
+    "ownerSelfApprovalHint": "Each one is marked \"self-approved\" in the audit log. Switch this off once a second manager joins, so someone else must decide again.",
+    "appearanceTitle": "Look and colours",
+    "appearanceHint": "The theme everyone starts with. Each person can choose their own on their Appearance page, unless you lock it.",
+    "appearance": {
+      "defaultTheme": "Theme for everyone",
+      "defaultMode": "Light or dark to start with",
+      "defaultModeHint": "Each person can change this for themselves, even when the theme is locked.",
+      "lock": "Same theme for everyone",
+      "lockHint": "People can't choose their own colour theme. Light or dark and text size stay theirs.",
+      "festival": "Festival theme",
+      "festivalHint": "Everyone sees this theme until the end of the day you choose, then it switches off by itself. Good for Eid, Pohela Boishakh or a sale week.",
+      "festivalTheme": "Theme",
+      "festivalUntil": "Last day",
+      "festivalPast": "The festival's last day has already passed. Choose today or a later day.",
+      "brandColour": "Business colour",
+      "brandColourPick": "Pick the business colour",
+      "brandColourRemove": "Remove",
+      "brandColourHint": "Your shop sign or logo colour, like #1f7a4d. It makes the Custom theme: the top bar takes this colour, and buttons and links are set to stay easy to read. A colour close to red is turned a little so a button never looks like Delete.",
+      "colourUnreadable": "That is not a colour. Use six letters or digits after #, like #1f7a4d.",
+      "customNeedsColour": "The Custom theme is chosen, but there is no business colour. Add one, or choose another theme."
+    },
+    "marks": {
+      "none": "None",
+      "colors": {
+        "blue": "Blue",
+        "teal": "Teal",
+        "green": "Green",
+        "amber": "Amber",
+        "orange": "Orange",
+        "pink": "Pink",
+        "violet": "Violet",
+        "slate": "Grey"
+      }
+    },
+    "brandingTitle": "Logo and icon",
+    "brandingHint": "Shown in the top bar, on the sign-in page, on receipts and invoices, and in the browser tab.",
+    "branding": {
+      "logo": "Logo",
+      "logoHint": "A PNG with a clear background looks best. Wide or square.",
+      "icon": "Icon",
+      "iconHint": "A square picture, at least 192 × 192 pixels. Shown in the browser tab and on a phone’s home screen. Without one, the logo is used.",
+      "add": "Add picture",
+      "change": "Change",
+      "remove": "Remove"
+    },
+    "places": {
+      "add": "Add a place",
+      "addTitle": "Add a store, warehouse or factory",
+      "editTitle": "Change place",
+      "edit": "Change",
+      "close": "Close",
+      "reopen": "Open again",
+      "delete": "Delete",
+      "closed": "Closed",
+      "closeTitle": "Close {place}?",
+      "closeBody": "No new sales, stock work or transfers can happen there. Its history stays in every report, and you can open it again later. Move its stock and staff elsewhere first.",
+      "reopenTitle": "Open {place} again?",
+      "reopenBody": "Work can happen there again: sales, stock and transfers.",
+      "deleteTitle": "Delete {place}?",
+      "deleteBody": "Nothing has happened at this place yet, so it can be removed completely. This cannot be undone.",
+      "name": "Name",
+      "code": "Code",
+      "codeHint": "Goes into document numbers, like S4 or WH2. It cannot be changed later.",
+      "type": "Kind",
+      "colour": "Colour",
+      "phone": "Phone on receipts",
+      "address": "Address on receipts",
+      "contactHint": "Leave empty to print the business’s own.",
+      "fixed": "Code {code} · {type}. The code and kind cannot be changed.",
+      "types": {
+        "STORE": "Store",
+        "WAREHOUSE": "Warehouse",
+        "FACTORY": "Factory",
+        "HEAD_OFFICE": "Head office"
+      }
+    },
+    "placesTitle": "Stores and places",
+    "placesHint": "Add a new store, warehouse or factory, change a name, colour or the contacts printed on its receipts, or close one. A place that has been used is closed, never deleted, so its history stays."
   },
   "counts": {
     "title": "Stock counts",
@@ -1891,7 +1988,7 @@
     "item": "Item",
     "price": "Price",
     "quantity": "Qty",
-    "lineDiscount": "Discount (৳, whole line)",
+    "lineDiscount": "Line discount",
     "lineTotal": "Total",
     "less": "One less",
     "more": "One more",
@@ -1908,6 +2005,7 @@
     "total": "Total",
     "billDiscount": "Discount on the bill",
     "roundTo": "Round to {step}",
+    "roundDown": "Round down to",
     "limitHint": "You may take off up to {percent}% or {amount} on one sale.",
     "limitPercentOnly": "You may take off up to {percent}% on one sale.",
     "limitAmountOnly": "You may take off up to {amount} on one sale.",
@@ -2057,8 +2155,13 @@
     "receivedBy": "Received by"
   },
   "salesList": {
+    "onlyCustomer": "Only sales to {name}",
+    "onlyOneCustomer": "Only one customer’s sales",
+    "showAll": "Show all sales",
+    "noMatchTitle": "No sales match",
+    "noMatchBody": "Try other dates, another location or another number.",
     "title": "Sales",
-    "subtitle": "Every sale at your stores",
+    "subtitle": "Every sale made at a counter",
     "sale": "Sale",
     "store": "Store",
     "cashier": "Cashier",
@@ -2712,5 +2815,75 @@
     "approving": "Approving…",
     "decline": "Decline",
     "declining": "Declining…"
+  },
+  "appearance": {
+    "title": "Appearance",
+    "subtitle": "How the app looks for you. Only you see these choices.",
+    "themeTitle": "Colour theme",
+    "themeHint": "Changes the top bar, menu, buttons and links. Colours that carry a meaning, like red for a problem, stay the same.",
+    "businessDefault": "Business default",
+    "businessDefaultNote": "{theme}, chosen by the owner",
+    "lockedNote": "The owner has chosen one look for everyone: {theme}. Light or dark and text size are still yours to choose.",
+    "festivalNote": "{theme} is on for everyone until {date}. If you choose your own theme, you see that instead.",
+    "modeTitle": "Light or dark",
+    "modeHint": "Match device follows your computer or phone, for example light by day and dark at night.",
+    "sizeTitle": "Text size",
+    "sizeHint": "Makes everything bigger or smaller together: text, buttons and tables.",
+    "sizeReset": "Back to 100%",
+    "sizeSample": "Kids Cartoon Backpack, Red / Small: ৳1,250",
+    "smaller": "Smaller",
+    "larger": "Larger",
+    "unsaved": "Appearance not saved",
+    "modes": {
+      "light": "Light",
+      "dark": "Dark",
+      "system": "Match device"
+    },
+    "themes": {
+      "classic": {
+        "name": "Classic",
+        "note": "Calm grey, as it is today"
+      },
+      "ocean": {
+        "name": "Ocean",
+        "note": "Blue: calm and trustworthy"
+      },
+      "forest": {
+        "name": "Forest",
+        "note": "Green: easy on the eyes all day"
+      },
+      "sunrise": {
+        "name": "Sunrise",
+        "note": "Warm amber: lively"
+      },
+      "rose": {
+        "name": "Rose",
+        "note": "Pink: warm and friendly"
+      },
+      "royal": {
+        "name": "Royal",
+        "note": "Violet: rich and premium"
+      },
+      "leather": {
+        "name": "Leather",
+        "note": "Brown, like a leather bag"
+      },
+      "minimal": {
+        "name": "Minimal",
+        "note": "Black and white only"
+      },
+      "mint": {
+        "name": "Mint",
+        "note": "Teal: fresh and clean"
+      },
+      "festival": {
+        "name": "Festival",
+        "note": "Many colours, for celebrations"
+      },
+      "custom": {
+        "name": "Custom",
+        "note": "The business's own colour"
+      }
+    }
   }
 }

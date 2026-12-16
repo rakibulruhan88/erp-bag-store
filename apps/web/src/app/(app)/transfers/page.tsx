@@ -14,6 +14,7 @@ import { serverApi } from '@/lib/api';
 import { cn } from '@/lib/cn';
 import { formatNumber } from '@/lib/format';
 import { requireUser } from '@/lib/session';
+import { LocationDot } from '@/components/location-dot';
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('transfers');
@@ -142,8 +143,10 @@ export default async function TransfersPage({
                   </Td>
                   <Td className="whitespace-nowrap">
                     <span className="inline-flex items-center gap-1.5">
+                      <LocationDot locationId={row.from.id} />
                       {row.from.name}
                       <ArrowRight className="size-3.5 text-muted-foreground" aria-hidden />
+                      <LocationDot locationId={row.to.id} />
                       {row.to.name}
                     </span>
                   </Td>

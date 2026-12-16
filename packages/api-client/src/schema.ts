@@ -119,7 +119,7 @@ export interface paths {
         delete?: never;
         options?: never;
         head?: never;
-        /** Change your own language */
+        /** Change your own language, theme, light or dark, and text size */
         patch: operations["updatePreferences"];
         trace?: never;
     };
@@ -1160,10 +1160,28 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** The business's name and contacts */
+        /** The business's name and contacts, or as printed at one place */
         get: operations["getBusinessProfile"];
         /** Change the business's details */
         put: operations["setBusinessProfile"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/settings/branding": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The business's logo and icon */
+        get: operations["getBranding"];
+        /** Change the business's logo and icon */
+        put: operations["setBranding"];
         post?: never;
         delete?: never;
         options?: never;
@@ -1182,6 +1200,24 @@ export interface paths {
         get: operations["getSalesSettings"];
         /** Change the rules for selling */
         put: operations["setSalesSettings"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/settings/appearance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The business's colour theme, light or dark, lock and festival theme */
+        get: operations["getAppearanceSettings"];
+        /** Change the business's look */
+        put: operations["setAppearanceSettings"];
         post?: never;
         delete?: never;
         options?: never;
@@ -1217,7 +1253,111 @@ export interface paths {
         /** The places the business operates from */
         get: operations["listLocations"];
         put?: never;
+        /** Add a store, warehouse or factory */
+        post: operations["createLocation"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/locations/marks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Each place's colour dot */
+        get: operations["listLocationMarks"];
+        put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/locations/{id}/mark": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Change a place's colour dot */
+        put: operations["setLocationMark"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/locations/manage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Every place, closed ones too, for the settings page */
+        get: operations["listManagedLocations"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/locations/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete a place nothing has happened at */
+        delete: operations["deleteLocation"];
+        options?: never;
+        head?: never;
+        /** Change a place's name, colour or contacts */
+        patch: operations["updateLocation"];
+        trace?: never;
+    };
+    "/api/v1/locations/{id}/close": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Stop all new work at a place */
+        post: operations["closeLocation"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/locations/{id}/reopen": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Open a closed place again */
+        post: operations["reopenLocation"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1288,6 +1428,57 @@ export interface paths {
         post?: never;
         /** Delete a file no product shows */
         delete: operations["deleteMedia"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/branding": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The business's name and pictures */
+        get: operations["getPublicBranding"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/branding/logo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The business's logo */
+        get: operations["getBrandLogo"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/branding/icon": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The business's square icon */
+        get: operations["getBrandIcon"];
+        put?: never;
+        post?: never;
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -3045,6 +3236,13 @@ export interface operations {
                             fullName: string;
                             /** @enum {string} */
                             locale: "bn" | "en";
+                            appearance: {
+                                /** @enum {string|null} */
+                                theme: "classic" | "ocean" | "forest" | "sunrise" | "rose" | "royal" | "leather" | "minimal" | "mint" | "festival" | "custom" | null;
+                                /** @enum {string|null} */
+                                colorMode: "light" | "dark" | "system" | null;
+                                fontScale: number | null;
+                            };
                             mustChangePassword: boolean;
                             mfa: {
                                 required: boolean;
@@ -3109,6 +3307,13 @@ export interface operations {
                         fullName: string;
                         /** @enum {string} */
                         locale: "bn" | "en";
+                        appearance: {
+                            /** @enum {string|null} */
+                            theme: "classic" | "ocean" | "forest" | "sunrise" | "rose" | "royal" | "leather" | "minimal" | "mint" | "festival" | "custom" | null;
+                            /** @enum {string|null} */
+                            colorMode: "light" | "dark" | "system" | null;
+                            fontScale: number | null;
+                        };
                         mustChangePassword: boolean;
                         mfa: {
                             required: boolean;
@@ -3167,7 +3372,12 @@ export interface operations {
             content: {
                 "application/json": {
                     /** @enum {string} */
-                    locale: "bn" | "en";
+                    locale?: "bn" | "en";
+                    /** @enum {string|null} */
+                    theme?: "classic" | "ocean" | "forest" | "sunrise" | "rose" | "royal" | "leather" | "minimal" | "mint" | "festival" | "custom" | null;
+                    /** @enum {string|null} */
+                    colorMode?: "light" | "dark" | "system" | null;
+                    fontScale?: number | null;
                 };
             };
         };
@@ -3183,6 +3393,13 @@ export interface operations {
                         fullName: string;
                         /** @enum {string} */
                         locale: "bn" | "en";
+                        appearance: {
+                            /** @enum {string|null} */
+                            theme: "classic" | "ocean" | "forest" | "sunrise" | "rose" | "royal" | "leather" | "minimal" | "mint" | "festival" | "custom" | null;
+                            /** @enum {string|null} */
+                            colorMode: "light" | "dark" | "system" | null;
+                            fontScale: number | null;
+                        };
                         mustChangePassword: boolean;
                         mfa: {
                             required: boolean;
@@ -3330,6 +3547,13 @@ export interface operations {
                             fullName: string;
                             /** @enum {string} */
                             locale: "bn" | "en";
+                            appearance: {
+                                /** @enum {string|null} */
+                                theme: "classic" | "ocean" | "forest" | "sunrise" | "rose" | "royal" | "leather" | "minimal" | "mint" | "festival" | "custom" | null;
+                                /** @enum {string|null} */
+                                colorMode: "light" | "dark" | "system" | null;
+                                fontScale: number | null;
+                            };
                             mustChangePassword: boolean;
                             mfa: {
                                 required: boolean;
@@ -6739,7 +6963,9 @@ export interface operations {
     };
     getBusinessProfile: {
         parameters: {
-            query?: never;
+            query?: {
+                locationId?: string;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -6786,6 +7012,111 @@ export interface operations {
                         name: string;
                         phone: string;
                         address: string;
+                    };
+                };
+            };
+        };
+    };
+    getBranding: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        logo: {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            kind: "IMAGE" | "VIDEO";
+                            mimeType: string;
+                            name: string;
+                            sizeBytes: number;
+                            width: number | null;
+                            height: number | null;
+                            hasThumbnail: boolean;
+                            /** Format: date-time */
+                            createdAt: string;
+                        } | null;
+                        icon: {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            kind: "IMAGE" | "VIDEO";
+                            mimeType: string;
+                            name: string;
+                            sizeBytes: number;
+                            width: number | null;
+                            height: number | null;
+                            hasThumbnail: boolean;
+                            /** Format: date-time */
+                            createdAt: string;
+                        } | null;
+                    };
+                };
+            };
+        };
+    };
+    setBranding: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** Format: uuid */
+                    logoId: string | null;
+                    /** Format: uuid */
+                    iconId: string | null;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        logo: {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            kind: "IMAGE" | "VIDEO";
+                            mimeType: string;
+                            name: string;
+                            sizeBytes: number;
+                            width: number | null;
+                            height: number | null;
+                            hasThumbnail: boolean;
+                            /** Format: date-time */
+                            createdAt: string;
+                        } | null;
+                        icon: {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            kind: "IMAGE" | "VIDEO";
+                            mimeType: string;
+                            name: string;
+                            sizeBytes: number;
+                            width: number | null;
+                            height: number | null;
+                            hasThumbnail: boolean;
+                            /** Format: date-time */
+                            createdAt: string;
+                        } | null;
                     };
                 };
             };
@@ -6846,6 +7177,87 @@ export interface operations {
                         cashAlert: string | null;
                         /** @default 7 */
                         returnDays: number | null;
+                    };
+                };
+            };
+        };
+    };
+    getAppearanceSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {string} */
+                        defaultTheme: "classic" | "ocean" | "forest" | "sunrise" | "rose" | "royal" | "leather" | "minimal" | "mint" | "festival" | "custom";
+                        /** @enum {string} */
+                        defaultMode: "light" | "dark" | "system";
+                        lockTheme: boolean;
+                        festival: {
+                            /** @enum {string} */
+                            theme: "classic" | "ocean" | "forest" | "sunrise" | "rose" | "royal" | "leather" | "minimal" | "mint" | "festival" | "custom";
+                            /** Format: date */
+                            until: string;
+                        } | null;
+                        brandColor: string | null;
+                    };
+                };
+            };
+        };
+    };
+    setAppearanceSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @enum {string} */
+                    defaultTheme: "classic" | "ocean" | "forest" | "sunrise" | "rose" | "royal" | "leather" | "minimal" | "mint" | "festival" | "custom";
+                    /** @enum {string} */
+                    defaultMode: "light" | "dark" | "system";
+                    lockTheme: boolean;
+                    festival: {
+                        /** @enum {string} */
+                        theme: "classic" | "ocean" | "forest" | "sunrise" | "rose" | "royal" | "leather" | "minimal" | "mint" | "festival" | "custom";
+                        /** Format: date */
+                        until: string;
+                    } | null;
+                    brandColor: string | null;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {string} */
+                        defaultTheme: "classic" | "ocean" | "forest" | "sunrise" | "rose" | "royal" | "leather" | "minimal" | "mint" | "festival" | "custom";
+                        /** @enum {string} */
+                        defaultMode: "light" | "dark" | "system";
+                        lockTheme: boolean;
+                        festival: {
+                            /** @enum {string} */
+                            theme: "classic" | "ocean" | "forest" | "sunrise" | "rose" | "royal" | "leather" | "minimal" | "mint" | "festival" | "custom";
+                            /** Format: date */
+                            until: string;
+                        } | null;
+                        brandColor: string | null;
                     };
                 };
             };
@@ -6921,7 +7333,281 @@ export interface operations {
                             name: string;
                             /** @enum {string} */
                             type: "HEAD_OFFICE" | "WAREHOUSE" | "FACTORY" | "STORE";
+                            /** @enum {string|null} */
+                            mark: "blue" | "teal" | "green" | "amber" | "orange" | "pink" | "violet" | "slate" | null;
                         }[];
+                    };
+                };
+            };
+        };
+    };
+    createLocation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    code: string;
+                    name: string;
+                    /** @enum {string} */
+                    type: "STORE" | "WAREHOUSE" | "FACTORY";
+                    /** @enum {string|null} */
+                    mark: "blue" | "teal" | "green" | "amber" | "orange" | "pink" | "violet" | "slate" | null;
+                    phone: string;
+                    address: string;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        code: string;
+                        name: string;
+                        /** @enum {string} */
+                        type: "HEAD_OFFICE" | "WAREHOUSE" | "FACTORY" | "STORE";
+                        /** @enum {string|null} */
+                        mark: "blue" | "teal" | "green" | "amber" | "orange" | "pink" | "violet" | "slate" | null;
+                        isActive: boolean;
+                        phone: string;
+                        address: string;
+                        used: boolean;
+                    };
+                };
+            };
+        };
+    };
+    listLocationMarks: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        marks: {
+                            locationId: string;
+                            /** @enum {string} */
+                            mark: "blue" | "teal" | "green" | "amber" | "orange" | "pink" | "violet" | "slate";
+                        }[];
+                    };
+                };
+            };
+        };
+    };
+    setLocationMark: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @enum {string|null} */
+                    mark: "blue" | "teal" | "green" | "amber" | "orange" | "pink" | "violet" | "slate" | null;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        code: string;
+                        name: string;
+                        /** @enum {string} */
+                        type: "HEAD_OFFICE" | "WAREHOUSE" | "FACTORY" | "STORE";
+                        /** @enum {string|null} */
+                        mark: "blue" | "teal" | "green" | "amber" | "orange" | "pink" | "violet" | "slate" | null;
+                    };
+                };
+            };
+        };
+    };
+    listManagedLocations: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        locations: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            name: string;
+                            /** @enum {string} */
+                            type: "HEAD_OFFICE" | "WAREHOUSE" | "FACTORY" | "STORE";
+                            /** @enum {string|null} */
+                            mark: "blue" | "teal" | "green" | "amber" | "orange" | "pink" | "violet" | "slate" | null;
+                            isActive: boolean;
+                            phone: string;
+                            address: string;
+                            used: boolean;
+                        }[];
+                    };
+                };
+            };
+        };
+    };
+    deleteLocation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    updateLocation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    name: string;
+                    /** @enum {string|null} */
+                    mark: "blue" | "teal" | "green" | "amber" | "orange" | "pink" | "violet" | "slate" | null;
+                    phone: string;
+                    address: string;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        code: string;
+                        name: string;
+                        /** @enum {string} */
+                        type: "HEAD_OFFICE" | "WAREHOUSE" | "FACTORY" | "STORE";
+                        /** @enum {string|null} */
+                        mark: "blue" | "teal" | "green" | "amber" | "orange" | "pink" | "violet" | "slate" | null;
+                        isActive: boolean;
+                        phone: string;
+                        address: string;
+                        used: boolean;
+                    };
+                };
+            };
+        };
+    };
+    closeLocation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        code: string;
+                        name: string;
+                        /** @enum {string} */
+                        type: "HEAD_OFFICE" | "WAREHOUSE" | "FACTORY" | "STORE";
+                        /** @enum {string|null} */
+                        mark: "blue" | "teal" | "green" | "amber" | "orange" | "pink" | "violet" | "slate" | null;
+                        isActive: boolean;
+                        phone: string;
+                        address: string;
+                        used: boolean;
+                    };
+                };
+            };
+        };
+    };
+    reopenLocation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        code: string;
+                        name: string;
+                        /** @enum {string} */
+                        type: "HEAD_OFFICE" | "WAREHOUSE" | "FACTORY" | "STORE";
+                        /** @enum {string|null} */
+                        mark: "blue" | "teal" | "green" | "amber" | "orange" | "pink" | "violet" | "slate" | null;
+                        isActive: boolean;
+                        phone: string;
+                        address: string;
+                        used: boolean;
                     };
                 };
             };
@@ -7065,6 +7751,67 @@ export interface operations {
         requestBody?: never;
         responses: {
             204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    getPublicBranding: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        name: string;
+                        /** Format: uuid */
+                        logoId: string | null;
+                        /** Format: uuid */
+                        iconId: string | null;
+                    };
+                };
+            };
+        };
+    };
+    getBrandLogo: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The picture; 404 when no logo is chosen. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    getBrandIcon: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The picture; 404 when no icon is chosen. */
+            200: {
                 headers: {
                     [name: string]: unknown;
                 };

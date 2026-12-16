@@ -1,9 +1,12 @@
 'use client';
 
 import { Monitor, Moon, Sun } from 'lucide-react';
+import type { ColorMode } from '@bag-erp/shared';
+import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useTheme } from 'next-themes';
 import { Button } from '@/components/ui/button';
+import { browserApi } from '@/lib/browser-api';
 import {
   DropdownMenu,
   DropdownMenuChoice,
@@ -18,9 +21,36 @@ const THEMES = [
   { value: 'system', labelKey: 'themeSystem', icon: Monitor },
 ] as const;
 
-export function ThemeMenu({ tone = 'ghost' }: { tone?: 'ghost' | 'topbar' }) {
+/**
+ * Light, dark or Auto. Signed in (`saveToAccount`), the choice is also kept
+ * on the account, so it follows the person to any computer; on the sign-in
+ * page it is only remembered by this browser.
+ */
+export function ThemeMenu({
+  tone = 'ghost',
+  saveToAccount = false,
+}: {
+  tone?: 'ghost' | 'topbar';
+  saveToAccount?: boolean;
+}) {
   const t = useTranslations('shell');
+  const router = useRouter();
   const { theme, setTheme } = useTheme();
+
+  async function choose(colorMode: ColorMode) {
+    // Change the page at once; saving follows.
+    setTheme(colorMode);
+    if (!saveToAccount) {
+      return;
+    }
+    const { error } = await browserApi.PATCH('/api/v1/auth/preferences', {
+      body: { colorMode },
+    });
+    // Refreshing re-reads the account, which also updates the remembered look.
+    if (!error) {
+      router.refresh();
+    }
+  }
 
   return (
     <DropdownMenu>
@@ -38,7 +68,7 @@ export function ThemeMenu({ tone = 'ghost' }: { tone?: 'ghost' | 'topbar' }) {
           <DropdownMenuChoice
             key={value}
             selected={theme === value}
-            onSelect={() => setTheme(value)}
+            onSelect={() => void choose(value)}
           >
             <span className="flex items-center gap-2">
               <Icon className="size-4 text-muted-foreground" aria-hidden />

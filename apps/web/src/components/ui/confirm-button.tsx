@@ -19,6 +19,7 @@ export function ConfirmButton({
   confirmLabel,
   danger = false,
   variant = 'secondary',
+  size,
   className,
   onConfirm,
 }: {
@@ -28,6 +29,7 @@ export function ConfirmButton({
   confirmLabel?: string;
   danger?: boolean;
   variant?: VariantProps<typeof buttonVariants>['variant'];
+  size?: VariantProps<typeof buttonVariants>['size'];
   /** For the button that opens the dialog. */
   className?: string;
   onConfirm: () => Promise<string | void>;
@@ -58,7 +60,7 @@ export function ConfirmButton({
       }}
     >
       <AlertDialog.Trigger asChild>
-        <Button variant={variant} className={className}>
+        <Button variant={variant} size={size} className={className}>
           {label}
         </Button>
       </AlertDialog.Trigger>

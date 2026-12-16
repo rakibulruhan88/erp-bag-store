@@ -15,6 +15,7 @@ import { rejection } from '../../common/errors/reject.js';
 import { Prisma } from '../../generated/prisma/client.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
 import { AuditService } from '../audit/audit.service.js';
+import { SettingsService } from '../settings/settings.service.js';
 import { SIGNATURE_BYTES, sniffMediaType } from './file-signature.js';
 import { MediaStorage, type MediaFolder } from './media-storage.js';
 import { MEDIA_SELECT, presentMedia } from './media.presenter.js';
@@ -47,6 +48,7 @@ export class MediaService {
     private readonly prisma: PrismaService,
     private readonly audit: AuditService,
     private readonly storage: MediaStorage,
+    private readonly settings: SettingsService,
   ) {}
 
   async list(query: MediaListQuery): Promise<MediaPage> {
@@ -181,6 +183,14 @@ export class MediaService {
     }
     if (row._count.products + row._count.categories > 0) {
       throw inUse();
+    }
+    const { logoId, iconId } = await this.settings.branding();
+    if (id === logoId || id === iconId) {
+      throw rejection(
+        HttpStatus.CONFLICT,
+        'MEDIA_IN_USE',
+        "The business's logo or icon is this file",
+      );
     }
 
     try {

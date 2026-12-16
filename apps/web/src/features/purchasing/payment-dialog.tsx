@@ -1,6 +1,6 @@
 'use client';
 
-import { PAYMENT_METHODS, cleanAmount } from '@bag-erp/shared';
+import { PAYMENT_METHODS, cleanAmount, shopToday } from '@bag-erp/shared';
 import { Banknote } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
@@ -14,7 +14,8 @@ import { Textarea } from '@/components/ui/textarea';
 import { browserApi } from '@/lib/browser-api';
 import { explain } from './explain';
 
-const today = () => new Date().toISOString().slice(0, 10);
+/** Today in the shop's calendar, not UTC: after midnight in Dhaka, UTC is still yesterday. */
+const today = () => shopToday();
 
 /** Records money paid to a supplier. */
 export function PaymentButton({ supplierId, owed }: { supplierId: string; owed: string | null }) {

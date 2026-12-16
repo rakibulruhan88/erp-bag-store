@@ -1,7 +1,9 @@
 import { getTranslations } from 'next-intl/server';
+import { BrandMark } from '@/components/brand';
 import { LanguageMenu } from '@/components/shell/language-menu';
 import { ThemeMenu } from '@/components/shell/theme-menu';
 import { Card } from '@/components/ui/card';
+import { getBranding } from '@/lib/branding';
 
 /**
  * The frame of the screens outside the app shell: sign-in and its follow-ups.
@@ -9,7 +11,7 @@ import { Card } from '@/components/ui/card';
  * Shopify admin's sign-in.
  */
 export default async function AuthLayout({ children }: { children: React.ReactNode }) {
-  const t = await getTranslations('app');
+  const [t, branding] = await Promise.all([getTranslations('app'), getBranding()]);
 
   return (
     <div className="flex min-h-dvh flex-col">
@@ -21,14 +23,11 @@ export default async function AuthLayout({ children }: { children: React.ReactNo
         <div className="w-full max-w-md animate-enter">
           <Card className="p-6 sm:p-8">
             <div className="mb-8 flex items-center gap-2.5">
-              <span
-                aria-hidden
-                className="flex size-8 items-center justify-center rounded-md bg-accent text-xs font-bold text-accent-foreground"
-              >
-                BS
-              </span>
-              <span className="leading-tight">
-                <span className="block text-sm font-semibold">{t('name')}</span>
+              <BrandMark className="size-8" />
+              <span className="min-w-0 leading-tight">
+                <span className="block truncate text-sm font-semibold">
+                  {branding.name || t('name')}
+                </span>
                 <span className="block text-xs text-muted-foreground">{t('tagline')}</span>
               </span>
             </div>

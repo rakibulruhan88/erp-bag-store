@@ -84,7 +84,10 @@ export class AuthController {
   @AuthenticatedOnly()
   @AllowPasswordChangePending()
   @Patch('preferences')
-  @ApiOperation({ operationId: 'updatePreferences', summary: 'Change your own language' })
+  @ApiOperation({
+    operationId: 'updatePreferences',
+    summary: 'Change your own language, theme, light or dark, and text size',
+  })
   @ApiOkResponse({ schema: responseSchema(authUserSchema) })
   updatePreferences(
     @CurrentUser() user: AuthUser,

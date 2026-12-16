@@ -51,19 +51,18 @@
     "toggleSidebar": "মেনু খুলুন বা বন্ধ করুন",
     "closeMenu": "মেনু বন্ধ করুন",
     "language": "ভাষা",
-    "theme": "থিম",
+    "theme": "লাইট না ডার্ক",
     "themeLight": "লাইট",
     "themeDark": "ডার্ক",
     "themeSystem": "ডিভাইস অনুযায়ী"
   },
   "dashboard": {
     "title": "ড্যাশবোর্ড",
-    "subtitle": "আজকের ব্যবসার সারসংক্ষেপ",
     "emptyTitle": "এখনো কোনো হিসাব নেই",
     "emptyBody": "বিক্রি শুরু হলে আজকের বিক্রি, লাভ আর stock-এর হিসাব এখানে দেখা যাবে।",
-    "pinMissing": "আপনার এখনো approval PIN নেই। তবু cashier counter থেকে আপনাকে জিজ্ঞেস করতে পারেন, আর আপনি নিজের screen থেকে অনুমোদন দেবেন। শুধু counter-এ গিয়ে নিজে অনুমোদন দিতে চাইলে PIN বসান।",
+    "pinMissing": "নিজের screen থেকে আপনি এখনই অনুমোদন দিতে পারেন। Counter-এ দাঁড়িয়েও দিতে চাইলে একটা approval PIN বসান।",
     "setPin": "Approval PIN বসান",
-    "waitingTitle": "{count}টা stock adjustment আপনার অনুমোদনের অপেক্ষায়",
+    "waitingTitle": "{count, number}টা stock adjustment আপনার অনুমোদনের অপেক্ষায়",
     "salesToday": "আজকের বিক্রি",
     "vsYesterday": "গতকালের তুলনায়",
     "profitToday": "আজকের লাভ",
@@ -162,7 +161,8 @@
     "label": "আপনার account",
     "changePassword": "Password বদলান",
     "allLocations": "সব জায়গা",
-    "security": "নিরাপত্তা"
+    "security": "নিরাপত্তা",
+    "appearance": "চেহারা"
   },
   "accessDenied": {
     "title": "এই পাতা দেখার অনুমতি নেই",
@@ -239,6 +239,7 @@
     "back": "ফিরে যান",
     "search": "খুঁজুন",
     "filter": "দেখান",
+    "clearFilter": "Filter মুছুন",
     "all": "সব",
     "previous": "আগের পাতা",
     "next": "পরের পাতা",
@@ -298,7 +299,7 @@
     "FILE_TOO_LARGE": "File-টা অনেক বড়।",
     "EMPTY_FILE": "File-টা খালি।",
     "MEDIA_NOT_FOUND": "বাছাই করা একটা file আর নেই। পাতাটা আবার খুলে দেখুন।",
-    "MEDIA_IN_USE": "এই file একটা product-এ ব্যবহার হচ্ছে, তাই মোছা যাবে না।",
+    "MEDIA_IN_USE": "কোনো product, category বা ব্যবসার logo এই file ব্যবহার করে, তাই মোছা যাবে না।",
     "NAME_REQUIRED": "Product-এর নাম লিখুন (অন্তত ২ অক্ষর)।",
     "CATEGORY_REQUIRED": "একটা category বাছাই করুন।",
     "VARIANT_REQUIRED": "অন্তত একটা variant রাখতে হবে।",
@@ -428,7 +429,15 @@
     "APPROVAL_REQUEST_NOT_APPROVED": "Admin এটা অনুমোদন দেননি।",
     "APPROVAL_REQUEST_EXPIRED": "অনুমোদনের সময় শেষ। আবার জিজ্ঞেস করুন।",
     "APPROVAL_REQUEST_CLOSED": "এই অনুরোধের উত্তর আগেই হয়েছে, ফেরত নেওয়া হয়েছে, বা সময় শেষ।",
-    "APPROVAL_NOT_NEEDED": "এখানে অনুমোদনের দরকার নেই।"
+    "APPROVAL_NOT_NEEDED": "এখানে অনুমোদনের দরকার নেই।",
+    "LOCATION_CODE_TAKEN": "এই code আরেকটা জায়গার আছে।",
+    "LOCATION_IN_USE": "এই জায়গায় কাজ হয়েছে, তাই মোছা যাবে না। বন্ধ করে দিন।",
+    "LOCATION_HAS_STOCK": "এখানে এখনো stock আছে। আগে অন্য জায়গায় transfer করুন বা শূন্য করুন।",
+    "LOCATION_HAS_OPEN_SHIFT": "এখানে একটা shift এখনো খোলা। আগে shift বন্ধ করুন।",
+    "LOCATION_HAS_OPEN_TRANSFERS": "এই জায়গার transfer এখনো শেষ হয়নি।",
+    "LOCATION_HAS_STAFF": "এখানে এখনো staff কাজ করেন। আগে Users থেকে তাঁদের অন্য জায়গায় সরান।",
+    "LOCATION_HAS_OPEN_WORK": "এখানে stock গোনা বা stock সংশোধন এখনো খোলা আছে।",
+    "LOCATION_IS_HEAD_OFFICE": "Head office বন্ধ বা মোছা যায় না, শুধু নাম বদলানো যায়।"
   },
   "roleNames": {
     "owner": "Owner",
@@ -851,9 +860,17 @@
     "price_tiers": "পরিমাণের দাম বদল",
     "audit_export": "Audit log নামানো",
     "settings_controls": "সংশোধনের যাচাইয়ের নিয়ম বদলেছে",
+    "settings_appearance": "চেহারা আর রং বদলেছে",
     "approval_request": "অনুমোদন চাওয়া হয়েছে",
     "approval_approve": "অনুমোদন দেওয়া হয়েছে",
-    "approval_decline": "অনুমোদন দেওয়া হয়নি"
+    "approval_decline": "অনুমোদন দেওয়া হয়নি",
+    "location_mark": "জায়গার রং বদলেছে",
+    "settings_branding": "Logo বা icon বদলেছেন",
+    "location_create": "জায়গা যোগ করেছেন",
+    "location_update": "জায়গা বদলেছেন",
+    "location_close": "জায়গা বন্ধ করেছেন",
+    "location_reopen": "জায়গা আবার খুলেছেন",
+    "location_delete": "জায়গা মুছেছেন"
   },
   "catalogData": {
     "title": "Brand ও option",
@@ -1184,6 +1201,7 @@
     "variantCount": "{count} টা variant"
   },
   "stock": {
+    "totalOf": "মোট {count}",
     "title": "Inventory",
     "subtitle": "কোন জায়গায় কোন item কয়টা আছে",
     "allLocations": "সব জায়গা",
@@ -1229,9 +1247,9 @@
       "SALE_VOID": "বিক্রি void"
     },
     "toggleProduct": "{name}: variant দেখান বা লুকান",
-    "variantCount": "{count}টা variant",
+    "variantCount": "{count, number}টা variant",
     "openProduct": "{name} খুলুন",
-    "variantsNeedStock": "{count}টায় মাল কম"
+    "variantsNeedStock": "{count, number}টায় মাল কম"
   },
   "stockHistory": {
     "title": "Stock-এর ইতিহাস",
@@ -1317,16 +1335,18 @@
     "confirmBody": "{count} টা item, মোট {units} পিস এখনই stock-এ যোগ হবে। এটা খাতায় স্থায়ীভাবে লেখা থাকবে; ভুল হলে adjustment দিয়ে ঠিক করতে হবে।"
   },
   "settings": {
+    "cashAlertBad": "টাকার অঙ্ক লিখুন, যেমন ৫০। সতর্কতা না চাইলে ফাঁকা রাখুন।",
+    "returnDaysBad": "পুরো দিনের সংখ্যা লিখুন, যেমন ৭; সবচেয়ে বেশি ৩৬৫। সীমা না চাইলে ফাঁকা রাখুন।",
     "title": "Settings",
     "subtitle": "ব্যবসার তথ্য আর software যে নিয়মে চলে",
     "businessTitle": "দোকানের তথ্য",
-    "businessHint": "এখন barcode label-এ ছাপা হয়, পরে receipt আর invoice-এও হবে।",
+    "businessHint": "Barcode label, receipt আর invoice-এ ছাপা হয়।",
     "businessName": "ব্যবসার নাম",
     "businessNameHint": "Customer যে নামে চেনেন, ঠিক যেভাবে ছাপা হবে।",
     "phone": "Phone",
     "address": "ঠিকানা",
-    "receiptTitle": "Receipt",
-    "receiptBody": "প্রতিটা receipt-এর শেষে যে লাইন ছাপা হয়, যেমন কত দিনের মধ্যে বদলানো যাবে।",
+    "receiptTitle": "Receipt, drawer আর ফেরত",
+    "receiptBody": "Receipt-এর শেষে কী লেখা থাকবে, drawer-এর গরমিল কত হলে দাগানো হবে, আর কত দিন পর্যন্ত মাল ফেরত নেওয়া যাবে।",
     "receiptFooter": "Receipt-এর শেষ লাইন",
     "receiptFooterPlaceholder": "এই receipt দেখিয়ে ৭ দিনের মধ্যে বদলানো যাবে।",
     "cashAlert": "Drawer-এ এর বেশি গরমিল হলে সতর্ক করুন",
@@ -1336,7 +1356,84 @@
     "controlsTitle": "সংশোধনের যাচাই",
     "controlsHint": "Stock-এর হিসাব বদল, বিক্রি বা আদায় বাতিল, আর কম আসা মালের নিষ্পত্তি সাধারণত আরেকজন অনুমোদন দেন। Owner একা অফিস চালালে owner-এর নিজের কাজ যাচাই করার কেউ থাকে না।",
     "ownerSelfApproval": "Owner নিজের কাজ নিজে অনুমোদন দিতে পারবেন",
-    "ownerSelfApprovalHint": "প্রতিটা audit log-এ \"নিজে অনুমোদিত\" হিসেবে দাগানো থাকে। আরেকজন manager এলে এটা বন্ধ করুন, তখন আবার অন্য কাউকে অনুমোদন দিতে হবে।"
+    "ownerSelfApprovalHint": "প্রতিটা audit log-এ \"নিজে অনুমোদিত\" হিসেবে দাগানো থাকে। আরেকজন manager এলে এটা বন্ধ করুন, তখন আবার অন্য কাউকে অনুমোদন দিতে হবে।",
+    "appearanceTitle": "চেহারা আর রং",
+    "appearanceHint": "সবাই শুরুতে কোন theme দেখবেন। প্রত্যেকে নিজের \"চেহারা\" পাতা থেকে নিজেরটা বাছতে পারেন, যদি না আপনি আটকে দেন।",
+    "appearance": {
+      "defaultTheme": "সবার জন্য theme",
+      "defaultMode": "শুরুতে লাইট না ডার্ক",
+      "defaultModeHint": "প্রত্যেকে নিজের জন্য এটা বদলাতে পারেন, theme আটকানো থাকলেও।",
+      "lock": "সবার জন্য একই theme",
+      "lockHint": "কেউ নিজের রঙের theme বাছতে পারবেন না। লাইট না ডার্ক, আর লেখার আকার তাঁদের নিজেরই থাকবে।",
+      "festival": "উৎসবের theme",
+      "festivalHint": "যে দিন বাছবেন সেই দিন শেষ হওয়া পর্যন্ত সবাই এই theme দেখবেন, তারপর নিজে থেকে বন্ধ হয়ে যাবে। ঈদ, পহেলা বৈশাখ বা sale-এর সপ্তাহের জন্য।",
+      "festivalTheme": "Theme",
+      "festivalUntil": "শেষ দিন",
+      "festivalPast": "উৎসবের শেষ দিন পেরিয়ে গেছে। আজ বা পরের কোনো দিন বাছুন।",
+      "brandColour": "ব্যবসার রং",
+      "brandColourPick": "ব্যবসার রং বাছুন",
+      "brandColourRemove": "সরান",
+      "brandColourHint": "দোকানের সাইনবোর্ড বা logo-র রং, যেমন #1f7a4d। এ থেকে Custom theme তৈরি হয়: উপরের bar এই রং নেয়, আর button ও link এমনভাবে বসে যাতে পড়তে সহজ থাকে। লালের কাছাকাছি রং একটু সরিয়ে নেওয়া হয়, যাতে কোনো button Delete-এর মতো না দেখায়।",
+      "colourUnreadable": "এটা কোনো রং নয়। # দিয়ে শুরু করে ছয়টা অক্ষর বা সংখ্যা লিখুন, যেমন #1f7a4d।",
+      "customNeedsColour": "Custom theme বাছা আছে, কিন্তু ব্যবসার রং দেওয়া নেই। রং দিন, অথবা অন্য theme বাছুন।"
+    },
+    "marks": {
+      "none": "কোনোটা না",
+      "colors": {
+        "blue": "নীল",
+        "teal": "Teal",
+        "green": "সবুজ",
+        "amber": "হলুদ-কমলা",
+        "orange": "কমলা",
+        "pink": "গোলাপি",
+        "violet": "বেগুনি",
+        "slate": "ধূসর"
+      }
+    },
+    "brandingTitle": "Logo আর icon",
+    "brandingHint": "উপরের bar-এ, sign-in পাতায়, receipt আর invoice-এ, আর browser-এর tab-এ দেখা যায়।",
+    "branding": {
+      "logo": "Logo",
+      "logoHint": "পেছনে রং ছাড়া PNG সবচেয়ে ভালো দেখায়। চওড়া বা চারকোনা, দুটোই চলে।",
+      "icon": "Icon",
+      "iconHint": "চারকোনা ছবি, অন্তত ১৯২ × ১৯২ pixel। Browser-এর tab-এ আর ফোনের home screen-এ দেখা যায়। না দিলে logo-টাই ব্যবহার হয়।",
+      "add": "ছবি দিন",
+      "change": "বদলান",
+      "remove": "সরান"
+    },
+    "places": {
+      "add": "জায়গা যোগ করুন",
+      "addTitle": "দোকান, warehouse বা কারখানা যোগ",
+      "editTitle": "জায়গা বদলান",
+      "edit": "বদলান",
+      "close": "বন্ধ করুন",
+      "reopen": "আবার খুলুন",
+      "delete": "মুছুন",
+      "closed": "বন্ধ",
+      "closeTitle": "{place} বন্ধ করবেন?",
+      "closeBody": "সেখানে আর নতুন বিক্রি, stock-এর কাজ বা transfer হবে না। পুরনো সব হিসাব report-এ থাকবে, পরে আবার খোলা যাবে। আগে সেখানকার stock আর staff অন্য জায়গায় সরান।",
+      "reopenTitle": "{place} আবার খুলবেন?",
+      "reopenBody": "সেখানে আবার বিক্রি, stock আর transfer-এর কাজ করা যাবে।",
+      "deleteTitle": "{place} মুছবেন?",
+      "deleteBody": "এই জায়গায় এখনো কোনো কাজ হয়নি, তাই পুরোপুরি মোছা যাবে। আর ফেরানো যাবে না।",
+      "name": "নাম",
+      "code": "Code",
+      "codeHint": "Invoice-এর নম্বরে যায়, যেমন S4 বা WH2। পরে বদলানো যায় না।",
+      "type": "ধরন",
+      "colour": "রং",
+      "phone": "Receipt-এ phone",
+      "address": "Receipt-এ ঠিকানা",
+      "contactHint": "খালি রাখলে ব্যবসার phone আর ঠিকানাই ছাপা হবে।",
+      "fixed": "Code {code} · {type}। Code আর ধরন বদলানো যায় না।",
+      "types": {
+        "STORE": "দোকান",
+        "WAREHOUSE": "Warehouse",
+        "FACTORY": "কারখানা",
+        "HEAD_OFFICE": "Head office"
+      }
+    },
+    "placesTitle": "দোকান আর জায়গা",
+    "placesHint": "নতুন দোকান, warehouse বা কারখানা যোগ করুন; নাম, রং বা receipt-এ ছাপা phone-ঠিকানা বদলান; বা বন্ধ করুন। যেখানে কাজ হয়েছে সেটা মোছা হয় না, বন্ধ করা হয়, তাই পুরনো হিসাব থাকে।"
   },
   "counts": {
     "title": "Stock গোনা",
@@ -1891,7 +1988,7 @@
     "item": "Item",
     "price": "দাম",
     "quantity": "পরিমাণ",
-    "lineDiscount": "ছাড় (৳, পুরো লাইনে)",
+    "lineDiscount": "লাইনে ছাড়",
     "lineTotal": "মোট",
     "less": "একটা কম",
     "more": "একটা বেশি",
@@ -1907,9 +2004,10 @@
     "discount": "ছাড়",
     "total": "মোট",
     "billDiscount": "Bill-এ ছাড়",
-    "roundTo": "{step}-এ গোল করুন",
-    "limitHint": "এক বিক্রিতে {percent}% বা {amount} পর্যন্ত ছাড় দিতে পারেন।",
-    "limitPercentOnly": "এক বিক্রিতে {percent}% পর্যন্ত ছাড় দিতে পারেন।",
+    "roundTo": "{step, number}-এ গোল করুন",
+    "roundDown": "গোল করুন",
+    "limitHint": "এক বিক্রিতে {percent, number}% বা {amount} পর্যন্ত ছাড় দিতে পারেন।",
+    "limitPercentOnly": "এক বিক্রিতে {percent, number}% পর্যন্ত ছাড় দিতে পারেন।",
     "limitAmountOnly": "এক বিক্রিতে {amount} পর্যন্ত ছাড় দিতে পারেন।",
     "payment": "Payment",
     "methods": {
@@ -1968,8 +2066,8 @@
     "note": "নোট",
     "closing": "বন্ধ হচ্ছে…",
     "closed": "Shift {number} বন্ধ হয়েছে",
-    "closedSummary": "{count}টা বিক্রি, মোট {total}।",
-    "salesSoFar": "{count}টা বিক্রি হয়েছে",
+    "closedSummary": "{count, number}টা বিক্রি, মোট {total}।",
+    "salesSoFar": "{count, number}টা বিক্রি হয়েছে",
     "openingShort": "শুরুর cash",
     "cashSales": "Cash-এ বিক্রি",
     "keys": "Shortcut",
@@ -1989,7 +2087,7 @@
     "held": "আটকে রাখা বিক্রি",
     "heldCount": "আটকে রাখা ({count})",
     "heldNone": "কোনো বিক্রি আটকে নেই।",
-    "heldItem": "{count}টা item, {total}",
+    "heldItem": "{count, number}টা item, {total}",
     "heldAt": "{time}-এ আটকানো",
     "resumeHint": "আগে স্ক্রিনের বিক্রিটা শেষ করুন বা আটকে রাখুন।",
     "heldNotice": "বিক্রি আটকে রাখা হলো। \"আটকে রাখা\" থেকে আবার খুলে শেষ করুন।",
@@ -2001,7 +2099,7 @@
     "nowhere": "এখন অন্য কোনো জায়গায় এই item নেই।",
     "has": "আছে {count}টা",
     "shortProblem": "{name}: এই দোকানে মাত্র {count}টা আছে। পরিমাণ কমান, অথবা অন্য দোকান থেকে চান।",
-    "promotion": "{name}, {percent}% ছাড়",
+    "promotion": "{name}, {percent, number}% ছাড়",
     "promotions": "Promotion",
     "belowFloor": "সর্বনিম্ন দামের নিচে",
     "collected": "বাকি আদায়",
@@ -2020,8 +2118,8 @@
     "cashForBill": "হাতে দিয়েছেন {handed}: বিলে {bill}, বাকিটা ফেরত।",
     "approvalBodyFloor": "একটা item তার সর্বনিম্ন দামের নিচে বিক্রি হচ্ছে। Manager এখানে নিজের username আর approval PIN দেবেন।",
     "usernameMissing": "Manager-এর username লিখুন।",
-    "heldFull": "আগে থেকেই {count}টা বিক্রি আটকে রাখা আছে। আগে তার একটা শেষ করুন বা মুছুন।",
-    "closeClearsCart": "Counter-এর বিক্রিতে এখনো {count}টা item আছে। Shift বন্ধ করলে সেগুলো মুছে যাবে; রাখতে চাইলে আগে বিক্রিটা hold করুন।",
+    "heldFull": "আগে থেকেই {count, number}টা বিক্রি আটকে রাখা আছে। আগে তার একটা শেষ করুন বা মুছুন।",
+    "closeClearsCart": "Counter-এর বিক্রিতে এখনো {count, number}টা item আছে। Shift বন্ধ করলে সেগুলো মুছে যাবে; রাখতে চাইলে আগে বিক্রিটা hold করুন।",
     "customerOff": "বন্ধ করা আছে। বিক্রি করতে Customers থেকে চালু করুন।",
     "useSlip": "বদলের slip দিয়ে দাম নিন",
     "slipNumber": "Slip নম্বর",
@@ -2057,8 +2155,13 @@
     "receivedBy": "নিয়েছেন"
   },
   "salesList": {
+    "onlyCustomer": "শুধু {name}-এর বিক্রি",
+    "onlyOneCustomer": "শুধু একজন customer-এর বিক্রি",
+    "showAll": "সব বিক্রি দেখুন",
+    "noMatchTitle": "এই filter-এ কোনো বিক্রি নেই",
+    "noMatchBody": "তারিখ, জায়গা বা নম্বর বদলে দেখুন।",
     "title": "বিক্রি",
-    "subtitle": "আপনার দোকানগুলোর সব বিক্রি",
+    "subtitle": "Counter-এ করা সব বিক্রি",
     "sale": "বিক্রি",
     "store": "দোকান",
     "cashier": "Cashier",
@@ -2712,5 +2815,75 @@
     "approving": "দেওয়া হচ্ছে…",
     "decline": "না করুন",
     "declining": "হচ্ছে…"
+  },
+  "appearance": {
+    "title": "চেহারা",
+    "subtitle": "App আপনার পর্দায় কেমন দেখাবে। এই পছন্দ শুধু আপনার নিজের।",
+    "themeTitle": "রঙের theme",
+    "themeHint": "উপরের bar, menu, button আর link-এর রং বদলায়। যে রঙের নিজের মানে আছে, যেমন সমস্যার লাল, সেগুলো একই থাকে।",
+    "businessDefault": "ব্যবসার default",
+    "businessDefaultNote": "{theme}, owner যেটা ঠিক করেছেন",
+    "lockedNote": "Owner সবার জন্য একটা চেহারা ঠিক করে দিয়েছেন: {theme}। লাইট না ডার্ক, আর লেখার আকার এখনো আপনি নিজে বাছতে পারেন।",
+    "festivalNote": "{date} পর্যন্ত সবার জন্য {theme} চালু। আপনি নিজে কোনো theme বাছলে আপনার পর্দায় সেটাই দেখাবে।",
+    "modeTitle": "লাইট না ডার্ক",
+    "modeHint": "\"ডিভাইস অনুযায়ী\" দিলে আপনার computer বা phone যেমন set করা তেমন চলবে, যেমন দিনে লাইট আর রাতে ডার্ক।",
+    "sizeTitle": "লেখার আকার",
+    "sizeHint": "লেখা, button, table সব একসাথে বড় বা ছোট হয়।",
+    "sizeReset": "১০০%-এ ফেরান",
+    "sizeSample": "Kids Cartoon Backpack, Red / Small: ৳১,২৫০",
+    "smaller": "ছোট",
+    "larger": "বড়",
+    "unsaved": "চেহারার বদল save হয়নি",
+    "modes": {
+      "light": "লাইট",
+      "dark": "ডার্ক",
+      "system": "ডিভাইস অনুযায়ী"
+    },
+    "themes": {
+      "classic": {
+        "name": "Classic",
+        "note": "শান্ত ধূসর, এখন যেমন আছে"
+      },
+      "ocean": {
+        "name": "Ocean",
+        "note": "নীল: শান্ত, ভরসার"
+      },
+      "forest": {
+        "name": "Forest",
+        "note": "সবুজ: সারাদিন চোখে আরাম"
+      },
+      "sunrise": {
+        "name": "Sunrise",
+        "note": "উষ্ণ কমলা: প্রাণবন্ত"
+      },
+      "rose": {
+        "name": "Rose",
+        "note": "গোলাপি: উষ্ণ, আপন"
+      },
+      "royal": {
+        "name": "Royal",
+        "note": "বেগুনি: জমকালো"
+      },
+      "leather": {
+        "name": "Leather",
+        "note": "বাদামি, চামড়ার ব্যাগের মতো"
+      },
+      "minimal": {
+        "name": "Minimal",
+        "note": "শুধু সাদা-কালো"
+      },
+      "mint": {
+        "name": "Mint",
+        "note": "Teal: তাজা, পরিষ্কার"
+      },
+      "festival": {
+        "name": "Festival",
+        "note": "অনেক রং, উৎসবের জন্য"
+      },
+      "custom": {
+        "name": "Custom",
+        "note": "ব্যবসার নিজের রং"
+      }
+    }
   }
 }

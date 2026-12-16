@@ -52,8 +52,10 @@ Load test-এ এই Mac-এ ৬টা counter মিলে সেকেন্�
 3. চালু করুন:
 
    ```bash
-   docker compose -f infra/production/docker-compose.yml up -d --build
+   DEPLOYMENT_ID=$(date +%Y%m%d%H%M%S) docker compose -f infra/production/docker-compose.yml up -d --build
    ```
+
+   `DEPLOYMENT_ID` প্রতিবার নতুন হতে হবে: update-এর সময় যাদের পাতা খোলা ছিল, তাদের পাতা তাহলে নিজে থেকে নতুন version-এ reload হয়, পুরনো পাতা থেকে sign-in বা অন্য কাজ "Something went wrong" দেখায় না।
 
    প্রথমবার build হতে কয়েক মিনিট লাগে। এরপর দেখুন সব ঠিক আছে কি না:
 
@@ -89,7 +91,7 @@ Caddy আর Nginx একসাথে port 80/443 নিতে পারবে �
 ```bash
 cd /opt/bag-erp
 git pull
-docker compose -f infra/production/docker-compose.yml up -d --build
+DEPLOYMENT_ID=$(date +%Y%m%d%H%M%S) docker compose -f infra/production/docker-compose.yml up -d --build
 ```
 
 `migrate` নিজেই নতুন migration বসায়, তারপর API নতুন করে চালু হয়। Update দেওয়ার আগে হাতে একটা backup নিয়ে নিন (নিচে দেখুন)। দোকান খোলা থাকার সময় update দেবেন না: এক মিনিটের মতো API বন্ধ থাকে।
@@ -98,19 +100,23 @@ docker compose -f infra/production/docker-compose.yml up -d --build
 
 `infra/production/scripts/backup.sh` প্রতিবার একটা folder বানায়। তাতে থাকে:
 
-- `db.dump`: পুরো database, job-এর queue সহ
-- `media.tar.gz`: সব ছবি আর video
-- `SHA256SUMS`: file ঠিক আছে কি না যাচাইয়ের জন্য
+- `db.dump`: পুরো database, job-এর queue সহ (প্রতি রাতে পুরোটা; ছোট, শুরুতে কয়েকশো KB)
+- `media/`: সব ছবি আর video
+- `SHA256SUMS`: প্রতিটা file ঠিক আছে কি না যাচাইয়ের জন্য
 
-১৪ দিনের পুরনো folder নিজে থেকে মুছে যায় (`KEEP_DAYS` দিয়ে বদলানো যায়)।
+**জায়গা কম লাগে:** `media/` আগের রাতের backup-এর সাথে hard link করা (`rsync --link-dest`)। যে ছবি আগেই backup হয়েছে সেটা আর নতুন জায়গা নেয় না; প্রতি রাতে শুধু সেদিন তোলা নতুন file-এর জায়গা লাগে। তাই ১৪টা backup মানে ছবির ১৪টা copy নয়, একটা copy আর ১৪ দিনের database।
 
-প্রতি রাতে চালাতে root-এর crontab-এ (`sudo crontab -e`) এই লাইনটা দিন:
+**Disk ভরে যাবে না:** লেখার আগে script হিসাব করে কত জায়গা লাগবে। Disk-এ তার চেয়ে `MIN_FREE_MB` (default 2048 MB) বেশি খালি না থাকলে কিছু না লিখে থেমে যায়, আর log-এ কারণ লেখে। প্রতিবার শেষে log-এ লেখে database কত বড়, নতুন ছবি কত, সব backup মিলে কত, আর disk-এ কত খালি।
+
+১৪ দিনের পুরনো folder নিজে থেকে মুছে যায় (`KEEP_DAYS` দিয়ে বদলানো যায়)। Script শুধু Linux server-এ চলে (Mac-এর Docker Desktop volume নিজের VM-এ রাখে)। আগের `media.tar.gz` ধরনের backup-ও `restore.sh` দিয়ে ফেরানো যায়।
+
+প্রতি রাতে চালাতে root-এর crontab-এ (`sudo crontab -e`) এই লাইনটা দিন। Server-এর ঘড়ি UTC হলে বাংলাদেশের রাত ৩:৩০ মানে 21:30:
 
 ```text
-30 3 * * * BACKUP_DIR=/var/backups/bag-erp /opt/bag-erp/infra/production/scripts/backup.sh >> /var/log/bag-erp-backup.log 2>&1
+30 21 * * * BACKUP_DIR=/var/backups/bag-erp /opt/bag-erp/infra/production/scripts/backup.sh >> /var/log/bag-erp-backup.log 2>&1
 ```
 
-রাত ৩:৩০-এ চলে, অর্থাৎ রাত ২:৩০-এর stock মেলানোর পরে।
+অর্থাৎ রাত ২:৩০-এর stock মেলানোর (`JOBS_TIMEZONE`, Asia/Dhaka) পরে। Server-এর ঘড়ি দেখতে `date`।
 
 **একই server-এ রাখা backup যথেষ্ট নয়।** Disk নষ্ট হলে বা server হারালে সেটাও যাবে। তাই `/var/backups/bag-erp` প্রতিদিন অন্য কোথাও copy করুন, যেমন `rclone` দিয়ে Google Drive, Backblaze B2 বা অন্য একটা server-এ। কোথায় রাখবেন সেটা client-এর সাথে ঠিক করে নিন।
 

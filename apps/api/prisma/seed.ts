@@ -50,17 +50,17 @@ function requirePassword(name: string, username: string): string {
   return value;
 }
 
+/**
+ * The starting places, on a new installation only. After that the owner adds,
+ * renames, closes and deletes places from Settings, and the seed (which runs
+ * on every deploy) must not bring a deleted one back.
+ */
 async function seedLocations(): Promise<Map<string, string>> {
-  const ids = new Map<string, string>();
-  for (const location of LOCATIONS) {
-    const row = await prisma.location.upsert({
-      where: { code: location.code },
-      create: location,
-      update: {},
-    });
-    ids.set(row.code, row.id);
+  if ((await prisma.location.count()) === 0) {
+    await prisma.location.createMany({ data: LOCATIONS });
   }
-  return ids;
+  const rows = await prisma.location.findMany({ select: { id: true, code: true } });
+  return new Map(rows.map((row) => [row.code, row.id]));
 }
 
 async function seedRoles(): Promise<Map<string, string>> {
@@ -147,8 +147,13 @@ try {
     for (const [username, fullName, roleKey, locationCode] of DEMO_USERS) {
       const roleId = roleIds.get(roleKey);
       const locationId = locationCode ? locationIds.get(locationCode) : null;
-      if (!roleId || locationId === undefined) {
-        throw new Error(`Demo user ${username} names an unknown role or location`);
+      if (!roleId) {
+        throw new Error(`Demo user ${username} names an unknown role`);
+      }
+      if (locationId === undefined) {
+        // The owner deleted that place; the demo user is simply left out.
+        process.stdout.write(`Demo user ${username} skipped: no place ${locationCode}\n`);
+        continue;
       }
       const created = await ensureUser(
         username,

@@ -6,6 +6,7 @@ import { AccessDenied } from '@/components/ui/access-denied';
 import { Button } from '@/components/ui/button';
 import { ButtonLink } from '@/components/ui/button-link';
 import { Card, CardNotice } from '@/components/ui/card';
+import { ClearFilter } from '@/components/ui/clear-filter';
 import { Input } from '@/components/ui/input';
 import { PageHeader } from '@/components/ui/page-header';
 import { Pagination } from '@/components/ui/pagination';
@@ -45,6 +46,7 @@ export default async function InventoryPage({
   const locations = data?.locations ?? [];
   const rows = data?.items ?? [];
   const location = locations.find((item) => item.id === locationId);
+  const filtered = Boolean(search || locationId) || status !== 'all';
   const canAdjustHere = location ? hasPermission(me, PERMISSIONS.STOCK_ADJUST, location.id) : false;
 
   return (
@@ -111,11 +113,21 @@ export default async function InventoryPage({
             <option value="out">{t('stock.statusOut')}</option>
           </Select>
           <Button type="submit">{t('common.filter')}</Button>
+          {filtered ? <ClearFilter href="/inventory" /> : null}
         </form>
 
         {rows.length === 0 ? (
           <div className="border-t border-border">
-            <CardNotice flat icon={<Boxes aria-hidden />} title={t('stock.emptyTitle')}>
+            <CardNotice
+              flat
+              icon={<Boxes aria-hidden />}
+              title={t('stock.emptyTitle')}
+              action={
+                filtered ? (
+                  <ButtonLink href="/inventory">{t('common.clearFilter')}</ButtonLink>
+                ) : null
+              }
+            >
               {t('stock.emptyBody')}
             </CardNotice>
           </div>

@@ -1,7 +1,7 @@
 import { HttpException, type ExecutionContext } from '@nestjs/common';
 import type { AuthenticationGuard } from '@nestjs/authentication';
 import { Reflector } from '@nestjs/core';
-import type { AuthUser } from '@bag-erp/shared';
+import { NO_USER_APPEARANCE, type AuthUser } from '@bag-erp/shared';
 import { AuthenticatedOnly, SecondStepIfSetUp } from './access.decorators.js';
 import { PermissionsGuard } from './permissions.guard.js';
 
@@ -16,6 +16,7 @@ const user = (mfa: AuthUser['mfa']): AuthUser => ({
   username: 'boss',
   fullName: 'Boss',
   locale: 'en',
+  appearance: NO_USER_APPEARANCE,
   mustChangePassword: false,
   mfa,
   grants: [],

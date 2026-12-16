@@ -5,6 +5,7 @@ import { Printer } from 'lucide-react';
 import { useFormatter, useLocale, useTranslations } from 'next-intl';
 import { Portal } from 'radix-ui';
 import { useEffect, useState } from 'react';
+import { PrintedLogo } from '@/components/brand';
 import { Button } from '@/components/ui/button';
 import type { ReceiptBusiness } from '@/features/pos/receipt';
 import { browserApi } from '@/lib/browser-api';
@@ -98,6 +99,7 @@ function PaymentReceiptPrint({
       <style>{`@page { size: 80mm auto; margin: 4mm 3mm; } @media print { html, body { background: #fff; } }`}</style>
       <div className="w-full text-xs leading-snug text-black">
         <div className="text-center">
+          <PrintedLogo className="mx-auto mb-1 h-12 max-w-40 grayscale" />
           <p className="text-sm font-semibold">{business.name || t('app.name')}</p>
           {business.address ? <p>{business.address}</p> : null}
           {business.phone ? <p className="tabular-nums">{business.phone}</p> : null}

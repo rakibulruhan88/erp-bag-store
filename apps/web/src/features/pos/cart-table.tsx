@@ -117,7 +117,7 @@ export function CartTable({
 
   return (
     <table className="w-full">
-      <thead className="sticky top-0 z-10 bg-surface-muted text-xs text-muted-foreground">
+      <thead className="sticky top-0 z-10 bg-surface-muted text-xs text-muted-foreground max-md:sr-only">
         <tr>
           <th className="px-4 py-2 text-left font-medium">{t('item')}</th>
           <th className="px-2 py-2 text-right font-medium">{t('price')}</th>
@@ -146,11 +146,13 @@ export function CartTable({
             <tr
               key={line.variantId}
               className={cn(
-                'border-t border-border transition-colors duration-200 ease-standard',
+                'border-t border-border transition-colors duration-200 ease-standard first:border-t-0',
+                // On a phone each item is two short lines instead of six columns.
+                'max-md:grid max-md:grid-cols-cart-item max-md:items-center max-md:gap-y-2 max-md:py-3',
                 flash === line.variantId && 'bg-info-subtle',
               )}
             >
-              <td className="px-4 py-2.5 align-middle">
+              <td className="px-4 py-2.5 align-middle max-md:col-span-2 max-md:py-0">
                 <span className="block font-medium">{line.name}</span>
                 <span className="block text-xs text-muted-foreground">
                   {line.kind || t('item')}{' '}
@@ -207,7 +209,7 @@ export function CartTable({
                   </span>
                 ) : null}
               </td>
-              <td className="px-2 py-2.5 text-right align-middle whitespace-nowrap tabular-nums">
+              <td className="px-2 py-2.5 text-right align-middle whitespace-nowrap tabular-nums max-md:order-2 max-md:py-0 max-md:pl-4 max-md:text-left">
                 {canTypePrice && onPrice ? (
                   <>
                     <Input
@@ -217,7 +219,7 @@ export function CartTable({
                       onChange={(event) => onPrice(line.variantId, event.target.value)}
                       aria-label={t('priceOf', { name: label })}
                       aria-invalid={typedBad || undefined}
-                      className="ml-auto h-8 w-24 text-right tabular-nums"
+                      className="ml-auto h-10 w-24 max-md:ml-0 text-right tabular-nums"
                     />
                     {typed !== '' && !typedBad && price !== listPrice ? (
                       <span className="mt-0.5 block text-xs text-muted-foreground">
@@ -229,16 +231,16 @@ export function CartTable({
                   money(price)
                 )}
               </td>
-              <td className="px-2 py-2.5 align-middle">
-                <div className="mx-auto flex w-max items-center rounded-md border border-border-strong">
+              <td className="px-2 py-2.5 align-middle max-md:order-4 max-md:py-0 max-md:pl-4">
+                <div className="mx-auto flex max-md:mx-0 w-max items-center rounded-md border border-border-strong">
                   <button
                     type="button"
                     aria-label={`${t('less')}: ${label}`}
                     disabled={line.quantity <= 1}
                     onClick={() => onQuantity(line.variantId, line.quantity - 1)}
-                    className="flex size-8 items-center justify-center rounded-l-md text-muted-foreground transition-colors duration-150 ease-standard hover:bg-surface-hover hover:text-foreground disabled:opacity-40"
+                    className="flex size-10 items-center justify-center rounded-l-md text-muted-foreground transition-colors duration-150 ease-standard hover:bg-surface-hover hover:text-foreground disabled:opacity-40"
                   >
-                    <Minus className="size-3.5" aria-hidden />
+                    <Minus className="size-4" aria-hidden />
                   </button>
                   <QuantityBox
                     key={line.quantity}
@@ -250,32 +252,36 @@ export function CartTable({
                     type="button"
                     aria-label={`${t('more')}: ${label}`}
                     onClick={() => onQuantity(line.variantId, line.quantity + 1)}
-                    className="flex size-8 items-center justify-center rounded-r-md text-muted-foreground transition-colors duration-150 ease-standard hover:bg-surface-hover hover:text-foreground"
+                    className="flex size-10 items-center justify-center rounded-r-md text-muted-foreground transition-colors duration-150 ease-standard hover:bg-surface-hover hover:text-foreground"
                   >
-                    <Plus className="size-3.5" aria-hidden />
+                    <Plus className="size-4" aria-hidden />
                   </button>
                 </div>
               </td>
               {canDiscount ? (
-                <td className="px-2 py-2.5 text-right align-middle">
+                <td className="px-2 py-2.5 text-right align-middle max-md:order-5 max-md:col-span-2 max-md:flex max-md:items-center max-md:justify-end max-md:gap-2 max-md:py-0 max-md:pr-4">
+                  <span className="text-xs text-muted-foreground md:hidden" aria-hidden>
+                    {t('discount')}
+                  </span>
                   <Input
                     inputMode="decimal"
                     value={line.discount}
-                    placeholder="0"
+                    placeholder={formatNumber(0, locale)}
                     onChange={(event) => onDiscount(line.variantId, event.target.value)}
                     aria-label={t('discountOf', { name: label })}
                     aria-invalid={discountBad || undefined}
-                    className="ml-auto h-8 w-20 text-right tabular-nums"
+                    className="ml-auto h-10 w-20 max-md:ml-0 text-right tabular-nums"
                   />
                 </td>
               ) : null}
-              <td className="px-2 py-2.5 text-right align-middle font-medium whitespace-nowrap tabular-nums">
+              <td className="px-2 py-2.5 text-right align-middle font-medium whitespace-nowrap tabular-nums max-md:order-3 max-md:col-span-2 max-md:py-0 max-md:pr-4">
                 {money(lineTotals[index] ?? multiplyMoney(price, line.quantity))}
               </td>
-              <td className="py-2.5 pr-3 align-middle">
+              <td className="py-2.5 pr-3 align-middle max-md:order-1 max-md:self-start max-md:py-0">
                 <Button
                   variant="ghost"
                   size="icon"
+                  className="size-10"
                   aria-label={t('remove', { name: label })}
                   onClick={() => onRemove(line.variantId)}
                 >
@@ -304,13 +310,15 @@ function QuantityBox({
   label: string;
   onChange: (quantity: number) => void;
 }) {
-  const [text, setText] = useState(String(quantity));
+  const locale = useLocale();
+  const shown = formatNumber(quantity, locale);
+  const [text, setText] = useState(shown);
   const commit = () => {
     const next = readCount(text);
     if (next !== null && next >= 1 && next !== quantity) {
       onChange(next);
     } else {
-      setText(String(quantity));
+      setText(shown);
     }
   };
   return (
@@ -327,7 +335,7 @@ function QuantityBox({
         }
       }}
       aria-label={label}
-      className="h-8 w-11 border-x border-border-strong bg-surface text-center tabular-nums outline-offset-0"
+      className="h-10 w-12 border-x border-border-strong bg-surface text-center tabular-nums outline-offset-0"
     />
   );
 }

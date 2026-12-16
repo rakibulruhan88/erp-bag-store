@@ -33,15 +33,22 @@ export function SignInForm() {
   const [pending, setPending] = useState(false);
 
   async function enter(user: AuthUser) {
-    // The language is the user's own setting: it follows them to any computer.
-    await setLocale(user.locale);
-    router.replace(
-      user.mustChangePassword
-        ? '/change-password'
-        : user.mfa.required && !user.mfa.enrolled
-          ? '/two-factor'
-          : '/',
-    );
+    const next = user.mustChangePassword
+      ? '/change-password'
+      : user.mfa.required && !user.mfa.enrolled
+        ? '/two-factor'
+        : '/';
+    try {
+      // The language is the user's own setting: it follows them to any computer.
+      await setLocale(user.locale);
+    } catch {
+      // This page came from the version before an update, so the server no
+      // longer knows its actions. The sign-in itself worked: load the next
+      // page fresh from the new version.
+      window.location.assign(next);
+      return;
+    }
+    router.replace(next);
     router.refresh();
   }
 

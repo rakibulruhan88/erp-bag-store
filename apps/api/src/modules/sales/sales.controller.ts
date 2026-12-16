@@ -138,7 +138,7 @@ export class SalesController {
       stores[0] ??
       null;
     const [business, sales, discount, promotions] = await Promise.all([
-      this.settings.businessProfile(),
+      this.settings.businessProfileAt(store?.id),
       this.settings.salesSettings(),
       store
         ? discountLimitAt(this.prisma, actor, store.id)

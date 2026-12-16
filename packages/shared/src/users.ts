@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { normalizeUsername, USERNAME_PATTERN } from './auth.js';
 import { LOCALES } from './locales.js';
+import { locationMarkSchema } from './location-marks.js';
 import { paginationQuerySchema, pageSchema } from './pagination.js';
 
 const id = z.uuid();
@@ -107,6 +108,8 @@ export const locationSchema = z.object({
   code: z.string(),
   name: z.string(),
   type: z.enum(['HEAD_OFFICE', 'WAREHOUSE', 'FACTORY', 'STORE']),
+  /** Its colour dot; `null` when none is set. */
+  mark: locationMarkSchema.nullable(),
 });
 export type LocationInfo = z.infer<typeof locationSchema>;
 

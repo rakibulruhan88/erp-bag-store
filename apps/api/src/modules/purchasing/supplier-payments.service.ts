@@ -8,6 +8,7 @@ import {
   type SupplierPaymentPage,
   type SupplierPaymentQuery,
   type VoidInput,
+  shopToday,
 } from '@bag-erp/shared';
 import { rejection } from '../../common/errors/reject.js';
 import { Prisma } from '../../generated/prisma/client.js';
@@ -220,10 +221,12 @@ export class SupplierPaymentsService {
   }
 }
 
-/** A payment or bill cannot be dated tomorrow or later. */
-export function assertNotFuture(day: string): void {
-  const tomorrow = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
-  if (day >= tomorrow) {
+/**
+ * A payment or bill cannot be dated after today, counted in the shop's own
+ * calendar (UTC+6): just after midnight in Dhaka it is still yesterday in UTC.
+ */
+export function assertNotFuture(day: string, now: Date = new Date()): void {
+  if (day > shopToday(now)) {
     throw rejection(HttpStatus.BAD_REQUEST, 'DATE_IN_FUTURE', 'The date cannot be in the future');
   }
 }

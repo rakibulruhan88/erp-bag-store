@@ -9,6 +9,7 @@ import {
   supplierSchema,
   supplierStatementSchema,
   type Permission,
+  shopToday,
 } from '@bag-erp/shared';
 import request from 'supertest';
 import { createLocation, signIn, signInWithMfa } from './support/actors.js';
@@ -27,7 +28,8 @@ const {
   PRODUCTION_RECEIVE,
 } = PERMISSIONS;
 
-const today = () => new Date().toISOString().slice(0, 10);
+// The shop's calendar (UTC+6), as the API counts it.
+const today = () => shopToday();
 
 describe('Returns, production and restock', () => {
   let context: TestApp;

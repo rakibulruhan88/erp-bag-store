@@ -15,7 +15,7 @@ import { Input } from '@/components/ui/input';
 import { explain } from '@/features/purchasing/explain';
 import { browserApi } from '@/lib/browser-api';
 import { cn } from '@/lib/cn';
-import { formatMoney } from '@/lib/format';
+import { formatMoney, formatNumber } from '@/lib/format';
 import {
   moneyOf,
   NEEDS_APPROVAL,
@@ -27,7 +27,10 @@ import { CustomerPicker, type CounterCustomer } from './customer-picker';
 
 const ROUND_STEPS = [10, 50, 100] as const;
 
-/** Total, discount on the bill, payments and the button that completes the sale. */
+/**
+ * Discount on the bill and payments, which scroll when there are many; under
+ * them, always in sight, the total, the cash and the button that completes the sale.
+ */
 export function CheckoutPanel({
   totals,
   limit,
@@ -181,8 +184,8 @@ export function CheckoutPanel({
           : null;
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col">
-      <div className="min-h-0 flex-1 space-y-5 overflow-y-auto p-5">
+    <div className="contents lg:flex lg:min-h-0 lg:flex-1 lg:flex-col">
+      <div className="scroll-quiet space-y-5 border-t border-border bg-surface p-4 max-lg:shrink-0 max-lg:grow lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:border-t-0">
         {customerAccess.find ? (
           <CustomerPicker
             customer={customer}
@@ -209,12 +212,6 @@ export function CheckoutPanel({
               <dd>−{money(sale.discount)}</dd>
             </div>
           ) : null}
-          <div className="flex items-baseline justify-between border-t border-border pt-3">
-            <dt className="text-sm font-medium">{t('total')}</dt>
-            <dd className="text-3xl font-semibold tracking-tight">
-              {sale || lineNames.length === 0 ? money(total) : '—'}
-            </dd>
-          </div>
         </dl>
 
         {limit.allowed ? (
@@ -224,26 +221,28 @@ export function CheckoutPanel({
               <Input
                 ref={discountRef}
                 inputMode="decimal"
-                placeholder="0"
+                placeholder={formatNumber(0, locale)}
                 value={billDiscount}
                 aria-invalid={
                   moneyOf(billDiscount) === null || totals.problem === 'BILL_DISCOUNT_TOO_BIG'
                 }
                 onChange={(event) => onBillDiscount(event.target.value)}
-                className="h-9 w-28 text-right tabular-nums"
+                className="h-10 w-28 text-right tabular-nums"
               />
             </label>
             {sale && Number(sale.subtotal) > 0 ? (
-              <div className="flex flex-wrap justify-end gap-1.5">
+              <div className="flex flex-wrap items-center justify-end gap-1.5">
+                <span className="mr-1 text-xs text-muted-foreground">{t('roundDown')}</span>
                 {ROUND_STEPS.map((step) => (
                   <Button
                     key={step}
-                    size="sm"
+                    className="h-9 min-w-12 tabular-nums"
+                    aria-label={t('roundTo', { step })}
                     onClick={() =>
                       onBillDiscount(roundDownBy(sale.subtotal, step).replace(/\.00$/, ''))
                     }
                   >
-                    {t('roundTo', { step })}
+                    {formatNumber(step, locale)}
                   </Button>
                 ))}
               </div>
@@ -270,7 +269,7 @@ export function CheckoutPanel({
                     value={payment.amount}
                     onChange={(event) => update(payment.key, { amount: event.target.value })}
                     aria-label={`${payment.slip.number}: ${t('amount')}`}
-                    className="h-9 flex-1 text-right tabular-nums"
+                    className="h-10 flex-1 text-right tabular-nums"
                   />
                   <Button
                     variant="ghost"
@@ -304,7 +303,7 @@ export function CheckoutPanel({
                         aria-pressed={payment.method === method}
                         onClick={() => update(payment.key, { method })}
                         className={cn(
-                          'h-8 rounded-md text-control font-medium transition-colors duration-150 ease-standard disabled:opacity-40',
+                          'h-10 rounded-md text-control font-medium transition-colors duration-150 ease-standard disabled:opacity-40',
                           payment.method === method
                             ? 'bg-accent text-accent-foreground'
                             : 'bg-surface-muted text-foreground hover:bg-surface-hover',
@@ -325,7 +324,7 @@ export function CheckoutPanel({
                     onChange={(event) => update(payment.key, { amount: event.target.value })}
                     autoFocus={index > 0 && index === payments.length - 1}
                     aria-label={`${t(`methods.${payment.method}`)}: ${t('amount')}`}
-                    className="h-9 flex-1 text-right tabular-nums"
+                    className="h-10 flex-1 text-right tabular-nums"
                   />
                   {index > 0 ? (
                     <Button
@@ -391,7 +390,7 @@ export function CheckoutPanel({
                   autoFocus
                   aria-label={t('slipNumber')}
                   onChange={(event) => setSlipText(event.target.value)}
-                  className="h-9 flex-1 tabular-nums"
+                  className="h-10 flex-1 tabular-nums"
                 />
                 <Button type="submit" className="min-w-24" disabled={slipBusy}>
                   {slipBusy ? t('slipFinding') : t('slipFind')}
@@ -413,38 +412,34 @@ export function CheckoutPanel({
               {t('useSlip')}
             </button>
           )}
-          {hasCash ? (
-            <div className="space-y-2 pt-1">
-              <label className="flex items-center justify-between gap-3">
-                <span className="text-control">{t('cashReceived')}</span>
-                <Input
-                  inputMode="decimal"
-                  value={tendered}
-                  placeholder={
-                    settled?.tendered
-                      ? money(settled.tendered)
-                      : settled?.cash
-                        ? money(settled.cash)
-                        : '0'
-                  }
-                  onChange={(event) => onTendered(event.target.value)}
-                  className="h-9 w-32 text-right tabular-nums"
-                />
-              </label>
-              {settled?.change ? (
-                <p className="flex items-baseline justify-between tabular-nums">
-                  <span className="text-control">{t('change')}</span>
-                  <span className="text-lg font-semibold text-success">
-                    {money(settled.change)}
-                  </span>
-                </p>
-              ) : null}
-            </div>
-          ) : null}
         </section>
       </div>
 
-      <div className="space-y-2.5 border-t border-border p-4">
+      <div className="sticky bottom-0 z-10 space-y-2.5 border-t border-border bg-surface p-4 lg:static">
+        <p className="flex items-baseline justify-between gap-3">
+          <span className="text-sm font-medium">{t('total')}</span>
+          <span className="text-3xl font-semibold tracking-tight tabular-nums">
+            {sale || lineNames.length === 0 ? money(total) : '—'}
+          </span>
+        </p>
+        {hasCash ? (
+          <label className="flex items-center justify-between gap-3">
+            <span className="text-control">{t('cashReceived')}</span>
+            <Input
+              inputMode="decimal"
+              value={tendered}
+              placeholder={money(settled?.tendered ?? settled?.cash ?? '0')}
+              onChange={(event) => onTendered(event.target.value)}
+              className="h-10 w-32 text-right tabular-nums"
+            />
+          </label>
+        ) : null}
+        {hasCash && settled?.change ? (
+          <p className="flex items-baseline justify-between gap-3 tabular-nums">
+            <span className="text-control">{t('change')}</span>
+            <span className="text-lg font-semibold text-success">{money(settled.change)}</span>
+          </p>
+        ) : null}
         {needsApproval && approvedBy ? (
           <p className="flex items-center justify-between gap-2 rounded-md bg-info-subtle px-3 py-2 text-control text-info">
             <span>{t('approvedBy', { name: approvedBy })}</span>
@@ -485,7 +480,7 @@ export function CheckoutPanel({
         >
           {pending ? t('completing') : t('complete')}
         </Button>
-        <p className="flex flex-wrap justify-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+        <p className="flex flex-wrap justify-center gap-x-3 gap-y-1 text-xs text-muted-foreground max-lg:hidden">
           <Key keys="F2" label={t('keySearch')} />
           {limit.allowed ? <Key keys="F4" label={t('keyDiscount')} /> : null}
           <Key keys="Ctrl ↵" label={t('keyComplete')} />

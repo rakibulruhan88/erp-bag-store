@@ -1,7 +1,7 @@
 'use client';
 
 import type { AuthUser } from '@bag-erp/shared';
-import { KeyRound, LogOut, ShieldCheck } from 'lucide-react';
+import { KeyRound, LogOut, Palette, ShieldCheck } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
@@ -71,6 +71,12 @@ export function UserMenu({ user }: { user: AuthUser }) {
         </ul>
         <div className="mx-2 mb-1 border-t border-border" />
         <div>
+          <Primitive.Item asChild className={ITEM_CLASS}>
+            <Link href="/account/appearance">
+              <Palette className="size-4 text-muted-foreground" aria-hidden />
+              {t('userMenu.appearance')}
+            </Link>
+          </Primitive.Item>
           <Primitive.Item asChild className={ITEM_CLASS}>
             <Link href="/account/security">
               <ShieldCheck className="size-4 text-muted-foreground" aria-hidden />

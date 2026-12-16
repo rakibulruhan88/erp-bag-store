@@ -164,9 +164,22 @@ export class AuthService {
     await this.sessions.revokeAll(user.id, { except: currentSessionId });
   }
 
+  /** Changes only what was sent; `null` puts an appearance choice back to the business default. */
   async updatePreferences(user: AuthUser, input: PreferencesInput): Promise<AuthUser> {
-    await this.prisma.user.update({ where: { id: user.id }, data: { locale: input.locale } });
-    return { ...user, locale: input.locale };
+    const { locale, theme, colorMode, fontScale } = input;
+    await this.prisma.user.update({
+      where: { id: user.id },
+      data: { locale, theme, colorMode, fontScale },
+    });
+    return {
+      ...user,
+      locale: locale ?? user.locale,
+      appearance: {
+        theme: theme === undefined ? user.appearance.theme : theme,
+        colorMode: colorMode === undefined ? user.appearance.colorMode : colorMode,
+        fontScale: fontScale === undefined ? user.appearance.fontScale : fontScale,
+      },
+    };
   }
 
   /**

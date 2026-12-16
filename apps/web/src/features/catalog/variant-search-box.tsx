@@ -3,7 +3,7 @@
 import { variantLabel, type VariantSearchHit } from '@bag-erp/shared';
 import { Search } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { useEffect, useRef, useState, type KeyboardEvent, type RefObject } from 'react';
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type RefObject } from 'react';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/cn';
 import { browserApi } from '@/lib/browser-api';
@@ -11,7 +11,9 @@ import { browserApi } from '@/lib/browser-api';
 /**
  * Finds a sellable item by scanning its barcode or typing part of its name or
  * SKU. A scanner types the code and presses Enter: a single exact match is
- * picked at once, so scanning item after item needs no clicks.
+ * picked at once, so scanning item after item needs no clicks. When several
+ * match, Enter or the arrow keys mark one and Enter adds the marked one:
+ * a scan never adds an item nobody chose.
  */
 export function VariantSearchBox({
   onPick,
@@ -20,6 +22,7 @@ export function VariantSearchBox({
   size = 'md',
   floating = false,
   inputRef,
+  priceOf,
 }: {
   onPick: (hit: VariantSearchHit) => void;
   placeholder: string;
@@ -30,12 +33,17 @@ export function VariantSearchBox({
   floating?: boolean;
   /** For a shortcut key that jumps to the box. */
   inputRef?: RefObject<HTMLInputElement | null>;
+  /** The price to show beside each match, already formatted. */
+  priceOf?: (hit: VariantSearchHit) => string;
 }) {
   const t = useTranslations();
   const [query, setQuery] = useState('');
   const [hits, setHits] = useState<{ query: string; items: VariantSearchHit[] } | null>(null);
   /** The last scan or Enter that found nothing, shown until the next one. */
   const [missed, setMissed] = useState<string | null>(null);
+  /** The match marked with the keyboard; -1 until one is. */
+  const [active, setActive] = useState(-1);
+  const listId = useId();
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const ownBox = useRef<HTMLInputElement>(null);
   const box = inputRef ?? ownBox;
@@ -48,6 +56,7 @@ export function VariantSearchBox({
     });
     const found = data?.variants ?? [];
     setHits({ query: text, items: found });
+    setActive(-1);
     return found;
   }
 
@@ -55,11 +64,23 @@ export function VariantSearchBox({
     onPick(hit);
     setQuery('');
     setHits(null);
+    setActive(-1);
     box.current?.focus();
   }
 
+  const shown = hits?.query === query.trim() ? hits.items : null;
+
   async function onKeyDown(event: KeyboardEvent<HTMLInputElement>) {
-    if (event.key !== 'Enter') {
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      if (shown && shown.length > 0) {
+        event.preventDefault();
+        const step = event.key === 'ArrowDown' ? 1 : -1;
+        setActive((index) => Math.min(Math.max(index + step, 0), shown.length - 1));
+      }
+      return;
+    }
+    // Ctrl+Enter belongs to the page (it completes a sale at the counter).
+    if (event.key !== 'Enter' || event.ctrlKey || event.metaKey) {
       return;
     }
     event.preventDefault();
@@ -68,6 +89,12 @@ export function VariantSearchBox({
       return;
     }
     clearTimeout(timer.current);
+    const marked = shown?.[active];
+    if (marked) {
+      setMissed(null);
+      pick(marked);
+      return;
+    }
     const found = hits?.query === text ? hits.items : await search(text);
     // A scanned code that is exactly one item's barcode or SKU is that item,
     // even when the same text also appears in other names.
@@ -85,10 +112,10 @@ export function VariantSearchBox({
       setMissed(text);
       setQuery('');
       setHits(null);
+      return;
     }
+    setActive(0);
   }
-
-  const shown = hits?.query === query.trim() ? hits.items : null;
 
   return (
     <div className={cn(floating ? 'relative' : 'space-y-2')}>
@@ -108,6 +135,7 @@ export function VariantSearchBox({
             const value = event.target.value;
             setQuery(value);
             setMissed(null);
+            setActive(-1);
             clearTimeout(timer.current);
             if (value.trim()) {
               timer.current = setTimeout(() => void search(value.trim()), 250);
@@ -119,6 +147,11 @@ export function VariantSearchBox({
           placeholder={placeholder}
           aria-label={placeholder}
           autoComplete="off"
+          role="combobox"
+          aria-autocomplete="list"
+          aria-expanded={Boolean(shown && shown.length > 0)}
+          aria-controls={listId}
+          aria-activedescendant={shown?.[active] ? `${listId}-${active}` : undefined}
           className={size === 'lg' ? 'h-12 pl-11 text-base' : 'pl-8'}
           autoFocus={autoFocus}
         />
@@ -146,13 +179,22 @@ export function VariantSearchBox({
           ) : shown.length === 0 ? (
             <p className="px-3 py-2 text-muted-foreground">{t('labels.noMatch')}</p>
           ) : (
-            <ul>
-              {shown.map((hit) => (
-                <li key={hit.id} className="border-b border-border last:border-b-0">
+            <ul id={listId} role="listbox" aria-label={placeholder}>
+              {shown.map((hit, index) => (
+                <li
+                  key={hit.id}
+                  id={`${listId}-${index}`}
+                  role="option"
+                  aria-selected={index === active}
+                  className="border-b border-border last:border-b-0"
+                >
                   <button
                     type="button"
                     onClick={() => pick(hit)}
-                    className="flex w-full items-center gap-3 px-3 py-2 text-left transition-colors duration-150 hover:bg-surface-muted"
+                    className={cn(
+                      'flex w-full items-center gap-3 px-3 py-2 text-left transition-colors duration-150 hover:bg-surface-muted',
+                      index === active && 'bg-info-subtle hover:bg-info-subtle',
+                    )}
                   >
                     <span className="min-w-0 flex-1">
                       <span className="block truncate">{hit.product.name}</span>
@@ -160,9 +202,17 @@ export function VariantSearchBox({
                         {variantLabel(hit) || t('labels.single')}
                       </span>
                     </span>
-                    <span lang="en" className="tabular-nums text-xs text-muted-foreground">
+                    <span
+                      lang="en"
+                      className="text-xs whitespace-nowrap text-muted-foreground tabular-nums"
+                    >
                       {hit.sku}
                     </span>
+                    {priceOf ? (
+                      <span className="min-w-20 text-right font-medium whitespace-nowrap tabular-nums">
+                        {priceOf(hit)}
+                      </span>
+                    ) : null}
                     <span className="text-xs font-medium text-link">{t('labels.add')}</span>
                   </button>
                 </li>

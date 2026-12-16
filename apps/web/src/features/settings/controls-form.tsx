@@ -50,17 +50,18 @@ export function ControlsForm({ settings }: { settings: ControlSettings }) {
           <span className="block font-medium">{t('settings.ownerSelfApproval')}</span>
           <span className="block text-muted-foreground">{t('settings.ownerSelfApprovalHint')}</span>
         </label>
-        <Switch
-          id={id}
-          checked={on}
-          disabled={state === 'saving'}
-          onCheckedChange={(next) => void change(next)}
-          className="mt-0.5"
-        />
+        <div className="mt-0.5 flex shrink-0 items-center gap-2">
+          <span className="text-xs text-muted-foreground" aria-live="polite">
+            {state === 'saving' ? t('common.saving') : state === 'saved' ? t('common.saved') : ''}
+          </span>
+          <Switch
+            id={id}
+            checked={on}
+            disabled={state === 'saving'}
+            onCheckedChange={(next) => void change(next)}
+          />
+        </div>
       </div>
-      <p className="h-4 text-xs text-muted-foreground" aria-live="polite">
-        {state === 'saving' ? t('common.saving') : state === 'saved' ? t('common.saved') : ''}
-      </p>
     </div>
   );
 }

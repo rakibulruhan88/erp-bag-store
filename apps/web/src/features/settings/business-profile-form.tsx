@@ -9,6 +9,7 @@ import { Field } from '@/components/ui/field';
 import { FormError } from '@/components/ui/form-error';
 import { errorKeyOf, type ErrorKey } from '@/lib/api-error';
 import { browserApi } from '@/lib/browser-api';
+import { useLeaveGuard } from '@/lib/use-leave-guard';
 
 /** The business's name and contacts, as printed on labels and receipts. */
 export function BusinessProfileForm({ profile }: { profile: BusinessProfile }) {
@@ -16,6 +17,15 @@ export function BusinessProfileForm({ profile }: { profile: BusinessProfile }) {
   const router = useRouter();
   const [failure, setFailure] = useState<ErrorKey | null>(null);
   const [state, setState] = useState<'idle' | 'saving' | 'saved'>('idle');
+  const [dirty, setDirty] = useState(false);
+  const leaveGuard = useLeaveGuard(dirty);
+
+  // After the event, so the box keeps what was typed.
+  const changed = () =>
+    setTimeout(() => {
+      setState('idle');
+      setDirty(true);
+    });
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -29,6 +39,7 @@ export function BusinessProfileForm({ profile }: { profile: BusinessProfile }) {
       });
       if (data) {
         setState('saved');
+        setDirty(false);
         router.refresh();
         return;
       }
@@ -40,7 +51,8 @@ export function BusinessProfileForm({ profile }: { profile: BusinessProfile }) {
   }
 
   return (
-    <form onSubmit={submit} onChange={() => setState('idle')} className="space-y-3.5" noValidate>
+    <form onSubmit={submit} onChange={changed} className="space-y-3.5" noValidate>
+      {leaveGuard}
       {failure ? <FormError>{t(`errors.${failure}`)}</FormError> : null}
       <Field
         label={t('settings.businessName')}
@@ -64,7 +76,12 @@ export function BusinessProfileForm({ profile }: { profile: BusinessProfile }) {
         maxLength={200}
       />
       <div className="flex items-center gap-3">
-        <Button type="submit" variant="primary" disabled={state === 'saving'}>
+        <Button
+          type="submit"
+          variant="primary"
+          disabled={state === 'saving' || !dirty}
+          className="min-w-24"
+        >
           {state === 'saving' ? t('common.saving') : t('common.save')}
         </Button>
         {state === 'saved' ? (

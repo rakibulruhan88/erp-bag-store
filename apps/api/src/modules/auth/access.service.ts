@@ -5,7 +5,11 @@ import {
   isPermission,
   OWNER_ROLE_KEY,
   DEFAULT_LOCALE,
+  colorModeSchema,
+  fontScaleSchema,
+  themeNameSchema,
   type AuthUser,
+  type UserAppearance,
 } from '@bag-erp/shared';
 import { PrismaService } from '../../prisma/prisma.service.js';
 
@@ -29,6 +33,7 @@ export class AccessService {
       username: row.username,
       fullName: row.fullName,
       locale: isLocale(row.locale) ? row.locale : DEFAULT_LOCALE,
+      appearance: appearanceOf(row),
       mustChangePassword: row.mustChangePassword,
       mfa: {
         required: row.roles.some(({ role }) => role.requiresMfa),
@@ -65,6 +70,9 @@ export class AccessService {
         username: true,
         fullName: true,
         locale: true,
+        theme: true,
+        colorMode: true,
+        fontScale: true,
         mustChangePassword: true,
         roles: {
           select: {
@@ -82,4 +90,17 @@ export class AccessService {
       },
     });
   }
+}
+
+/** A stored value the code no longer knows (a theme since removed) reads as "use the default". */
+function appearanceOf(row: {
+  theme: string | null;
+  colorMode: string | null;
+  fontScale: number | null;
+}): UserAppearance {
+  return {
+    theme: themeNameSchema.safeParse(row.theme).data ?? null,
+    colorMode: colorModeSchema.safeParse(row.colorMode).data ?? null,
+    fontScale: fontScaleSchema.safeParse(row.fontScale).data ?? null,
+  };
 }

@@ -15,6 +15,7 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Everything except the API proxy, Next's own files and the sign-in page.
-  matcher: ['/((?!api/|_next/|favicon.ico|login).*)'],
+  // Everything except the API proxy, Next's own files, the default icon
+  // (the sign-in page's tab shows it) and the sign-in page.
+  matcher: ['/((?!api/|_next/|favicon.ico|default-icon.svg|login).*)'],
 };

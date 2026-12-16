@@ -1,7 +1,7 @@
 'use client';
 
 import type { StockLevelPage, StockRow } from '@bag-erp/shared';
-import { ArrowUpRight, ChevronDown, ChevronRight } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, ChevronRight, TriangleAlert } from 'lucide-react';
 import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
 import { useState } from 'react';
@@ -11,6 +11,7 @@ import { cn } from '@/lib/cn';
 import { formatNumber } from '@/lib/format';
 import { ReorderLevelInput } from './reorder-level-input';
 import { groupStock, isLow, needingStockAt, type StockGroup } from './stock-groups';
+import { LocationDot } from '@/components/location-dot';
 
 type Location = StockLevelPage['locations'][number];
 
@@ -60,13 +61,34 @@ export function StockTable({
       className={cn(
         'text-right align-middle tabular-nums',
         strong && 'font-medium',
-        qty === 0 && 'text-muted-foreground',
-        qty > 0 && low && 'font-medium text-warning',
+        qty === 0 && !low && 'text-muted-foreground',
+        low && 'font-medium',
+        low && (qty === 0 ? 'text-danger' : 'text-warning'),
       )}
     >
-      {n(qty)}
+      {low ? (
+        // Never colour alone: a sign beside the figure, and the word for it.
+        <span
+          className="inline-flex items-center gap-1"
+          title={qty === 0 ? t('stock.badgeOut') : t('stock.badgeLow')}
+        >
+          <TriangleAlert className="size-3.5" aria-hidden />
+          <span className="sr-only">{qty === 0 ? t('stock.badgeOut') : t('stock.badgeLow')}</span>
+          {n(qty)}
+        </span>
+      ) : (
+        n(qty)
+      )}
     </Td>
   );
+
+  /** On a phone the Total column is out of sight, so the sum sits under the name. */
+  const phoneTotal = (total: number) =>
+    location ? null : (
+      <span className="block text-xs font-medium tabular-nums md:hidden">
+        {t('stock.totalOf', { count: n(total) })}
+      </span>
+    );
 
   const statusBadge = (qty: number, low: boolean) =>
     qty === 0 ? (
@@ -82,7 +104,7 @@ export function StockTable({
     const label = [row.productName, row.variantLabel].filter(Boolean).join(' · ');
     return (
       <Tr key={row.variantId} className={cn(nested && 'bg-surface-muted/50')}>
-        <Td className={cn('align-middle', nested && 'pl-12')}>
+        <Td className={cn('align-middle', nested ? 'pl-12' : 'pl-9')}>
           {nested ? (
             <span className="block">{row.variantLabel || t('stock.single')}</span>
           ) : (
@@ -100,6 +122,7 @@ export function StockTable({
               {row.sku}
             </Link>
           </span>
+          {phoneTotal(row.total)}
         </Td>
         {location ? (
           <>
@@ -125,7 +148,9 @@ export function StockTable({
             {locations.map((item) =>
               quantityCell(row.quantities[item.id] ?? 0, isLow(row, item.id), item.id),
             )}
-            <Td className="text-right align-middle font-medium tabular-nums">{n(row.total)}</Td>
+            <Td className="text-right align-middle font-medium tabular-nums max-md:hidden">
+              {n(row.total)}
+            </Td>
           </>
         )}
       </Tr>
@@ -158,13 +183,14 @@ export function StockTable({
                 <span className="block text-xs text-muted-foreground">
                   {t('stock.variantCount', { count: group.variants.length })}
                 </span>
+                {phoneTotal(total)}
               </span>
             </button>
             <Link
               href={`/products/${group.productId}`}
               aria-label={t('stock.openProduct', { name: group.productName })}
               title={t('stock.openProduct', { name: group.productName })}
-              className="relative rounded-md p-1 text-muted-foreground transition-colors duration-150 after:absolute after:top-1/2 after:left-1/2 after:size-8 after:-translate-1/2 hover:bg-foreground/5 hover:text-foreground"
+              className="relative ml-auto rounded-md p-1 text-muted-foreground transition-colors duration-150 after:absolute after:top-1/2 after:left-1/2 after:size-8 after:-translate-1/2 hover:bg-foreground/5 hover:text-foreground"
             >
               <ArrowUpRight className="size-4" aria-hidden />
             </Link>
@@ -191,7 +217,9 @@ export function StockTable({
             {locations.map((item) =>
               quantityCell(group.quantities[item.id] ?? 0, group.lowAt.has(item.id), item.id),
             )}
-            <Td className="text-right align-middle font-medium tabular-nums">{n(total)}</Td>
+            <Td className="text-right align-middle font-medium tabular-nums max-md:hidden">
+              {n(total)}
+            </Td>
           </>
         )}
       </Tr>
@@ -212,10 +240,13 @@ export function StockTable({
           <>
             {locations.map((item) => (
               <Th key={item.id} className="text-right" title={item.name}>
-                {item.code}
+                <span className="inline-flex items-center gap-1.5">
+                  <LocationDot locationId={item.id} />
+                  {item.code}
+                </span>
               </Th>
             ))}
-            <Th className="text-right">{t('stock.total')}</Th>
+            <Th className="text-right max-md:hidden">{t('stock.total')}</Th>
           </>
         )}
       </TableHead>

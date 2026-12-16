@@ -83,6 +83,8 @@ services:
       context: ../..
       dockerfile: infra/production/Dockerfile
       target: web
+      args:
+        NEXT_DEPLOYMENT_ID: ${DEPLOYMENT_ID:-}
     image: bag-erp-web
     restart: unless-stopped
     environment:

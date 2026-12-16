@@ -7,6 +7,8 @@ import {
   supplierPaymentSchema,
   supplierSchema,
   supplierStatementSchema,
+  addDays,
+  shopToday,
   type Permission,
 } from '@bag-erp/shared';
 import request from 'supertest';
@@ -25,9 +27,9 @@ const {
   STOCK_APPROVE,
 } = PERMISSIONS;
 
-const today = () => new Date().toISOString().slice(0, 10);
-const daysAgo = (days: number) =>
-  new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+// Dates in the shop's calendar (UTC+6), as the API counts them.
+const today = () => shopToday();
+const daysAgo = (days: number) => addDays(shopToday(), -days);
 
 describe('Purchasing', () => {
   let context: TestApp;
@@ -292,7 +294,7 @@ describe('Purchasing', () => {
       expect(receipt.lines.map((line) => line.landedUnitCost)).toEqual(['615.0000', '1230.0000']);
       expect(await avgCost(black)).toBe('615.00');
 
-      const due = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+      const due = addDays(today(), 30);
       expect(receipt.dueDate).toBe(due);
       // Not due for a month: owed, but not overdue.
       expect(await supplierOf(supplier.id)).toMatchObject({ balance: '12300.00', overdue: '0.00' });
@@ -474,7 +476,7 @@ describe('Purchasing', () => {
       expect(paid).toMatchObject({ number: 'SPY-00001', amount: '1000.00', status: 'POSTED' });
       expect((await supplierOf(supplier.id)).balance).toBe('2000.00');
 
-      const tomorrow = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+      const tomorrow = addDays(today(), 1);
       expect(reasonOf((await pay(accountant, tomorrow).expect(400)).body)).toBe('DATE_IN_FUTURE');
       // Refused: no two-step sign-in (401) and no permission (403) either way.
       const refused = await pay(keeper);

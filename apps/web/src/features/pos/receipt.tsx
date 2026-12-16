@@ -3,6 +3,7 @@
 import type { Sale } from '@bag-erp/shared';
 import { useFormatter, useLocale, useTranslations } from 'next-intl';
 import { Portal } from 'radix-ui';
+import { PrintedLogo } from '@/components/brand';
 import { formatMoney, formatNumber } from '@/lib/format';
 import { showsDue } from './customer-due';
 
@@ -36,6 +37,7 @@ export function ReceiptPrint({
       <style>{`@page { size: 80mm auto; margin: 4mm 3mm; } @media print { html, body { background: #fff; } }`}</style>
       <div className="w-full text-xs leading-snug text-black">
         <div className="text-center">
+          <PrintedLogo className="mx-auto mb-1 h-12 max-w-40 grayscale" />
           <p className="text-sm font-semibold">{business.name || t('app.name')}</p>
           {business.address ? <p>{business.address}</p> : null}
           {business.phone ? <p className="tabular-nums">{business.phone}</p> : null}

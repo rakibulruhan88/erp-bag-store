@@ -1,4 +1,10 @@
-import { hasPermission, PERMISSIONS } from '@bag-erp/shared';
+import {
+  hasPermission,
+  PERMISSIONS,
+  SALE_PAYMENT_METHODS,
+  SELLING_LOCATION_TYPES,
+  type SalePaymentMethod,
+} from '@bag-erp/shared';
 import { CalendarDays, ReceiptText, ShoppingBag } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -7,6 +13,7 @@ import { AccessDenied } from '@/components/ui/access-denied';
 import { Button } from '@/components/ui/button';
 import { ButtonLink } from '@/components/ui/button-link';
 import { Card, CardNotice } from '@/components/ui/card';
+import { ClearFilter } from '@/components/ui/clear-filter';
 import { Input } from '@/components/ui/input';
 import { PageHeader } from '@/components/ui/page-header';
 import { Pagination } from '@/components/ui/pagination';
@@ -16,6 +23,7 @@ import { Table, TableHead, Td, Th, Tr } from '@/components/ui/table';
 import { serverApi } from '@/lib/api';
 import { formatMoney, formatNumber } from '@/lib/format';
 import { requireUser } from '@/lib/session';
+import { LocationDot } from '@/components/location-dot';
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('salesList');
@@ -23,6 +31,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+/** Always in the counter's order, however the payments were typed in. */
+const inOrder = (methods: SalePaymentMethod[]) =>
+  SALE_PAYMENT_METHODS.filter((method) => methods.includes(method));
 
 const UUID = /^[0-9a-f-]{36}$/i;
 
@@ -62,8 +74,13 @@ export default async function SalesPage({
     api.GET('/api/v1/locations'),
   ]);
   const rows = data?.items ?? [];
-  const stores = (places?.locations ?? []).filter((place) => place.type === 'STORE');
+  // Sales are made at the stores and the warehouse.
+  const sellers = (places?.locations ?? []).filter((place) =>
+    SELLING_LOCATION_TYPES.some((type) => type === place.type),
+  );
   const filtered = Object.values(filters).some(Boolean);
+  // Every row is this customer's, so the first one names them.
+  const customerName = filters.customerId ? rows[0]?.customer?.name : undefined;
 
   return (
     <>
@@ -98,15 +115,15 @@ export default async function SalesPage({
               name="search"
               defaultValue={filters.search}
               placeholder="INV-"
-              className="w-36"
+              className="w-32"
             />
           </label>
-          {stores.length > 1 ? (
+          {sellers.length > 1 ? (
             <label className="block space-y-1">
-              <span className="block text-xs text-muted-foreground">{t('salesList.store')}</span>
-              <Select name="locationId" defaultValue={filters.locationId ?? ''} className="w-40">
-                <option value="">{t('salesList.allStores')}</option>
-                {stores.map((place) => (
+              <span className="block text-xs text-muted-foreground">{t('stock.location')}</span>
+              <Select name="locationId" defaultValue={filters.locationId ?? ''} className="w-36">
+                <option value="">{t('stock.allLocations')}</option>
+                {sellers.map((place) => (
                   <option key={place.id} value={place.id}>
                     {place.name}
                   </option>
@@ -116,21 +133,36 @@ export default async function SalesPage({
           ) : null}
           <label className="block space-y-1">
             <span className="block text-xs text-muted-foreground">{t('salesList.from')}</span>
-            <Input type="date" name="from" defaultValue={filters.from} className="w-40" />
+            <Input type="date" name="from" defaultValue={filters.from} className="w-36" />
           </label>
           <label className="block space-y-1">
             <span className="block text-xs text-muted-foreground">{t('salesList.to')}</span>
-            <Input type="date" name="to" defaultValue={filters.to} className="w-40" />
+            <Input type="date" name="to" defaultValue={filters.to} className="w-36" />
           </label>
           <Button type="submit">{t('common.filter')}</Button>
+          {filtered ? <ClearFilter href="/sales" /> : null}
         </form>
+        {filters.customerId ? (
+          <p className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-border bg-info-subtle px-4 py-2 text-info">
+            <span>
+              {customerName
+                ? t('salesList.onlyCustomer', { name: customerName })
+                : t('salesList.onlyOneCustomer')}
+            </span>
+            <Link href="/sales" className="font-medium underline underline-offset-2">
+              {t('salesList.showAll')}
+            </Link>
+          </p>
+        ) : null}
         {rows.length === 0 ? (
           <CardNotice
             flat
             icon={<ReceiptText aria-hidden />}
-            title={t('salesList.emptyTitle')}
+            title={filtered ? t('salesList.noMatchTitle') : t('salesList.emptyTitle')}
             action={
-              !filtered && hasPermission(me, PERMISSIONS.SALE_CREATE) ? (
+              filtered ? (
+                <ButtonLink href="/sales">{t('common.clearFilter')}</ButtonLink>
+              ) : hasPermission(me, PERMISSIONS.SALE_CREATE) ? (
                 <ButtonLink href="/pos" variant="primary">
                   <ShoppingBag aria-hidden />
                   {t('salesList.openPos')}
@@ -138,15 +170,15 @@ export default async function SalesPage({
               ) : null
             }
           >
-            {t('salesList.emptyBody')}
+            {filtered ? t('salesList.noMatchBody') : t('salesList.emptyBody')}
           </CardNotice>
         ) : (
           <Table>
             <TableHead>
               <Th>{t('salesList.sale')}</Th>
-              <Th>{t('salesList.store')}</Th>
-              <Th>{t('salesList.items')}</Th>
-              <Th>{t('salesList.paidBy')}</Th>
+              <Th className="max-md:hidden">{t('stock.location')}</Th>
+              <Th className="max-md:hidden">{t('salesList.items')}</Th>
+              <Th className="max-md:hidden">{t('salesList.paidBy')}</Th>
               <Th className="text-right">{t('salesList.total')}</Th>
             </TableHead>
             <tbody>
@@ -173,14 +205,32 @@ export default async function SalesPage({
                         timeStyle: 'short',
                       })}
                     </span>
+                    {/* On a phone the other columns fold in here, so the total stays in sight. */}
+                    <span className="mt-1 flex items-center gap-1.5 text-xs md:hidden">
+                      <LocationDot locationId={row.location.id} />
+                      {row.location.name}
+                    </span>
+                    <span className="block text-xs text-muted-foreground md:hidden">
+                      {inOrder(row.methods)
+                        .map((method) => t(`pos.methods.${method}`))
+                        .join(', ')}
+                    </span>
+                    {row.customer ? (
+                      <span className="block max-w-48 truncate text-xs md:hidden">
+                        {row.customer.name}
+                      </span>
+                    ) : null}
                   </Td>
-                  <Td className="whitespace-nowrap">
-                    {row.location.name}
+                  <Td className="whitespace-nowrap max-md:hidden">
+                    <span className="flex items-center gap-1.5">
+                      <LocationDot locationId={row.location.id} />
+                      {row.location.name}
+                    </span>
                     <span className="block text-xs text-muted-foreground">
                       {row.cashier?.fullName ?? '—'}
                     </span>
                   </Td>
-                  <Td className="max-w-56 truncate">
+                  <Td className="max-w-56 truncate max-md:hidden">
                     {row.firstItem}
                     {row.lineCount > 1 ? (
                       <span className="text-muted-foreground">
@@ -189,8 +239,10 @@ export default async function SalesPage({
                       </span>
                     ) : null}
                   </Td>
-                  <Td className="text-muted-foreground">
-                    {row.methods.map((method) => t(`pos.methods.${method}`)).join(', ')}
+                  <Td className="text-muted-foreground max-md:hidden">
+                    {inOrder(row.methods)
+                      .map((method) => t(`pos.methods.${method}`))
+                      .join(', ')}
                     {row.customer ? (
                       <Link
                         href={`/customers/${row.customer.id}`}

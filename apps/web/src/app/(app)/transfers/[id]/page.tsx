@@ -15,6 +15,7 @@ import {
 } from '@/features/transfers/transfer-workbench';
 import { serverApi } from '@/lib/api';
 import { requireUser } from '@/lib/session';
+import { LocationDot } from '@/components/location-dot';
 
 const UUID = /^[0-9a-f-]{36}$/i;
 
@@ -135,9 +136,15 @@ export default async function TransferPage({ params }: { params: Promise<{ id: s
         </span>
       </div>
       <p className="mb-4 flex flex-wrap items-center gap-1.5 text-base">
-        <span className="font-medium">{transfer.from.name}</span>
+        <span className="inline-flex items-center gap-1.5 font-medium">
+          <LocationDot locationId={transfer.from.id} />
+          {transfer.from.name}
+        </span>
         <ArrowRight className="size-4 text-muted-foreground" aria-hidden />
-        <span className="font-medium">{transfer.to.name}</span>
+        <span className="inline-flex items-center gap-1.5 font-medium">
+          <LocationDot locationId={transfer.to.id} />
+          {transfer.to.name}
+        </span>
         {waiting ? <span className="ml-2 text-muted-foreground">{waiting}</span> : null}
       </p>
       <div className="grid items-start gap-4 lg:grid-cols-main-aside">

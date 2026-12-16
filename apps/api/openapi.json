@@ -326,6 +326,49 @@
                                 "en"
                               ]
                             },
+                            "appearance": {
+                              "type": "object",
+                              "properties": {
+                                "theme": {
+                                  "nullable": true,
+                                  "type": "string",
+                                  "enum": [
+                                    "classic",
+                                    "ocean",
+                                    "forest",
+                                    "sunrise",
+                                    "rose",
+                                    "royal",
+                                    "leather",
+                                    "minimal",
+                                    "mint",
+                                    "festival",
+                                    "custom"
+                                  ]
+                                },
+                                "colorMode": {
+                                  "nullable": true,
+                                  "type": "string",
+                                  "enum": [
+                                    "light",
+                                    "dark",
+                                    "system"
+                                  ]
+                                },
+                                "fontScale": {
+                                  "nullable": true,
+                                  "type": "integer",
+                                  "minimum": 80,
+                                  "maximum": 150
+                                }
+                              },
+                              "required": [
+                                "theme",
+                                "colorMode",
+                                "fontScale"
+                              ],
+                              "additionalProperties": false
+                            },
                             "mustChangePassword": {
                               "type": "boolean"
                             },
@@ -457,6 +500,7 @@
                             "username",
                             "fullName",
                             "locale",
+                            "appearance",
                             "mustChangePassword",
                             "mfa",
                             "grants"
@@ -540,6 +584,49 @@
                         "en"
                       ]
                     },
+                    "appearance": {
+                      "type": "object",
+                      "properties": {
+                        "theme": {
+                          "nullable": true,
+                          "type": "string",
+                          "enum": [
+                            "classic",
+                            "ocean",
+                            "forest",
+                            "sunrise",
+                            "rose",
+                            "royal",
+                            "leather",
+                            "minimal",
+                            "mint",
+                            "festival",
+                            "custom"
+                          ]
+                        },
+                        "colorMode": {
+                          "nullable": true,
+                          "type": "string",
+                          "enum": [
+                            "light",
+                            "dark",
+                            "system"
+                          ]
+                        },
+                        "fontScale": {
+                          "nullable": true,
+                          "type": "integer",
+                          "minimum": 80,
+                          "maximum": 150
+                        }
+                      },
+                      "required": [
+                        "theme",
+                        "colorMode",
+                        "fontScale"
+                      ],
+                      "additionalProperties": false
+                    },
                     "mustChangePassword": {
                       "type": "boolean"
                     },
@@ -671,6 +758,7 @@
                     "username",
                     "fullName",
                     "locale",
+                    "appearance",
                     "mustChangePassword",
                     "mfa",
                     "grants"
@@ -745,11 +833,40 @@
                       "bn",
                       "en"
                     ]
+                  },
+                  "theme": {
+                    "nullable": true,
+                    "type": "string",
+                    "enum": [
+                      "classic",
+                      "ocean",
+                      "forest",
+                      "sunrise",
+                      "rose",
+                      "royal",
+                      "leather",
+                      "minimal",
+                      "mint",
+                      "festival",
+                      "custom"
+                    ]
+                  },
+                  "colorMode": {
+                    "nullable": true,
+                    "type": "string",
+                    "enum": [
+                      "light",
+                      "dark",
+                      "system"
+                    ]
+                  },
+                  "fontScale": {
+                    "nullable": true,
+                    "type": "integer",
+                    "minimum": 80,
+                    "maximum": 150
                   }
-                },
-                "required": [
-                  "locale"
-                ]
+                }
               }
             }
           }
@@ -777,6 +894,49 @@
                         "bn",
                         "en"
                       ]
+                    },
+                    "appearance": {
+                      "type": "object",
+                      "properties": {
+                        "theme": {
+                          "nullable": true,
+                          "type": "string",
+                          "enum": [
+                            "classic",
+                            "ocean",
+                            "forest",
+                            "sunrise",
+                            "rose",
+                            "royal",
+                            "leather",
+                            "minimal",
+                            "mint",
+                            "festival",
+                            "custom"
+                          ]
+                        },
+                        "colorMode": {
+                          "nullable": true,
+                          "type": "string",
+                          "enum": [
+                            "light",
+                            "dark",
+                            "system"
+                          ]
+                        },
+                        "fontScale": {
+                          "nullable": true,
+                          "type": "integer",
+                          "minimum": 80,
+                          "maximum": 150
+                        }
+                      },
+                      "required": [
+                        "theme",
+                        "colorMode",
+                        "fontScale"
+                      ],
+                      "additionalProperties": false
                     },
                     "mustChangePassword": {
                       "type": "boolean"
@@ -909,6 +1069,7 @@
                     "username",
                     "fullName",
                     "locale",
+                    "appearance",
                     "mustChangePassword",
                     "mfa",
                     "grants"
@@ -919,7 +1080,7 @@
             }
           }
         },
-        "summary": "Change your own language",
+        "summary": "Change your own language, theme, light or dark, and text size",
         "tags": [
           "auth"
         ]
@@ -1147,6 +1308,49 @@
                                 "en"
                               ]
                             },
+                            "appearance": {
+                              "type": "object",
+                              "properties": {
+                                "theme": {
+                                  "nullable": true,
+                                  "type": "string",
+                                  "enum": [
+                                    "classic",
+                                    "ocean",
+                                    "forest",
+                                    "sunrise",
+                                    "rose",
+                                    "royal",
+                                    "leather",
+                                    "minimal",
+                                    "mint",
+                                    "festival",
+                                    "custom"
+                                  ]
+                                },
+                                "colorMode": {
+                                  "nullable": true,
+                                  "type": "string",
+                                  "enum": [
+                                    "light",
+                                    "dark",
+                                    "system"
+                                  ]
+                                },
+                                "fontScale": {
+                                  "nullable": true,
+                                  "type": "integer",
+                                  "minimum": 80,
+                                  "maximum": 150
+                                }
+                              },
+                              "required": [
+                                "theme",
+                                "colorMode",
+                                "fontScale"
+                              ],
+                              "additionalProperties": false
+                            },
                             "mustChangePassword": {
                               "type": "boolean"
                             },
@@ -1278,6 +1482,7 @@
                             "username",
                             "fullName",
                             "locale",
+                            "appearance",
                             "mustChangePassword",
                             "mfa",
                             "grants"
@@ -12162,7 +12367,18 @@
     "/api/v1/settings/business": {
       "get": {
         "operationId": "getBusinessProfile",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "locationId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "",
@@ -12195,7 +12411,7 @@
             }
           }
         },
-        "summary": "The business's name and contacts",
+        "summary": "The business's name and contacts, or as printed at one place",
         "tags": [
           "settings"
         ]
@@ -12265,6 +12481,334 @@
           }
         },
         "summary": "Change the business's details",
+        "tags": [
+          "settings"
+        ]
+      }
+    },
+    "/api/v1/settings/branding": {
+      "get": {
+        "operationId": "getBranding",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "logo": {
+                      "nullable": true,
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        },
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "IMAGE",
+                            "VIDEO"
+                          ]
+                        },
+                        "mimeType": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "sizeBytes": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "width": {
+                          "nullable": true,
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
+                        "height": {
+                          "nullable": true,
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
+                        "hasThumbnail": {
+                          "type": "boolean"
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "kind",
+                        "mimeType",
+                        "name",
+                        "sizeBytes",
+                        "width",
+                        "height",
+                        "hasThumbnail",
+                        "createdAt"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "icon": {
+                      "nullable": true,
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        },
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "IMAGE",
+                            "VIDEO"
+                          ]
+                        },
+                        "mimeType": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "sizeBytes": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "width": {
+                          "nullable": true,
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
+                        "height": {
+                          "nullable": true,
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
+                        "hasThumbnail": {
+                          "type": "boolean"
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "kind",
+                        "mimeType",
+                        "name",
+                        "sizeBytes",
+                        "width",
+                        "height",
+                        "hasThumbnail",
+                        "createdAt"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "logo",
+                    "icon"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "summary": "The business's logo and icon",
+        "tags": [
+          "settings"
+        ]
+      },
+      "put": {
+        "operationId": "setBranding",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "logoId": {
+                    "nullable": true,
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "iconId": {
+                    "nullable": true,
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  }
+                },
+                "required": [
+                  "logoId",
+                  "iconId"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "logo": {
+                      "nullable": true,
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        },
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "IMAGE",
+                            "VIDEO"
+                          ]
+                        },
+                        "mimeType": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "sizeBytes": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "width": {
+                          "nullable": true,
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
+                        "height": {
+                          "nullable": true,
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
+                        "hasThumbnail": {
+                          "type": "boolean"
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "kind",
+                        "mimeType",
+                        "name",
+                        "sizeBytes",
+                        "width",
+                        "height",
+                        "hasThumbnail",
+                        "createdAt"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "icon": {
+                      "nullable": true,
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        },
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "IMAGE",
+                            "VIDEO"
+                          ]
+                        },
+                        "mimeType": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "sizeBytes": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "width": {
+                          "nullable": true,
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
+                        "height": {
+                          "nullable": true,
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
+                        "hasThumbnail": {
+                          "type": "boolean"
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "kind",
+                        "mimeType",
+                        "name",
+                        "sizeBytes",
+                        "width",
+                        "height",
+                        "hasThumbnail",
+                        "createdAt"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "logo",
+                    "icon"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "summary": "Change the business's logo and icon",
         "tags": [
           "settings"
         ]
@@ -12394,6 +12938,275 @@
         ]
       }
     },
+    "/api/v1/settings/appearance": {
+      "get": {
+        "operationId": "getAppearanceSettings",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "defaultTheme": {
+                      "type": "string",
+                      "enum": [
+                        "classic",
+                        "ocean",
+                        "forest",
+                        "sunrise",
+                        "rose",
+                        "royal",
+                        "leather",
+                        "minimal",
+                        "mint",
+                        "festival",
+                        "custom"
+                      ]
+                    },
+                    "defaultMode": {
+                      "type": "string",
+                      "enum": [
+                        "light",
+                        "dark",
+                        "system"
+                      ]
+                    },
+                    "lockTheme": {
+                      "type": "boolean"
+                    },
+                    "festival": {
+                      "nullable": true,
+                      "type": "object",
+                      "properties": {
+                        "theme": {
+                          "type": "string",
+                          "enum": [
+                            "classic",
+                            "ocean",
+                            "forest",
+                            "sunrise",
+                            "rose",
+                            "royal",
+                            "leather",
+                            "minimal",
+                            "mint",
+                            "festival",
+                            "custom"
+                          ]
+                        },
+                        "until": {
+                          "type": "string",
+                          "format": "date",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                        }
+                      },
+                      "required": [
+                        "theme",
+                        "until"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "brandColor": {
+                      "nullable": true,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "defaultTheme",
+                    "defaultMode",
+                    "lockTheme",
+                    "festival",
+                    "brandColor"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "summary": "The business's colour theme, light or dark, lock and festival theme",
+        "tags": [
+          "settings"
+        ]
+      },
+      "put": {
+        "operationId": "setAppearanceSettings",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "defaultTheme": {
+                    "type": "string",
+                    "enum": [
+                      "classic",
+                      "ocean",
+                      "forest",
+                      "sunrise",
+                      "rose",
+                      "royal",
+                      "leather",
+                      "minimal",
+                      "mint",
+                      "festival",
+                      "custom"
+                    ]
+                  },
+                  "defaultMode": {
+                    "type": "string",
+                    "enum": [
+                      "light",
+                      "dark",
+                      "system"
+                    ]
+                  },
+                  "lockTheme": {
+                    "type": "boolean"
+                  },
+                  "festival": {
+                    "nullable": true,
+                    "type": "object",
+                    "properties": {
+                      "theme": {
+                        "type": "string",
+                        "enum": [
+                          "classic",
+                          "ocean",
+                          "forest",
+                          "sunrise",
+                          "rose",
+                          "royal",
+                          "leather",
+                          "minimal",
+                          "mint",
+                          "festival",
+                          "custom"
+                        ]
+                      },
+                      "until": {
+                        "type": "string",
+                        "format": "date",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                      }
+                    },
+                    "required": [
+                      "theme",
+                      "until"
+                    ]
+                  },
+                  "brandColor": {
+                    "nullable": true,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "defaultTheme",
+                  "defaultMode",
+                  "lockTheme",
+                  "festival",
+                  "brandColor"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "defaultTheme": {
+                      "type": "string",
+                      "enum": [
+                        "classic",
+                        "ocean",
+                        "forest",
+                        "sunrise",
+                        "rose",
+                        "royal",
+                        "leather",
+                        "minimal",
+                        "mint",
+                        "festival",
+                        "custom"
+                      ]
+                    },
+                    "defaultMode": {
+                      "type": "string",
+                      "enum": [
+                        "light",
+                        "dark",
+                        "system"
+                      ]
+                    },
+                    "lockTheme": {
+                      "type": "boolean"
+                    },
+                    "festival": {
+                      "nullable": true,
+                      "type": "object",
+                      "properties": {
+                        "theme": {
+                          "type": "string",
+                          "enum": [
+                            "classic",
+                            "ocean",
+                            "forest",
+                            "sunrise",
+                            "rose",
+                            "royal",
+                            "leather",
+                            "minimal",
+                            "mint",
+                            "festival",
+                            "custom"
+                          ]
+                        },
+                        "until": {
+                          "type": "string",
+                          "format": "date",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                        }
+                      },
+                      "required": [
+                        "theme",
+                        "until"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "brandColor": {
+                      "nullable": true,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "defaultTheme",
+                    "defaultMode",
+                    "lockTheme",
+                    "festival",
+                    "brandColor"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "summary": "Change the business's look",
+        "tags": [
+          "settings"
+        ]
+      }
+    },
     "/api/v1/settings/controls": {
       "get": {
         "operationId": "getControlSettings",
@@ -12508,13 +13321,28 @@
                               "FACTORY",
                               "STORE"
                             ]
+                          },
+                          "mark": {
+                            "nullable": true,
+                            "type": "string",
+                            "enum": [
+                              "blue",
+                              "teal",
+                              "green",
+                              "amber",
+                              "orange",
+                              "pink",
+                              "violet",
+                              "slate"
+                            ]
                           }
                         },
                         "required": [
                           "id",
                           "code",
                           "name",
-                          "type"
+                          "type",
+                          "mark"
                         ],
                         "additionalProperties": false
                       }
@@ -12530,6 +13358,750 @@
           }
         },
         "summary": "The places the business operates from",
+        "tags": [
+          "locations"
+        ]
+      },
+      "post": {
+        "operationId": "createLocation",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "type": "string",
+                    "pattern": "^[A-Z][A-Z0-9]{0,9}$"
+                  },
+                  "name": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 100
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "STORE",
+                      "WAREHOUSE",
+                      "FACTORY"
+                    ]
+                  },
+                  "mark": {
+                    "nullable": true,
+                    "type": "string",
+                    "enum": [
+                      "blue",
+                      "teal",
+                      "green",
+                      "amber",
+                      "orange",
+                      "pink",
+                      "violet",
+                      "slate"
+                    ]
+                  },
+                  "phone": {
+                    "type": "string",
+                    "maxLength": 30
+                  },
+                  "address": {
+                    "type": "string",
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "code",
+                  "name",
+                  "type",
+                  "mark",
+                  "phone",
+                  "address"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "HEAD_OFFICE",
+                        "WAREHOUSE",
+                        "FACTORY",
+                        "STORE"
+                      ]
+                    },
+                    "mark": {
+                      "nullable": true,
+                      "type": "string",
+                      "enum": [
+                        "blue",
+                        "teal",
+                        "green",
+                        "amber",
+                        "orange",
+                        "pink",
+                        "violet",
+                        "slate"
+                      ]
+                    },
+                    "isActive": {
+                      "type": "boolean"
+                    },
+                    "phone": {
+                      "type": "string"
+                    },
+                    "address": {
+                      "type": "string"
+                    },
+                    "used": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "code",
+                    "name",
+                    "type",
+                    "mark",
+                    "isActive",
+                    "phone",
+                    "address",
+                    "used"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "summary": "Add a store, warehouse or factory",
+        "tags": [
+          "locations"
+        ]
+      }
+    },
+    "/api/v1/locations/marks": {
+      "get": {
+        "operationId": "listLocationMarks",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "marks": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "locationId": {
+                            "type": "string"
+                          },
+                          "mark": {
+                            "type": "string",
+                            "enum": [
+                              "blue",
+                              "teal",
+                              "green",
+                              "amber",
+                              "orange",
+                              "pink",
+                              "violet",
+                              "slate"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "locationId",
+                          "mark"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "marks"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "summary": "Each place's colour dot",
+        "tags": [
+          "locations"
+        ]
+      }
+    },
+    "/api/v1/locations/{id}/mark": {
+      "put": {
+        "operationId": "setLocationMark",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "mark": {
+                    "nullable": true,
+                    "type": "string",
+                    "enum": [
+                      "blue",
+                      "teal",
+                      "green",
+                      "amber",
+                      "orange",
+                      "pink",
+                      "violet",
+                      "slate"
+                    ]
+                  }
+                },
+                "required": [
+                  "mark"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "HEAD_OFFICE",
+                        "WAREHOUSE",
+                        "FACTORY",
+                        "STORE"
+                      ]
+                    },
+                    "mark": {
+                      "nullable": true,
+                      "type": "string",
+                      "enum": [
+                        "blue",
+                        "teal",
+                        "green",
+                        "amber",
+                        "orange",
+                        "pink",
+                        "violet",
+                        "slate"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "code",
+                    "name",
+                    "type",
+                    "mark"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "summary": "Change a place's colour dot",
+        "tags": [
+          "locations"
+        ]
+      }
+    },
+    "/api/v1/locations/manage": {
+      "get": {
+        "operationId": "listManagedLocations",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "locations": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                          },
+                          "code": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "HEAD_OFFICE",
+                              "WAREHOUSE",
+                              "FACTORY",
+                              "STORE"
+                            ]
+                          },
+                          "mark": {
+                            "nullable": true,
+                            "type": "string",
+                            "enum": [
+                              "blue",
+                              "teal",
+                              "green",
+                              "amber",
+                              "orange",
+                              "pink",
+                              "violet",
+                              "slate"
+                            ]
+                          },
+                          "isActive": {
+                            "type": "boolean"
+                          },
+                          "phone": {
+                            "type": "string"
+                          },
+                          "address": {
+                            "type": "string"
+                          },
+                          "used": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "code",
+                          "name",
+                          "type",
+                          "mark",
+                          "isActive",
+                          "phone",
+                          "address",
+                          "used"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "locations"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "summary": "Every place, closed ones too, for the settings page",
+        "tags": [
+          "locations"
+        ]
+      }
+    },
+    "/api/v1/locations/{id}": {
+      "patch": {
+        "operationId": "updateLocation",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 100
+                  },
+                  "mark": {
+                    "nullable": true,
+                    "type": "string",
+                    "enum": [
+                      "blue",
+                      "teal",
+                      "green",
+                      "amber",
+                      "orange",
+                      "pink",
+                      "violet",
+                      "slate"
+                    ]
+                  },
+                  "phone": {
+                    "type": "string",
+                    "maxLength": 30
+                  },
+                  "address": {
+                    "type": "string",
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "name",
+                  "mark",
+                  "phone",
+                  "address"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "HEAD_OFFICE",
+                        "WAREHOUSE",
+                        "FACTORY",
+                        "STORE"
+                      ]
+                    },
+                    "mark": {
+                      "nullable": true,
+                      "type": "string",
+                      "enum": [
+                        "blue",
+                        "teal",
+                        "green",
+                        "amber",
+                        "orange",
+                        "pink",
+                        "violet",
+                        "slate"
+                      ]
+                    },
+                    "isActive": {
+                      "type": "boolean"
+                    },
+                    "phone": {
+                      "type": "string"
+                    },
+                    "address": {
+                      "type": "string"
+                    },
+                    "used": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "code",
+                    "name",
+                    "type",
+                    "mark",
+                    "isActive",
+                    "phone",
+                    "address",
+                    "used"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "summary": "Change a place's name, colour or contacts",
+        "tags": [
+          "locations"
+        ]
+      },
+      "delete": {
+        "operationId": "deleteLocation",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "summary": "Delete a place nothing has happened at",
+        "tags": [
+          "locations"
+        ]
+      }
+    },
+    "/api/v1/locations/{id}/close": {
+      "post": {
+        "operationId": "closeLocation",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "HEAD_OFFICE",
+                        "WAREHOUSE",
+                        "FACTORY",
+                        "STORE"
+                      ]
+                    },
+                    "mark": {
+                      "nullable": true,
+                      "type": "string",
+                      "enum": [
+                        "blue",
+                        "teal",
+                        "green",
+                        "amber",
+                        "orange",
+                        "pink",
+                        "violet",
+                        "slate"
+                      ]
+                    },
+                    "isActive": {
+                      "type": "boolean"
+                    },
+                    "phone": {
+                      "type": "string"
+                    },
+                    "address": {
+                      "type": "string"
+                    },
+                    "used": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "code",
+                    "name",
+                    "type",
+                    "mark",
+                    "isActive",
+                    "phone",
+                    "address",
+                    "used"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "summary": "Stop all new work at a place",
+        "tags": [
+          "locations"
+        ]
+      }
+    },
+    "/api/v1/locations/{id}/reopen": {
+      "post": {
+        "operationId": "reopenLocation",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "HEAD_OFFICE",
+                        "WAREHOUSE",
+                        "FACTORY",
+                        "STORE"
+                      ]
+                    },
+                    "mark": {
+                      "nullable": true,
+                      "type": "string",
+                      "enum": [
+                        "blue",
+                        "teal",
+                        "green",
+                        "amber",
+                        "orange",
+                        "pink",
+                        "violet",
+                        "slate"
+                      ]
+                    },
+                    "isActive": {
+                      "type": "boolean"
+                    },
+                    "phone": {
+                      "type": "string"
+                    },
+                    "address": {
+                      "type": "string"
+                    },
+                    "used": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "code",
+                    "name",
+                    "type",
+                    "mark",
+                    "isActive",
+                    "phone",
+                    "address",
+                    "used"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "summary": "Open a closed place again",
         "tags": [
           "locations"
         ]
@@ -12886,6 +14458,81 @@
         "summary": "Delete a file no product shows",
         "tags": [
           "media"
+        ]
+      }
+    },
+    "/api/v1/branding": {
+      "get": {
+        "operationId": "getPublicBranding",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "logoId": {
+                      "nullable": true,
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    },
+                    "iconId": {
+                      "nullable": true,
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "logoId",
+                    "iconId"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "summary": "The business's name and pictures",
+        "tags": [
+          "branding"
+        ]
+      }
+    },
+    "/api/v1/branding/logo": {
+      "get": {
+        "operationId": "getBrandLogo",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The picture; 404 when no logo is chosen."
+          }
+        },
+        "summary": "The business's logo",
+        "tags": [
+          "branding"
+        ]
+      }
+    },
+    "/api/v1/branding/icon": {
+      "get": {
+        "operationId": "getBrandIcon",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The picture; 404 when no icon is chosen."
+          }
+        },
+        "summary": "The business's square icon",
+        "tags": [
+          "branding"
         ]
       }
     },

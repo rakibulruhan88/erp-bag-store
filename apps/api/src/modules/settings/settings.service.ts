@@ -1,5 +1,13 @@
-import { Injectable } from '@nestjs/common';
+import { HttpStatus, Injectable } from '@nestjs/common';
 import {
+  brandingSchema,
+  DEFAULT_BRANDING,
+  type Branding,
+  type BrandingView,
+  type PublicBranding,
+  businessAppearanceSchema,
+  DEFAULT_BUSINESS_APPEARANCE,
+  type BusinessAppearance,
   businessProfileSchema,
   controlSettingsSchema,
   DEFAULT_CONTROL_SETTINGS,
@@ -15,13 +23,17 @@ import {
   type BusinessProfile,
   type SalesSettings,
 } from '@bag-erp/shared';
+import { rejection } from '../../common/errors/reject.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
 import { AuditService } from '../audit/audit.service.js';
+import { MEDIA_SELECT, presentMedia } from '../media/media.presenter.js';
 
 const BUSINESS_PROFILE = 'business.profile';
 const SALES = 'sales.rules';
 const SMS = 'sms.settings';
 const CONTROLS = 'controls';
+const APPEARANCE = 'appearance';
+const BRANDING = 'business.branding';
 
 /** The business's own details and rules, kept in the `settings` table. */
 @Injectable()
@@ -36,6 +48,27 @@ export class SettingsService {
     // A stored value that no longer fits the schema reads as empty rather than failing.
     const parsed = businessProfileSchema.safeParse(row?.value);
     return parsed.success ? parsed.data : EMPTY_BUSINESS_PROFILE;
+  }
+
+  /**
+   * The details printed at one place: its own phone and address when it has
+   * them, else the business's. The name is always the business's.
+   */
+  async businessProfileAt(locationId: string | null | undefined): Promise<BusinessProfile> {
+    const [profile, place] = await Promise.all([
+      this.businessProfile(),
+      locationId
+        ? this.prisma.location.findUnique({
+            where: { id: locationId },
+            select: { phone: true, address: true },
+          })
+        : Promise.resolve(null),
+    ]);
+    return {
+      name: profile.name,
+      phone: place?.phone ?? profile.phone,
+      address: place?.address ?? profile.address,
+    };
   }
 
   async setBusinessProfile(actor: AuthUser, input: BusinessProfile): Promise<BusinessProfile> {
@@ -142,6 +175,96 @@ export class SettingsService {
       );
     });
     return input;
+  }
+
+  async appearance(): Promise<BusinessAppearance> {
+    const row = await this.prisma.setting.findUnique({ where: { key: APPEARANCE } });
+    const parsed = businessAppearanceSchema.safeParse(row?.value);
+    return parsed.success ? parsed.data : DEFAULT_BUSINESS_APPEARANCE;
+  }
+
+  async setAppearance(actor: AuthUser, input: BusinessAppearance): Promise<BusinessAppearance> {
+    const before = await this.appearance();
+    await this.prisma.$transaction(async (tx) => {
+      await tx.setting.upsert({
+        where: { key: APPEARANCE },
+        create: { key: APPEARANCE, value: input },
+        update: { value: input },
+      });
+      await this.audit.record(
+        {
+          action: 'settings.appearance',
+          actorUserId: actor.id,
+          entityType: 'setting',
+          before,
+          after: input,
+        },
+        tx,
+      );
+    });
+    return input;
+  }
+
+  async branding(): Promise<Branding> {
+    const row = await this.prisma.setting.findUnique({ where: { key: BRANDING } });
+    const parsed = brandingSchema.safeParse(row?.value);
+    return parsed.success ? parsed.data : DEFAULT_BRANDING;
+  }
+
+  /** The branding with its pictures, for the settings page. */
+  async brandingView(): Promise<BrandingView> {
+    const { logoId, iconId } = await this.branding();
+    const ids = [logoId, iconId].filter((id): id is string => id !== null);
+    const rows = ids.length
+      ? await this.prisma.mediaFile.findMany({
+          where: { id: { in: ids } },
+          select: { ...MEDIA_SELECT, id: true },
+        })
+      : [];
+    const pick = (id: string | null) => {
+      const row = rows.find((item) => item.id === id);
+      return row ? presentMedia(row) : null;
+    };
+    return { logo: pick(logoId), icon: pick(iconId) };
+  }
+
+  /** The name and pictures anyone may see, the sign-in page included. */
+  async publicBranding(): Promise<PublicBranding> {
+    const [profile, branding] = await Promise.all([this.businessProfile(), this.branding()]);
+    return { name: profile.name, ...branding };
+  }
+
+  async setBranding(actor: AuthUser, input: Branding): Promise<BrandingView> {
+    const ids = [input.logoId, input.iconId].filter((id): id is string => id !== null);
+    const pictures = await this.prisma.mediaFile.count({
+      where: { id: { in: ids }, kind: 'IMAGE' },
+    });
+    if (pictures !== new Set(ids).size) {
+      throw rejection(
+        HttpStatus.BAD_REQUEST,
+        'MEDIA_NOT_FOUND',
+        'The chosen picture does not exist',
+      );
+    }
+    const before = await this.branding();
+    await this.prisma.$transaction(async (tx) => {
+      await tx.setting.upsert({
+        where: { key: BRANDING },
+        create: { key: BRANDING, value: input },
+        update: { value: input },
+      });
+      await this.audit.record(
+        {
+          action: 'settings.branding',
+          actorUserId: actor.id,
+          entityType: 'setting',
+          before,
+          after: input,
+        },
+        tx,
+      );
+    });
+    return this.brandingView();
   }
 
   /**

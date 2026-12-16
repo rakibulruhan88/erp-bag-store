@@ -3,6 +3,7 @@
 import type { Sale } from '@bag-erp/shared';
 import { useFormatter, useLocale, useTranslations } from 'next-intl';
 import { Portal } from 'radix-ui';
+import { PrintedLogo } from '@/components/brand';
 import { formatNumber } from '@/lib/format';
 import type { ReceiptBusiness } from './receipt';
 
@@ -22,6 +23,7 @@ export function ChallanPrint({ sale, business }: { sale: Sale; business: Receipt
       <div className="text-sm text-black">
         <header className="flex items-start justify-between gap-8 border-b border-black pb-4">
           <div>
+            <PrintedLogo className="mb-2 h-14 max-w-56" />
             <p className="text-xl font-semibold">{business.name || t('app.name')}</p>
             {business.address ? <p className="mt-1">{business.address}</p> : null}
             {business.phone ? <p className="tabular-nums">{business.phone}</p> : null}

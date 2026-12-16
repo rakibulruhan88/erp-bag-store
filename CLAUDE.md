@@ -124,6 +124,14 @@ commit the regenerated files.
   `MEDIA_TYPES` are stored; paths are built only by `MediaStorage` from keys
   it generated. Files are served by the API behind the session, never from a
   public folder.
+- Branding: the logo and square icon are the `business.branding` setting
+  (`SettingsService.branding()`, media ids). `BrandingController`
+  (`/branding`, `/branding/logo`, `/branding/icon`, `@PublicRoute()`) is the
+  only place a media file is served without a session, and only those two
+  pictures. A file used as logo or icon cannot be deleted (`MEDIA_IN_USE`).
+  The web app reads it once per page (`getBranding()`, root layout) and shows
+  it with `BrandMark`, `useBrandName()` and `PrintedLogo`; never hard-code the
+  software's name or initials in a screen.
 - Product import (`modules/catalog/import`) reads `.xlsx` only: the parser is
   pure and unit-tested, the service checks against the database, and an
   import with any issue saves nothing. Keep the example file
@@ -221,6 +229,22 @@ commit the regenerated files.
   holds whole products and `totalItems` counts products, so the Inventory
   screen can fold a product's variants under one row (`StockTable`,
   grouping in `features/inventory/stock-groups.ts`).
+- "Today" is always the shop's calendar day: `shopToday()` / `addDays()`
+  from `packages/shared`, in the API, the web app and the tests. Never
+  `new Date().toISOString().slice(0, 10)`: between midnight and 6 a.m. in
+  Dhaka that is still yesterday.
+- Places (`modules/locations`) are added, changed, closed, reopened and
+  deleted only through `LocationsService` (Settings › Stores and places,
+  `settings.manage` everywhere, audited `location.*`). A code never changes
+  (it is in document numbers; `LOCATION_CODE_PATTERN`, a database check).
+  Closing (`isActive = false`) is refused while the place holds stock, has an
+  open shift, unfinished transfers, staff, an open count or a pending
+  correction; new work at a closed place is refused by `assertStockLocation()`
+  and the shift check. Only a place nothing points at can be deleted (every
+  relation is `onDelete: Restrict`); the head office is never closed or
+  deleted. The seed creates the starting places on an empty database only.
+  A place's own `phone` and `address` replace the business's on its receipts
+  (`SettingsService.businessProfileAt()`).
 - Shifts, and so sales, open at a store or the warehouse
   (`SELLING_LOCATION_TYPES`), never at the factory or head office.
 - SMS (`modules/sms`) goes out only through `SmsService`: it logs every
@@ -257,6 +281,17 @@ commit the regenerated files.
 - A stock document is decided by someone other than its requester
   (`CANNOT_DECIDE_OWN`). Location-scoped stock routes check the permission at
   that location with `assertAt()` from `inventory/stock-scope.ts`.
+- Appearance: a person's own theme, light/dark and text size are the
+  `users` columns `theme`, `color_mode`, `font_scale` (null = the business
+  default), changed through `PATCH /auth/preferences` and returned as
+  `AuthUser.appearance`. The business's look is the `appearance` setting
+  (`SettingsService.appearance()`). What a person sees is worked out only by
+  `resolveAppearance()` in `packages/shared/src/appearance.ts`; do not
+  re-implement the lock or festival rule anywhere else.
+  The page is drawn in the look kept in the `appearance` cookie
+  (`src/lib/appearance.ts`, read by the root layout); `AppearanceSync` in the
+  `(app)` layout corrects it and rewrites the cookie. Sizes must be in `rem`
+  (never `px` for text), so the text-size setting scales everything.
 - The business's own details and rules live in the `settings` table, read and
   written only through `SettingsService` (`GET/PUT /settings/business`).
   Changing them needs `settings.manage`. Never hard-code a business name.
@@ -295,6 +330,10 @@ commit the regenerated files.
   `OpeningBalancesService` (`modules/opening-balances`), all rows in one
   transaction via `CustomersService.insert()` / `SuppliersService.insert()`,
   the same code that adds one.
+- Every production build gets a new `DEPLOYMENT_ID` (passed to Next.js as
+  `NEXT_DEPLOYMENT_ID`), so a page left open from the previous version reloads
+  instead of calling server actions that no longer exist. A client component
+  that awaits a server action in a sign-in or similar flow handles a failure.
 - `TRUST_PROXY` says which proxies may report a visitor's address
   (`loopback` locally, `loopback, uniquelocal` in the Compose stack); never
   widen it. `RATE_LIMIT_PER_MINUTE` is per internet address, shared by every
@@ -358,6 +397,21 @@ professionally designed, never AI-generated.
   blue focus and links, Inter for Latin text and Noto Sans Bengali for Bangla.
 - Colours only from the tokens in `apps/web/src/app/globals.css`. Status
   colours are for status only. No glow, glass or decorative gradients.
+- Colour themes (`docs/THEMES.md`): Classic is `:root` / `.dark` in
+  `globals.css`; every theme (Classic too, for sample cards) is a
+  `[data-theme]` rule in `themes.css`, so any element with `data-theme`
+  (plus `dark`) shows that theme. The rules are
+  generated from the recipes in `packages/shared/src/themes.ts` with
+  `pnpm --filter @bag-erp/web themes:css` (never edit it by hand; a test
+  checks it matches). Every theme must pass `THEME_CHECKS` in light and dark.
+  Themes change only the shared tokens; status colours, the delete red and
+  print pages stay the same in every theme. A new colour token must be added
+  to `THEME_TOKENS` and to every theme.
+- The Custom theme is built from the business colour with `customTheme()`
+  and written into the page by `CustomThemeStyle` (in `PageLook`); it is not
+  in themes.css. Location dots are `<LocationDot locationId>` (colours from
+  `LOCATION_MARK_COLORS`, generated into themes.css as `--mark-*`); always
+  keep the place name beside a dot.
 - Content sits on `<Card>` (`shadow-card`, `rounded-lg`). Buttons and inputs are
   `rounded-md`; use the `Button`, `Input`, `Field`, `StatusBadge` components.
 - **Hover changes colour only.** No shadow appears on hover, nothing lifts or
@@ -379,6 +433,10 @@ professionally designed, never AI-generated.
 - Numbers in tables use `tabular-nums` and align right.
 - Motion is short and smooth: 150–200ms, `ease-standard`, opacity and transform.
   No bounce. Nothing animates in the way of POS scanning or typing.
+- At the counter a printable key pressed while no typing field and no
+  dialog or menu has focus moves focus to the search box first
+  (`belongsToSearch()` in `features/pos/scan-focus.ts`), so a scan works
+  after the cashier pressed any button. Keep new counter controls compatible.
 - Every screen designs its empty, loading and error states.
 - The top bar's search (`components/shell/command-palette.tsx`, ⌘K or
   Ctrl+K) lists only what `navGroupsFor(user)` and the user's permissions

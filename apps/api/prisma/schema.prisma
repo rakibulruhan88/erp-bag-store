@@ -33,10 +33,16 @@ enum LocationType {
 model Location {
   id        String       @id @default(uuid(7)) @db.Uuid
   /// Short, stable code used in document numbers: HQ, WH, FAC, S1, S2, S3.
+  /// Never changes once given, or old document numbers would stop matching.
   code      String       @unique @db.VarChar(10)
   name      String       @db.VarChar(100)
   type      LocationType
   isActive  Boolean      @default(true) @map("is_active")
+  /// A colour shown as a dot beside the name (LOCATION_MARKS); null = none.
+  markColor String?      @map("mark_color") @db.VarChar(10)
+  /// Printed on this place's receipts instead of the business's; null = the business's.
+  phone     String?      @db.VarChar(30)
+  address   String?      @db.VarChar(200)
   createdAt DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt DateTime     @updatedAt @map("updated_at") @db.Timestamptz(3)
 
@@ -73,6 +79,12 @@ model User {
   /// Argon2id hash. Never selected by code outside the auth module.
   passwordHash       String    @map("password_hash")
   locale             String    @default("en") @db.VarChar(5)
+  /// Their own colour theme; null = the business default (settings `appearance`).
+  theme              String?   @db.VarChar(20)
+  /// light, dark or system; null = the business default.
+  colorMode          String?   @map("color_mode") @db.VarChar(10)
+  /// Text size in percent, 80 to 150 in steps of 5; null = 100.
+  fontScale          Int?      @map("font_scale") @db.SmallInt
   isActive           Boolean   @default(true) @map("is_active")
   /// Set for accounts an admin created or reset: the first sign-in must pick a new password.
   mustChangePassword Boolean   @default(false) @map("must_change_password")

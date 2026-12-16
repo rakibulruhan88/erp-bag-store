@@ -26,3 +26,7 @@ export * from './users.js';
 export * from './wholesale.js';
 export * from './opening-balances.js';
 export * from './approvals.js';
+export * from './themes.js';
+export * from './appearance.js';
+export * from './location-marks.js';
+export * from './locations.js';

@@ -14,6 +14,7 @@ import {
   type VariantSearchHit,
   readCount,
   cleanAmount,
+  shopToday,
 } from '@bag-erp/shared';
 import { X } from 'lucide-react';
 import { useRouter } from 'next/navigation';
@@ -52,7 +53,8 @@ const quantityOf = (text: string) => {
   const value = readCount(text);
   return value !== null && value > 0 ? value : 0;
 };
-const today = () => new Date().toISOString().slice(0, 10);
+/** Today in the shop's calendar, not UTC: after midnight in Dhaka, UTC is still yesterday. */
+const today = () => shopToday();
 
 /**
  * Receives goods: against an order (count what came; prices are the order's)

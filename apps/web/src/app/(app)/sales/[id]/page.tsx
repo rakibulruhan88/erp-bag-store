@@ -39,9 +39,8 @@ export default async function SalePage({ params }: { params: Promise<{ id: strin
   }
   const api = await serverApi();
   const isOwner = me.grants.some((grant) => grant.role.key === OWNER_ROLE_KEY);
-  const [{ data: row }, { data: business }, { data: rules }, controls] = await Promise.all([
+  const [{ data: row }, { data: rules }, controls] = await Promise.all([
     api.GET('/api/v1/sales/{id}', { params: { path: { id } } }),
-    api.GET('/api/v1/settings/business'),
     api.GET('/api/v1/settings/sales'),
     // Only an owner may decide their own work, and only while this is on.
     isOwner ? api.GET('/api/v1/settings/controls') : Promise.resolve(null),
@@ -51,6 +50,10 @@ export default async function SalePage({ params }: { params: Promise<{ id: strin
     notFound();
   }
   const sale: Sale = row;
+  // Printed with the store's own phone and address when it has them.
+  const { data: business } = await api.GET('/api/v1/settings/business', {
+    params: { query: { locationId: sale.location.id } },
+  });
   const money = (value: string) => formatMoney(value, locale);
   const seesCost = sale.profit !== undefined;
   const showDiscount = sale.lines.some(

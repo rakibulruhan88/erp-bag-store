@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { userAppearanceSchema } from './appearance.js';
 import { LOCALES } from './locales.js';
 import { ALL_PERMISSIONS, type Permission } from './permissions.js';
 
@@ -33,9 +34,17 @@ export const changePasswordSchema = z.object({
 });
 export type ChangePasswordInput = z.infer<typeof changePasswordSchema>;
 
-export const preferencesSchema = z.object({
-  locale: z.enum(LOCALES),
-});
+/**
+ * A person's own settings. Send only what changes; for the appearance
+ * fields `null` means "back to the business default".
+ */
+export const preferencesSchema = z
+  .object({
+    locale: z.enum(LOCALES),
+    ...userAppearanceSchema.shape,
+  })
+  .partial()
+  .refine((value) => Object.keys(value).length > 0, 'Nothing to change');
 export type PreferencesInput = z.infer<typeof preferencesSchema>;
 
 export const PASSWORD_PROBLEMS = [
@@ -107,6 +116,8 @@ export const authUserSchema = z.object({
   username: z.string(),
   fullName: z.string(),
   locale: z.enum(LOCALES),
+  /** Their own look; what is `null` comes from the business's appearance settings. */
+  appearance: userAppearanceSchema,
   mustChangePassword: z.boolean(),
   mfa: z.object({
     /**

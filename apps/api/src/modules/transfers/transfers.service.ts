@@ -5,6 +5,7 @@ import {
   type DataTransferKind,
   type DataTransferPage,
   type DataTransferQuery,
+  shopToday,
 } from '@bag-erp/shared';
 import type { Prisma } from '../../generated/prisma/client.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
@@ -77,7 +78,7 @@ export class TransfersService {
   }
 }
 
-/** "catalogue-2026-12-12.xlsx": today's date, so downloads do not overwrite each other. */
+/** "catalogue-2026-12-12.xlsx": today's date in the shop, so downloads do not overwrite each other. */
 export function datedFileName(stem: string): string {
-  return `${stem}-${new Date().toISOString().slice(0, 10)}.xlsx`;
+  return `${stem}-${shopToday()}.xlsx`;
 }
