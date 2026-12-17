@@ -9,6 +9,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getFormatter, getLocale, getTranslations } from 'next-intl/server';
 import { AccessDenied } from '@/components/ui/access-denied';
+import { FilterForm } from '@/components/ui/filter-form';
 import { Button } from '@/components/ui/button';
 import { ButtonLink } from '@/components/ui/button-link';
 import { Card, CardNotice } from '@/components/ui/card';
@@ -69,7 +70,7 @@ export default async function StockCountsPage({
       />
 
       <Card className="overflow-hidden">
-        <form action="/inventory/counts" className="flex gap-2 p-3">
+        <FilterForm action="/inventory/counts" className="p-3">
           <Select
             name="status"
             defaultValue={status ?? ''}
@@ -84,7 +85,7 @@ export default async function StockCountsPage({
             ))}
           </Select>
           <Button type="submit">{t('common.filter')}</Button>
-        </form>
+        </FilterForm>
 
         {rows.length === 0 ? (
           <div className="border-t border-border">

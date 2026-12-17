@@ -20,7 +20,7 @@ export function DropdownMenuContent({
         sideOffset={sideOffset}
         align={align}
         className={cn(
-          'z-50 min-w-44 rounded-lg bg-surface p-1.5 text-control text-foreground shadow-overlay',
+          'z-50 min-w-44 max-h-(--radix-dropdown-menu-content-available-height) max-w-[calc(100vw-1rem)] overflow-y-auto rounded-xl bg-surface p-1.5 text-control text-foreground shadow-overlay',
           'data-[state=open]:animate-overlay-in',
           className,
         )}
@@ -44,7 +44,7 @@ export function DropdownMenuItem({ className, ...props }: ComponentProps<typeof 
   return (
     <Primitive.Item
       className={cn(
-        'flex cursor-default items-center gap-2 rounded-md px-2 py-1.5 outline-none select-none [&_svg]:size-4 [&_svg]:text-muted-foreground',
+        'flex cursor-default items-center gap-2.5 rounded-md px-2.5 py-2.5 outline-none md:py-1.5 select-none [&_svg]:size-4 [&_svg]:text-muted-foreground',
         'transition-colors duration-100 data-[highlighted]:bg-surface-muted',
         'data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
         className,
@@ -71,7 +71,7 @@ export function DropdownMenuChoice({
   return (
     <Primitive.Item
       className={cn(
-        'flex cursor-default items-center gap-2 rounded-md px-2 py-1.5 outline-none select-none',
+        'flex cursor-default items-center gap-2.5 rounded-md px-2.5 py-2.5 outline-none md:py-1.5 select-none',
         'transition-colors duration-100 data-[highlighted]:bg-surface-muted',
         'data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
         className,

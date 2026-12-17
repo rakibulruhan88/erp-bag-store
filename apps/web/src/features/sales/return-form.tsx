@@ -291,7 +291,7 @@ export function ReturnForm({
                 aria-checked={mode === option}
                 onClick={() => setMode(option)}
                 className={cn(
-                  'h-9 rounded-md px-2 text-control font-medium transition-colors duration-150 ease-standard',
+                  'min-h-11 rounded-md px-2 py-1 text-control leading-tight font-medium md:min-h-9 transition-colors duration-150 ease-standard',
                   mode === option
                     ? 'bg-accent text-accent-foreground'
                     : 'bg-surface-muted text-foreground hover:bg-surface-hover',

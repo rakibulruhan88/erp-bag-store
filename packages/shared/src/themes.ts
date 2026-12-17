@@ -197,59 +197,62 @@ export type ThemeRecipe = {
   dark: { top: Lch; accent: Lch; link: Lch; chart: Lch };
 };
 
-/** Today's look, kept exactly as it was before themes. */
+/**
+ * The house look: ink on neutral greys, with the petrol of waxed canvas in the
+ * frame, the links and the charts. Also the defaults in globals.css.
+ */
 const CLASSIC: Record<ThemeMode, ThemeColors> = {
   light: {
-    background: '#f1f1f1',
+    background: '#f3f3f0',
     surface: '#ffffff',
-    'surface-muted': '#f7f7f7',
-    'surface-hover': '#fafafa',
-    border: '#e3e3e3',
-    'border-strong': '#8a8a8a',
-    foreground: '#303030',
-    'muted-foreground': '#616161',
-    accent: '#303030',
-    'accent-hover': '#1a1a1a',
+    'surface-muted': '#f8f8f6',
+    'surface-hover': '#f4f4f1',
+    border: '#e3e3de',
+    'border-strong': '#87877f',
+    foreground: '#1d1c19',
+    'muted-foreground': '#5b5a54',
+    accent: '#1f1e1b',
+    'accent-hover': '#3b3934',
     'accent-foreground': '#ffffff',
-    focus: '#005bd3',
-    link: '#005bd3',
-    topbar: '#1a1a1a',
-    'topbar-hover': '#303030',
-    'topbar-foreground': '#e3e3e3',
-    nav: '#ebebeb',
-    'nav-hover': '#f1f1f1',
-    'nav-active': '#fafafa',
-    'neutral-subtle': '#e3e3e3',
-    'chart-1': '#257de0',
-    'chart-previous': '#b5b5b5',
-    'chart-grid': '#ebebeb',
-    'chart-axis': '#c2c2c2',
+    focus: '#0b6270',
+    link: '#0b6270',
+    topbar: '#10292d',
+    'topbar-hover': '#1f3d42',
+    'topbar-foreground': '#dfe9e9',
+    nav: '#ebebe7',
+    'nav-hover': '#f1f1ee',
+    'nav-active': '#fbfbf9',
+    'neutral-subtle': '#e7e7e2',
+    'chart-1': '#0f7c8a',
+    'chart-previous': '#bdbdb6',
+    'chart-grid': '#ebebe7',
+    'chart-axis': '#c6c6bf',
   },
   dark: {
-    background: '#121212',
-    surface: '#1f1f1f',
-    'surface-muted': '#262626',
-    'surface-hover': '#2a2a2a',
-    border: '#333333',
-    'border-strong': '#6b6b6b',
-    foreground: '#e3e3e3',
-    'muted-foreground': '#a6a6a6',
-    accent: '#e3e3e3',
+    background: '#121312',
+    surface: '#1b1c1b',
+    'surface-muted': '#222322',
+    'surface-hover': '#282927',
+    border: '#313230',
+    'border-strong': '#74756f',
+    foreground: '#ecebe7',
+    'muted-foreground': '#a9a8a1',
+    accent: '#ecebe7',
     'accent-hover': '#ffffff',
-    'accent-foreground': '#1a1a1a',
-    focus: '#4f9cf9',
-    link: '#6fb0ff',
-    topbar: '#0a0a0a',
-    'topbar-hover': '#262626',
-    'topbar-foreground': '#e3e3e3',
-    nav: '#181818',
-    'nav-hover': '#222222',
-    'nav-active': '#2a2a2a',
-    'neutral-subtle': '#333333',
-    'chart-1': '#338ced',
-    'chart-previous': '#5c5c5c',
-    'chart-grid': '#2e2e2e',
-    'chart-axis': '#474747',
+    'accent-foreground': '#1a1a18',
+    focus: '#6cc4cf',
+    link: '#6cc4cf',
+    topbar: '#0c1719',
+    'topbar-hover': '#1b2b2e',
+    'topbar-foreground': '#dde7e7',
+    nav: '#181918',
+    'nav-hover': '#222322',
+    'nav-active': '#2a2b29',
+    'neutral-subtle': '#313230',
+    'chart-1': '#3fa5b3',
+    'chart-previous': '#5d5e59',
+    'chart-grid': '#2c2d2b',
+    'chart-axis': '#474844',
   },
 };
 
@@ -554,7 +557,7 @@ export function buildTheme(recipe: ThemeRecipe): Record<ThemeMode, ThemeColors> 
   };
 }
 
-/** Every preset, built once. Classic is today's look, unchanged. */
+/** Every preset, built once. Classic is written by hand, not built from a recipe. */
 const built = (name: Exclude<PresetThemeName, 'classic'>) => buildTheme(THEME_RECIPES[name]);
 
 export const PRESET_THEMES: Record<PresetThemeName, Record<ThemeMode, ThemeColors>> = {

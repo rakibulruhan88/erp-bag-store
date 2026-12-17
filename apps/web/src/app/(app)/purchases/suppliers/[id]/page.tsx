@@ -80,14 +80,14 @@ export default async function SupplierPage({
         >
           <ArrowLeft aria-hidden />
         </ButtonLink>
-        <h1 className="text-xl font-semibold tracking-tight">{supplier.name}</h1>
+        <h1 className="text-2xl font-semibold">{supplier.name}</h1>
         <span lang="en" className="tabular-nums text-muted-foreground">
           {supplier.code}
         </span>
         {supplier.isActive ? null : (
           <StatusBadge tone="neutral">{t('common.inactive')}</StatusBadge>
         )}
-        <span className="ml-auto flex gap-2">
+        <span className="ml-auto flex flex-wrap items-center gap-2 max-md:w-full max-md:*:grow">
           {hasGlobalPermission(me, PERMISSIONS.PURCHASE_ORDER) ? (
             <SupplierFormButton supplier={supplier} />
           ) : null}

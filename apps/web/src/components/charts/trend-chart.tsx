@@ -82,12 +82,12 @@ export function TrendChart({
           onClick={() => setAsTable((value) => !value)}
           aria-controls={tableId}
           aria-pressed={asTable}
-          className="ml-auto flex items-center gap-1.5 rounded-sm text-xs font-medium text-link transition-colors duration-150 hover:underline"
+          className="-my-2.5 ml-auto flex items-center gap-1.5 rounded-sm py-2.5 text-xs font-medium text-link transition-colors duration-150 hover:underline"
         >
           {asTable ? (
-            <ChartSpline className="size-3.5" aria-hidden />
+            <ChartSpline className="size-4" aria-hidden />
           ) : (
-            <Table2 className="size-3.5" aria-hidden />
+            <Table2 className="size-4" aria-hidden />
           )}
           {asTable ? t('showChart') : t('showTable')}
         </button>

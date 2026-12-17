@@ -1,5 +1,5 @@
-import '@fontsource-variable/inter';
-import '@fontsource-variable/noto-sans-bengali';
+import '@fontsource-variable/anek-latin';
+import '@fontsource-variable/anek-bangla';
 import './globals.css';
 // After globals.css: a theme's rules must win over the Classic defaults.
 import './themes.css';
@@ -46,6 +46,8 @@ export async function generateMetadata(): Promise<Metadata> {
 export async function generateViewport(): Promise<Viewport> {
   const bar = browserBarColors((await rememberedLook()).theme);
   return {
+    // Under the phone's notch and home bar; the frame pads itself clear of them.
+    viewportFit: 'cover',
     themeColor: [
       { media: '(prefers-color-scheme: light)', color: bar.light },
       { media: '(prefers-color-scheme: dark)', color: bar.dark },

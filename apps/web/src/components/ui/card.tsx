@@ -24,11 +24,11 @@ export function CardNotice({
 }) {
   const Wrapper = flat ? 'div' : Card;
   return (
-    <Wrapper className="flex flex-col items-center px-6 py-14 text-center">
-      <span className="flex size-9 items-center justify-center rounded-md bg-surface-muted text-muted-foreground [&_svg]:size-5">
+    <Wrapper className="flex flex-col items-center px-6 py-12 text-center">
+      <span className="flex size-11 items-center justify-center rounded-lg bg-surface-muted text-muted-foreground [&_svg]:size-5">
         {icon}
       </span>
-      <h2 className="mt-3 text-sm font-semibold">{title}</h2>
+      <h2 className="mt-3 text-base font-semibold">{title}</h2>
       <p className="mt-1 max-w-sm text-muted-foreground">{children}</p>
       {action ? <div className="mt-4">{action}</div> : null}
     </Wrapper>

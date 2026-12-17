@@ -14,6 +14,7 @@ import { Button } from '@/components/ui/button';
 import { ButtonLink } from '@/components/ui/button-link';
 import { Card, CardNotice } from '@/components/ui/card';
 import { ClearFilter } from '@/components/ui/clear-filter';
+import { FilterForm } from '@/components/ui/filter-form';
 import { Input } from '@/components/ui/input';
 import { PageHeader } from '@/components/ui/page-header';
 import { Pagination } from '@/components/ui/pagination';
@@ -103,7 +104,7 @@ export default async function SalesPage({
         }
       />
       <Card className="overflow-hidden">
-        <form action="/sales" className="flex flex-wrap items-end gap-2 border-b border-border p-3">
+        <FilterForm action="/sales" className="border-b border-border p-3">
           {filters.customerId ? (
             <input type="hidden" name="customerId" value={filters.customerId} />
           ) : null}
@@ -141,7 +142,7 @@ export default async function SalesPage({
           </label>
           <Button type="submit">{t('common.filter')}</Button>
           {filtered ? <ClearFilter href="/sales" /> : null}
-        </form>
+        </FilterForm>
         {filters.customerId ? (
           <p className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-border bg-info-subtle px-4 py-2 text-info">
             <span>
@@ -173,7 +174,7 @@ export default async function SalesPage({
             {filtered ? t('salesList.noMatchBody') : t('salesList.emptyBody')}
           </CardNotice>
         ) : (
-          <Table>
+          <Table stack={false}>
             <TableHead>
               <Th>{t('salesList.sale')}</Th>
               <Th className="max-md:hidden">{t('stock.location')}</Th>

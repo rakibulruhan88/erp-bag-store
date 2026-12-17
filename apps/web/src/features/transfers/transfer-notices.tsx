@@ -151,7 +151,7 @@ export function TransferNotices() {
         href="/transfers?view=action"
         aria-label={t('notifications')}
         title={t('notifications')}
-        className="relative inline-flex size-8 items-center justify-center rounded-md text-topbar-foreground transition-colors duration-150 ease-standard hover:bg-topbar-hover"
+        className="relative inline-flex size-11 items-center justify-center rounded-md text-topbar-foreground md:size-9 transition-colors duration-150 ease-standard hover:bg-topbar-hover"
       >
         <Bell className="size-4" aria-hidden />
         {count > 0 ? (
@@ -162,7 +162,7 @@ export function TransferNotices() {
       </Link>
       <div
         aria-live="polite"
-        className="pointer-events-none fixed right-4 bottom-4 z-50 flex w-[min(22rem,calc(100vw-2rem))] flex-col gap-2"
+        className="pointer-events-none above-tabs fixed right-4 z-50 flex w-[min(22rem,calc(100vw-2rem))] flex-col gap-2"
       >
         {notices.map(({ key, event, leaving }) => (
           <div

@@ -18,7 +18,7 @@ export default function ErrorScreen({ retry }: { error: unknown; retry: () => vo
   return (
     <main className="flex min-h-dvh items-center justify-center px-4 pb-20">
       <Card className="w-full max-w-md p-6 sm:p-8">
-        <h1 className="text-xl font-semibold tracking-tight">{t('title')}</h1>
+        <h1 className="text-2xl font-semibold">{t('title')}</h1>
         <p className="mt-2 text-muted-foreground">{t('body')}</p>
         <Button
           variant="primary"

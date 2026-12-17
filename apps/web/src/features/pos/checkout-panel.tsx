@@ -358,7 +358,6 @@ export function CheckoutPanel({
                     maxLength={60}
                     onChange={(event) => update(payment.key, { reference: event.target.value })}
                     aria-label={t('reference')}
-                    className="h-8"
                   />
                 ) : null}
               </div>
@@ -415,7 +414,7 @@ export function CheckoutPanel({
         </section>
       </div>
 
-      <div className="sticky bottom-0 z-10 space-y-2.5 border-t border-border bg-surface p-4 lg:static">
+      <div className="sticky bottom-0 z-10 space-y-2.5 border-t border-border bg-surface p-4 pb-[max(1rem,env(safe-area-inset-bottom))] lg:static">
         <p className="flex items-baseline justify-between gap-3">
           <span className="text-sm font-medium">{t('total')}</span>
           <span className="text-3xl font-semibold tracking-tight tabular-nums">

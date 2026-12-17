@@ -243,7 +243,7 @@ export function CommandPalette({
         <RadixDialog.Overlay className="fixed inset-0 z-50 bg-black/40 data-[state=open]:animate-fade-in" />
         <RadixDialog.Content
           aria-describedby={undefined}
-          className="fixed top-20 left-1/2 z-50 flex max-h-128 w-full max-w-xl -translate-x-1/2 flex-col overflow-hidden rounded-lg bg-surface shadow-overlay data-[state=open]:animate-fade-in max-sm:top-4 max-sm:w-auto max-sm:inset-x-4 max-sm:translate-x-0"
+          className="fixed top-20 left-1/2 z-50 flex max-h-128 w-full max-w-xl -translate-x-1/2 flex-col overflow-hidden rounded-xl bg-surface shadow-overlay data-[state=open]:animate-fade-in max-md:inset-0 max-md:max-h-none max-md:max-w-none max-md:translate-none max-md:rounded-none max-md:pt-[env(safe-area-inset-top)]"
         >
           <RadixDialog.Title className="sr-only">{t('palette.title')}</RadixDialog.Title>
           <div className="flex items-center gap-2 border-b border-border px-3">
@@ -273,8 +273,11 @@ export function CommandPalette({
               aria-expanded
               aria-controls={listId}
               aria-activedescendant={shown[active] ? `${listId}-${active}` : undefined}
-              className="h-12 min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
+              className="h-14 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted-foreground"
             />
+            <RadixDialog.Close className="-mr-1 h-11 px-2 font-medium text-link md:hidden">
+              {t('common.cancel')}
+            </RadixDialog.Close>
           </div>
           <ul
             ref={listRef}
@@ -312,7 +315,7 @@ export function CommandPalette({
                             onMouseMove={() => setActive(index)}
                             onClick={() => go(entry)}
                             className={cn(
-                              'flex cursor-pointer items-center gap-3 rounded-md px-2 py-2 transition-colors duration-150 ease-standard',
+                              'flex cursor-pointer items-center gap-3 rounded-md px-2 py-3 transition-colors md:py-2 duration-150 ease-standard',
                               index === active ? 'bg-surface-hover' : 'bg-transparent',
                             )}
                           >
@@ -338,7 +341,7 @@ export function CommandPalette({
               })
             )}
           </ul>
-          <p className="border-t border-border bg-surface-muted px-3 py-2 text-xs text-muted-foreground">
+          <p className="border-t border-border px-3 py-2 text-xs text-muted-foreground max-md:hidden">
             {t('palette.hint')}
           </p>
         </RadixDialog.Content>

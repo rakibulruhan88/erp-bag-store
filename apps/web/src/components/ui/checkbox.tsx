@@ -15,7 +15,7 @@ export function Checkbox({
         id={id}
         type="checkbox"
         aria-describedby={description ? descriptionId : undefined}
-        className="mt-[3px] size-4 shrink-0 accent-(--accent) disabled:opacity-60"
+        className="size-5 shrink-0 md:size-4.5 accent-(--accent) disabled:opacity-60"
         {...props}
       />
       <div>

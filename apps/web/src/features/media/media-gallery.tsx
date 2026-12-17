@@ -11,7 +11,7 @@ import { MediaPicker } from './media-picker';
 import { MediaThumb } from './media-thumb';
 
 const controlClass =
-  'flex size-6 items-center justify-center rounded-md bg-surface text-foreground shadow-button transition-colors duration-150 ease-standard hover:bg-surface-hover disabled:opacity-40 [&_svg]:size-3.5';
+  'flex size-7 items-center justify-center rounded-md bg-surface text-foreground shadow-button transition-colors duration-150 ease-standard hover:bg-surface-hover disabled:opacity-40 [&_svg]:size-3.5';
 
 /**
  * The pictures and videos of a product, in display order: the first, shown

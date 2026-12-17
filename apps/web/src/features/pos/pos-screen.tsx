@@ -452,17 +452,17 @@ export function PosScreen({
 
   return (
     <div className="flex h-dvh flex-col bg-background">
-      <header className="flex h-12 shrink-0 items-center gap-2 bg-topbar px-2 text-topbar-foreground">
+      <header className="flex shrink-0 items-center gap-1 bg-topbar px-2 pt-[env(safe-area-inset-top)] text-topbar-foreground *:shrink-0 max-md:h-14 md:h-13 md:gap-2">
         <Link
           href="/"
-          className="flex h-8 items-center gap-1.5 rounded-md px-2 font-medium transition-colors duration-150 ease-standard hover:bg-topbar-hover"
+          className="flex h-11 items-center gap-1.5 rounded-md px-2 font-medium transition-colors duration-150 ease-standard hover:bg-topbar-hover"
         >
           <ArrowLeft className="size-4" aria-hidden />
           {t('pos.admin')}
         </Link>
         <span className="mx-1 h-5 w-px bg-topbar-foreground/20" aria-hidden />
         <span className="inline-flex items-center gap-2 font-semibold">
-          {storeId ? <LocationDot locationId={storeId} className="size-2.5" /> : null}
+          {storeId ? <LocationDot locationId={storeId} /> : null}
           {shift?.location.name ?? context.store?.name ?? ''}
         </span>
         {shift ? (

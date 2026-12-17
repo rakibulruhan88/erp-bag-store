@@ -206,7 +206,7 @@ export function RestockTable({ list, supplierId }: { list: RestockList; supplier
                           setQuantities((all) => ({ ...all, [row.variantId]: event.target.value }))
                         }
                         aria-label={t('purchasing.quantityOf', { name: label })}
-                        className="ml-auto h-7 w-20 text-right tabular-nums"
+                        className="ml-auto w-20 text-right tabular-nums"
                       />
                     </Td>
                   </Tr>

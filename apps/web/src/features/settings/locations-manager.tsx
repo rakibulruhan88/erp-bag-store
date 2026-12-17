@@ -296,7 +296,7 @@ function MarkChooser({
 }) {
   const t = useTranslations('settings.marks');
   const option = cn(
-    'flex size-7 cursor-pointer items-center justify-center rounded-md',
+    'flex size-10 cursor-pointer md:size-8 items-center justify-center rounded-md',
     'transition-colors duration-150 ease-standard hover:bg-surface-hover',
     'has-checked:bg-surface-muted has-checked:ring-1 has-checked:ring-border-strong',
     'has-focus-visible:outline-2 has-focus-visible:outline-offset-1 has-focus-visible:outline-focus',
@@ -313,7 +313,7 @@ function MarkChooser({
             onChange={() => onChange(mark)}
             aria-label={t(`colors.${mark}`)}
           />
-          <MarkSwatch mark={mark} className="size-3.5" />
+          <MarkSwatch mark={mark} />
         </label>
       ))}
       <label

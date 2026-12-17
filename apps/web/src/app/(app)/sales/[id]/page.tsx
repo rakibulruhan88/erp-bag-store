@@ -93,7 +93,7 @@ export default async function SalePage({ params }: { params: Promise<{ id: strin
         {sale.priceList === 'WHOLESALE' ? (
           <StatusBadge tone="info">{t('salesList.wholesale')}</StatusBadge>
         ) : null}
-        <span className="ml-auto flex flex-wrap gap-2">
+        <span className="ml-auto flex flex-wrap items-center gap-2 max-md:w-full max-md:*:grow">
           {canVoid ? (
             <VoidSaleButton saleId={sale.id} number={sale.number} needsManager={!voidsAlone} />
           ) : null}

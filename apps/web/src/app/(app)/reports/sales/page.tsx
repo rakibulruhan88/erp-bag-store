@@ -117,7 +117,7 @@ export default async function SalesReportPage({
           <a
             href={`/api/v1/reports/sales/export?${exportQuery.toString()}`}
             download
-            className="inline-flex h-8 items-center gap-1.5 rounded-md bg-surface px-3 font-medium shadow-button transition-colors duration-150 ease-standard hover:bg-surface-hover"
+            className="inline-flex h-11 items-center justify-center md:h-9 gap-1.5 rounded-md bg-surface px-3 font-medium shadow-button transition-colors duration-150 ease-standard hover:bg-surface-hover"
           >
             <Download className="size-4" aria-hidden />
             {t('reports.export')}

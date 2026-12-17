@@ -179,6 +179,8 @@ Phone number encrypt করার ফল: পুরো number দিয়ে �
 
 ### ৪.৮ Design-এর নিয়ম
 
+> **2026-12-16 থেকে বদলেছে:** নিচের Shopify-ধাঁচের চেহারা (রং, bevel, font, মাপ) আর চলে না। এখনকার নিয়ম `CLAUDE.md`-এর "Design rules"-এ। Emoji, glow, gradient না থাকা, `tabular-nums`, keyboard, খালি/loading/error অবস্থার নিয়মগুলো আগের মতোই আছে।
+
 লক্ষ্য: দেখে যেন মনে হয় অভিজ্ঞ designer-এর হাতে বানানো পেশাদার business software, AI দিয়ে বানানো template না। চেহারা Shopify admin-এর এখনকার dashboard-এর ধাঁচে (Shopify-র logo বা নাম ব্যবহার না করে)।
 
 **রং**

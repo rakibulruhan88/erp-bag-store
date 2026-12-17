@@ -14,7 +14,7 @@ type Action = 'newCodes' | 'turnOff';
 type Failure = 'codeInvalid' | 'tooManyAttempts' | 'unexpected';
 
 const LINK_BUTTON =
-  'inline-flex h-8 items-center rounded-md bg-surface px-3 text-control font-medium shadow-button transition-colors duration-150 ease-standard hover:bg-surface-hover';
+  'inline-flex h-11 items-center justify-center md:h-9 rounded-md bg-surface px-3 text-control font-medium shadow-button transition-colors duration-150 ease-standard hover:bg-surface-hover';
 
 /**
  * What a user can do with their two-step sign-in. Making new recovery codes

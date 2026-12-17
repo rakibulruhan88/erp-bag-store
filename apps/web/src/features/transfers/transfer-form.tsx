@@ -213,14 +213,14 @@ export function TransferForm({
                           )
                         }
                         aria-label={t('purchasing.quantityOf', { name: label })}
-                        className="ml-auto h-7 w-20 text-right tabular-nums"
+                        className="ml-auto w-20 text-right tabular-nums"
                       />
                     </Td>
                     <Td className="w-0 align-middle">
                       <Button
                         variant="ghost"
                         size="icon"
-                        className="size-7"
+                        className="md:size-7"
                         aria-label={t('purchasing.removeLine', { name: label })}
                         onClick={() =>
                           setLines((list) => list.filter((had) => had.variantId !== line.variantId))

@@ -124,7 +124,7 @@ export default async function TransferPage({ params }: { params: Promise<{ id: s
         </h1>
         <TransferStatusBadge status={transfer.status} discrepancy={transfer.discrepancy} />
         <TransferKindTag kind={transfer.kind} />
-        <span className="ml-auto flex items-center gap-2">
+        <span className="ml-auto flex flex-wrap items-center gap-2 max-md:w-full max-md:*:grow">
           {transfer.can.cancel ? (
             <CancelTransferButton
               transferId={transfer.id}

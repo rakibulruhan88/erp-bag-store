@@ -18,7 +18,7 @@ export default async function ChangePasswordPage() {
 
   return (
     <>
-      <h1 className="text-xl font-semibold tracking-tight">{t('changePasswordTitle')}</h1>
+      <h1 className="text-2xl font-semibold">{t('changePasswordTitle')}</h1>
       <p className="mt-0.5 mb-4 text-muted-foreground">
         {user.mustChangePassword ? t('changePasswordRequired') : user.fullName}
       </p>

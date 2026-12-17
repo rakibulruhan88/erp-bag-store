@@ -61,7 +61,7 @@ export function ApprovalNotices() {
       <Popover.Trigger
         aria-label={t('approvals.title')}
         title={t('approvals.title')}
-        className="relative inline-flex size-8 items-center justify-center rounded-md text-topbar-foreground transition-colors duration-150 ease-standard hover:bg-topbar-hover"
+        className="relative inline-flex size-11 items-center justify-center rounded-md text-topbar-foreground md:size-9 transition-colors duration-150 ease-standard hover:bg-topbar-hover"
       >
         <ShieldCheck className="size-4" aria-hidden />
         {items.length > 0 ? (

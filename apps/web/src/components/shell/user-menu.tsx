@@ -13,10 +13,11 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { browserApi } from '@/lib/browser-api';
+import { cn } from '@/lib/cn';
 import { roleLabel } from '@/lib/labels';
 
 const ITEM_CLASS =
-  'flex w-full cursor-default items-center gap-2 rounded-md px-2 py-1.5 outline-none select-none transition-colors duration-100 data-[highlighted]:bg-surface-muted';
+  'flex w-full cursor-default items-center gap-2.5 rounded-md px-2.5 py-2.5 outline-none md:py-1.5 select-none transition-colors duration-100 data-[highlighted]:bg-surface-muted';
 
 function initialsOf(name: string): string {
   const words = name.trim().split(/\s+/);
@@ -25,7 +26,14 @@ function initialsOf(name: string): string {
     .join('');
 }
 
-export function UserMenu({ user }: { user: AuthUser }) {
+export function UserMenu({
+  user,
+  showName = false,
+}: {
+  user: AuthUser;
+  /** Writes the name beside the initials at any width. */
+  showName?: boolean;
+}) {
   const t = useTranslations();
   const router = useRouter();
   const [pending, startTransition] = useTransition();
@@ -43,15 +51,17 @@ export function UserMenu({ user }: { user: AuthUser }) {
       <DropdownMenuTrigger
         aria-label={t('userMenu.label')}
         disabled={pending}
-        className="ml-1 flex h-8 items-center gap-2 rounded-md pr-2 pl-1 text-control font-medium text-topbar-foreground transition-colors duration-150 ease-standard hover:bg-topbar-hover data-[state=open]:bg-topbar-hover disabled:opacity-60"
+        className="ml-1 flex h-11 items-center gap-2 rounded-md px-1 md:h-9 md:pr-2 text-control font-medium text-topbar-foreground transition-colors duration-150 ease-standard hover:bg-topbar-hover data-[state=open]:bg-topbar-hover disabled:opacity-60"
       >
         <span
           aria-hidden
-          className="flex size-6 items-center justify-center rounded-md bg-topbar-hover text-2xs font-bold text-topbar-foreground"
+          className="flex size-8 items-center justify-center rounded-full bg-topbar-hover text-xs font-semibold md:size-7 text-topbar-foreground"
         >
           {initialsOf(user.fullName)}
         </span>
-        <span className="hidden max-w-40 truncate sm:block">{user.fullName}</span>
+        <span className={cn('max-w-40 truncate', !showName && 'hidden lg:block')}>
+          {user.fullName}
+        </span>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-60">
         <div className="px-2 py-1.5">

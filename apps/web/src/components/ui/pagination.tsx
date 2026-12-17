@@ -40,7 +40,7 @@ export async function Pagination({
   const to = Math.min(meta.page * meta.pageSize, meta.totalItems);
 
   return (
-    <div className="flex items-center justify-between gap-3 border-t border-border px-4 py-2.5">
+    <div className="flex items-center justify-between gap-3 border-t border-border px-4 py-3">
       <p className="text-xs text-muted-foreground tabular-nums">
         {t('showing', {
           from: formatNumber(from, locale),
@@ -48,7 +48,7 @@ export async function Pagination({
           total: formatNumber(meta.totalItems, locale),
         })}
       </p>
-      <div className="flex gap-1.5">
+      <div className="flex gap-2">
         {meta.page > 1 ? (
           <ButtonLink href={hrefFor(meta.page - 1)} size="icon" aria-label={t('previous')}>
             <ChevronLeft aria-hidden />

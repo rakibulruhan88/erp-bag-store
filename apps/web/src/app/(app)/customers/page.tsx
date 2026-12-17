@@ -6,6 +6,7 @@ import { getFormatter, getLocale, getTranslations } from 'next-intl/server';
 import { AccessDenied } from '@/components/ui/access-denied';
 import { Button } from '@/components/ui/button';
 import { Card, CardNotice } from '@/components/ui/card';
+import { FilterForm } from '@/components/ui/filter-form';
 import { Input } from '@/components/ui/input';
 import { PageHeader } from '@/components/ui/page-header';
 import { Pagination } from '@/components/ui/pagination';
@@ -121,7 +122,7 @@ export default async function CustomersPage({
             ))}
           </nav>
         </div>
-        <form action="/customers" className="flex flex-wrap items-center gap-3 p-3">
+        <FilterForm action="/customers" className="p-3">
           {filter !== 'all' ? <input type="hidden" name="filter" value={filter} /> : null}
           <div className="relative min-w-52 flex-1">
             <Search
@@ -138,7 +139,7 @@ export default async function CustomersPage({
             />
           </div>
           <Button type="submit">{t('common.search')}</Button>
-        </form>
+        </FilterForm>
         {rows.length === 0 ? (
           <div className="border-t border-border">
             <CardNotice

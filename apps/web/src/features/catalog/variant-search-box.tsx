@@ -192,19 +192,22 @@ export function VariantSearchBox({
                     type="button"
                     onClick={() => pick(hit)}
                     className={cn(
-                      'flex w-full items-center gap-3 px-3 py-2 text-left transition-colors duration-150 hover:bg-surface-muted',
+                      'flex w-full items-center gap-3 px-3 py-2.5 text-left transition-colors duration-150 hover:bg-surface-muted',
                       index === active && 'bg-info-subtle hover:bg-info-subtle',
                     )}
                   >
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate">{hit.product.name}</span>
+                      <span className="block md:truncate">{hit.product.name}</span>
                       <span className="block text-xs text-muted-foreground">
                         {variantLabel(hit) || t('labels.single')}
+                        <span lang="en" className="ml-2 whitespace-nowrap tabular-nums md:hidden">
+                          {hit.sku}
+                        </span>
                       </span>
                     </span>
                     <span
                       lang="en"
-                      className="text-xs whitespace-nowrap text-muted-foreground tabular-nums"
+                      className="text-xs whitespace-nowrap text-muted-foreground tabular-nums max-md:hidden"
                     >
                       {hit.sku}
                     </span>
@@ -213,7 +216,9 @@ export function VariantSearchBox({
                         {priceOf(hit)}
                       </span>
                     ) : null}
-                    <span className="text-xs font-medium text-link">{t('labels.add')}</span>
+                    <span className="text-xs font-medium text-link max-md:hidden">
+                      {t('labels.add')}
+                    </span>
                   </button>
                 </li>
               ))}

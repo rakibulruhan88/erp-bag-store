@@ -5,6 +5,7 @@ import { getFormatter, getTranslations } from 'next-intl/server';
 import { AccessDenied } from '@/components/ui/access-denied';
 import { Button } from '@/components/ui/button';
 import { Card, CardNotice } from '@/components/ui/card';
+import { FilterForm } from '@/components/ui/filter-form';
 import { Input } from '@/components/ui/input';
 import { PageHeader } from '@/components/ui/page-header';
 import { Pagination } from '@/components/ui/pagination';
@@ -66,7 +67,7 @@ export default async function AuditPage({
               ...(to ? { to } : {}),
             }).toString()}`}
             download
-            className="inline-flex h-8 items-center gap-1.5 rounded-md bg-surface px-3 font-medium shadow-button transition-colors duration-150 ease-standard hover:bg-surface-hover"
+            className="inline-flex h-11 items-center justify-center md:h-9 gap-1.5 rounded-md bg-surface px-3 font-medium shadow-button transition-colors duration-150 ease-standard hover:bg-surface-hover"
           >
             <Download className="size-4" aria-hidden />
             {t('audit.exportCsv')}
@@ -75,7 +76,7 @@ export default async function AuditPage({
       />
 
       <Card className="overflow-hidden">
-        <form action="/audit" className="flex flex-wrap items-end gap-2 p-3">
+        <FilterForm action="/audit" className="p-3">
           <label className="block space-y-1">
             <span className="block text-xs text-muted-foreground">{t('audit.kind')}</span>
             <Select name="kind" defaultValue={kind ?? ''} className="w-48">
@@ -97,7 +98,7 @@ export default async function AuditPage({
             <Input type="date" name="to" defaultValue={to} className="w-40" />
           </label>
           <Button type="submit">{t('common.filter')}</Button>
-        </form>
+        </FilterForm>
 
         {entries.length > 0 ? (
           <Table>

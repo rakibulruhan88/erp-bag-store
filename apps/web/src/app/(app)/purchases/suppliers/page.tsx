@@ -7,6 +7,7 @@ import { AccessDenied } from '@/components/ui/access-denied';
 import { Button } from '@/components/ui/button';
 import { Card, CardNotice } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
+import { FilterForm } from '@/components/ui/filter-form';
 import { Input } from '@/components/ui/input';
 import { PageHeader } from '@/components/ui/page-header';
 import { Pagination } from '@/components/ui/pagination';
@@ -58,7 +59,7 @@ export default async function SuppliersPage({
         }
       />
       <Card className="overflow-hidden">
-        <form action="/purchases/suppliers" className="flex flex-wrap items-center gap-3 p-3">
+        <FilterForm action="/purchases/suppliers" className="p-3">
           <div className="relative min-w-52 flex-1">
             <Search
               className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground"
@@ -82,7 +83,7 @@ export default async function SuppliersPage({
             />
           ) : null}
           <Button type="submit">{t('common.filter')}</Button>
-        </form>
+        </FilterForm>
         {rows.length === 0 ? (
           <div className="border-t border-border">
             <CardNotice flat icon={<Truck aria-hidden />} title={t('purchasing.noSuppliers')}>

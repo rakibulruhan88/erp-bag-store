@@ -158,7 +158,7 @@ export function VariantsCard({
                 onChange={(event) => set({ retailPrice: event.target.value })}
                 disabled={priceLocked(line)}
                 aria-label={t('products.priceOf', { name: label })}
-                className="h-7 w-24 text-right tabular-nums"
+                className="w-24 text-right tabular-nums"
               />
             </Td>
             <Td className="px-2 align-middle">
@@ -168,7 +168,7 @@ export function VariantsCard({
                 onChange={(event) => set({ wholesalePrice: event.target.value })}
                 disabled={priceLocked(line)}
                 aria-label={t('products.wholesaleOf', { name: label })}
-                className="h-7 w-24 text-right tabular-nums"
+                className="w-24 text-right tabular-nums"
               />
             </Td>
             <Td className="px-2 align-middle">
@@ -179,7 +179,7 @@ export function VariantsCard({
                 maxLength={32}
                 autoComplete="off"
                 aria-label={t('products.barcodeOf', { name: label })}
-                className="h-7 w-32 tabular-nums text-xs"
+                className="w-32 tabular-nums text-xs"
               />
             </Td>
           </>
@@ -201,7 +201,7 @@ export function VariantsCard({
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="size-7"
+                  className="md:size-7"
                   aria-label={`${t('products.history')}: ${label}`}
                   onClick={() => setHistory({ id: data.id as string, label })}
                 >
@@ -271,7 +271,7 @@ export function VariantsCard({
             disabled={priced.length === 0}
             placeholder="—"
             aria-label={t('products.priceOf', { name })}
-            className="h-7 w-24 text-right tabular-nums"
+            className="w-24 text-right tabular-nums"
           />
         </Td>
         <Td className="px-2 align-middle">
@@ -282,7 +282,7 @@ export function VariantsCard({
             disabled={priced.length === 0}
             placeholder="—"
             aria-label={t('products.wholesaleOf', { name })}
-            className="h-7 w-24 text-right tabular-nums"
+            className="w-24 text-right tabular-nums"
           />
         </Td>
         <Td colSpan={2} />

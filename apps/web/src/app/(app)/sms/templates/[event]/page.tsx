@@ -47,7 +47,7 @@ export default async function SmsTemplatePage({ params }: { params: Promise<{ ev
           <ArrowLeft aria-hidden />
         </ButtonLink>
         <div>
-          <h1 className="text-xl font-semibold tracking-tight">{t(`sms.events.${event}`)}</h1>
+          <h1 className="text-2xl font-semibold">{t(`sms.events.${event}`)}</h1>
           <p className="text-muted-foreground">{t(`sms.eventHelp.${event}`)}</p>
         </div>
       </div>

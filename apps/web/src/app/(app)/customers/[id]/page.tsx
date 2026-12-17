@@ -107,7 +107,7 @@ export default async function CustomerPage({
         >
           <ArrowLeft aria-hidden />
         </ButtonLink>
-        <h1 className="text-xl font-semibold tracking-tight">{customer.name}</h1>
+        <h1 className="text-2xl font-semibold">{customer.name}</h1>
         <span lang="en" className="whitespace-nowrap text-muted-foreground tabular-nums">
           {customer.code}
         </span>
@@ -117,7 +117,7 @@ export default async function CustomerPage({
         {customer.isActive ? null : (
           <StatusBadge tone="neutral">{t('common.inactive')}</StatusBadge>
         )}
-        <span className="ml-auto flex flex-wrap gap-2">
+        <span className="ml-auto flex flex-wrap items-center gap-2 max-md:w-full max-md:*:grow">
           {merges ? <MergeButton customerId={customer.id} name={customer.name} /> : null}
           {hasPermission(me, PERMISSIONS.CUSTOMER_MANAGE) ? (
             <CustomerFormButton

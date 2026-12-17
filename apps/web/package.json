@@ -15,7 +15,8 @@
   "dependencies": {
     "@bag-erp/api-client": "workspace:*",
     "@bag-erp/shared": "workspace:*",
-    "@fontsource-variable/inter": "5.3.1",
+    "@fontsource-variable/anek-bangla": "^5.3.1",
+    "@fontsource-variable/anek-latin": "^5.3.1",
     "@fontsource-variable/noto-sans-bengali": "5.3.1",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",

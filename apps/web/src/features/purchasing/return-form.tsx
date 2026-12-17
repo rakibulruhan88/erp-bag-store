@@ -210,7 +210,7 @@ export function ReturnForm({
                           )
                         }
                         aria-label={t('purchasing.quantityOf', { name: label })}
-                        className="ml-auto h-7 w-20 text-right tabular-nums"
+                        className="ml-auto w-20 text-right tabular-nums"
                       />
                     </Td>
                     {receipt ? null : (
@@ -218,7 +218,7 @@ export function ReturnForm({
                         <Button
                           variant="ghost"
                           size="icon"
-                          className="size-7"
+                          className="md:size-7"
                           aria-label={t('purchasing.removeLine', { name: label })}
                           onClick={() =>
                             setLines((list) =>

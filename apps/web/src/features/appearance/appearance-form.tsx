@@ -212,7 +212,7 @@ export function AppearanceForm({
                 <label
                   key={mode}
                   className={cn(
-                    'flex h-9 cursor-pointer items-center gap-2 rounded-md border px-3 text-control font-medium',
+                    'flex h-11 cursor-pointer md:h-9 items-center gap-2 rounded-md border px-3 text-control font-medium',
                     'transition-colors duration-150 ease-standard',
                     'has-checked:border-foreground has-checked:bg-surface-muted',
                     'border-border hover:bg-surface-hover',

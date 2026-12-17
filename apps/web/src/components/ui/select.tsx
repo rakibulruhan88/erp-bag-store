@@ -8,8 +8,8 @@ export function Select({ className, children, ...props }: ComponentProps<'select
     <span className={cn('relative inline-block w-full', className)}>
       <select
         className={cn(
-          'h-8 w-full appearance-none rounded-md border border-border-strong bg-surface pr-8 pl-3 text-control',
-          'transition-colors duration-150 ease-standard hover:bg-surface-hover',
+          'h-11 w-full appearance-none rounded-md border border-border-strong/70 bg-surface pr-8 pl-3 text-base md:h-9 md:text-control',
+          'transition-colors duration-150 ease-standard hover:border-border-strong',
           'focus-visible:border-focus focus-visible:outline-offset-0',
           'disabled:cursor-not-allowed disabled:opacity-60',
         )}

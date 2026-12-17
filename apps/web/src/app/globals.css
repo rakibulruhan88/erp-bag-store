@@ -1,120 +1,142 @@
 @import 'tailwindcss';
 
+/*
+ * Bangla figures. Anek draws ৩ much wider than ১, so amounts in a column
+ * would not line up; Noto's are all one width. Only these ten characters.
+ */
+@font-face {
+  font-family: 'Bangla Figures';
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('@fontsource-variable/noto-sans-bengali/files/noto-sans-bengali-bengali-wght-normal.woff2')
+    format('woff2-variations');
+  unicode-range: U+09E6-09EF;
+}
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
  * Design tokens. Components use these names only, never a raw colour.
- * The look follows the current Shopify admin: a grey page, white cards with a
- * soft bevel, a black top bar, dark-grey primary buttons, Inter for Latin text and Noto Sans Bengali for Bangla.
- * The rules are in docs/DEVELOPMENT-PLAN.md, section 4.8.
+ * The look: a dark petrol frame like waxed canvas, neutral pages inside it,
+ * ink buttons, and a hang tag in each place's colour. Anek is one family
+ * drawn for both Latin and Bangla. Phone first: see "On a phone" below.
  */
 :root {
-  --background: #f1f1f1;
+  --background: #f3f3f0;
   --surface: #ffffff;
-  --surface-muted: #f7f7f7;
-  --surface-hover: #fafafa;
+  --surface-muted: #f8f8f6;
+  --surface-hover: #f4f4f1;
   /* The soft shadow at the edge of a table that slides sideways. */
   --edge-shadow: rgb(0 0 0 / 0.12);
-  --border: #e3e3e3;
-  --border-strong: #8a8a8a;
-  --foreground: #303030;
-  --muted-foreground: #616161;
+  --border: #e3e3de;
+  --border-strong: #87877f;
+  --foreground: #1d1c19;
+  --muted-foreground: #5b5a54;
 
-  /* Primary actions are dark grey, as in the Shopify admin. */
-  --accent: #303030;
-  --accent-hover: #1a1a1a;
+  --accent: #1f1e1b;
+  --accent-hover: #3b3934;
   --accent-foreground: #ffffff;
 
-  --focus: #005bd3;
-  --link: #005bd3;
+  --focus: #0b6270;
+  --link: #0b6270;
 
   /* Buttons that destroy or cut off: deactivate, delete. */
   --critical: #c5280c;
   --critical-hover: #a21b05;
 
-  --topbar: #1a1a1a;
-  --topbar-hover: #303030;
-  --topbar-foreground: #e3e3e3;
-  --nav: #ebebeb;
-  --nav-hover: #f1f1f1;
-  --nav-active: #fafafa;
+  --topbar: #10292d;
+  --topbar-hover: #1f3d42;
+  --topbar-foreground: #dfe9e9;
+  --nav: #ebebe7;
+  --nav-hover: #f1f1ee;
+  --nav-active: #fbfbf9;
 
-  --success: #014b40;
-  --success-subtle: #affebf;
-  --warning: #5e4200;
-  --warning-subtle: #ffd6a4;
-  --danger: #8e1f0b;
-  --danger-subtle: #fedad9;
-  --info: #00527c;
-  --info-subtle: #e0f0ff;
-  --neutral-subtle: #e3e3e3;
+  --success: #1c6338;
+  --success-subtle: #dff0e4;
+  --warning: #714700;
+  --warning-subtle: #f9e7c4;
+  --danger: #98240f;
+  --danger-subtle: #fae1db;
+  --info: #0b5566;
+  --info-subtle: #dcecef;
+  --neutral-subtle: #e7e7e2;
 
   /* Charts: one series hue (validated), the period before in grey, hairline chrome. */
-  --chart-1: #257de0;
-  --chart-previous: #b5b5b5;
-  --chart-grid: #ebebeb;
-  --chart-axis: #c2c2c2;
+  --chart-1: #0f7c8a;
+  --chart-previous: #bdbdb6;
+  --chart-grid: #ebebe7;
+  --chart-axis: #c6c6bf;
 
-  --card-shadow: 0 1px 0 0 rgb(26 26 26 / 0.07), inset 0 0 0 1px rgb(0 0 0 / 0.06);
-  --button-shadow:
-    inset 0 -1px 0 0 #b5b5b5, inset 0 0 0 1px rgb(0 0 0 / 0.1), inset 0 0.5px 0 1.5px #ffffff;
-  --button-primary-shadow:
-    inset 0 -1px 0 1px rgb(0 0 0 / 0.8), inset 0 0 0 1px var(--accent),
-    inset 0 0.5px 0 1.5px rgb(255 255 255 / 0.25);
-  --overlay-shadow: 0 4px 6px -2px rgb(26 26 26 / 0.2), 0 0 0 1px rgb(0 0 0 / 0.08);
+  --card-shadow: 0 0 0 1px rgb(29 28 25 / 0.07), 0 1px 2px 0 rgb(29 28 25 / 0.04);
+  --button-shadow: inset 0 0 0 1px rgb(29 28 25 / 0.16);
+  --button-primary-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.12);
+  --overlay-shadow: 0 0 0 1px rgb(29 28 25 / 0.08), 0 12px 32px -4px rgb(29 28 25 / 0.18);
+
+  /* The day slip on the dashboard: paper in light and in dark. */
+  --paper: #fffefa;
+  --paper-ink: #23221e;
+  --paper-muted: #66645b;
+  --paper-line: #cfcdc2;
 }
 
-/* The Shopify admin has no dark theme; this one keeps its neutral greys. */
 .dark {
-  --background: #121212;
-  --surface: #1f1f1f;
-  --surface-muted: #262626;
-  --surface-hover: #2a2a2a;
+  --background: #121312;
+  --surface: #1b1c1b;
+  --surface-muted: #222322;
+  --surface-hover: #282927;
   --edge-shadow: rgb(0 0 0 / 0.45);
-  --border: #333333;
-  --border-strong: #6b6b6b;
-  --foreground: #e3e3e3;
-  --muted-foreground: #a6a6a6;
+  --border: #313230;
+  --border-strong: #74756f;
+  --foreground: #ecebe7;
+  --muted-foreground: #a9a8a1;
 
-  --accent: #e3e3e3;
+  --accent: #ecebe7;
   --accent-hover: #ffffff;
-  --accent-foreground: #1a1a1a;
+  --accent-foreground: #1a1a18;
 
-  --focus: #4f9cf9;
-  --link: #6fb0ff;
+  --focus: #6cc4cf;
+  --link: #6cc4cf;
 
   --critical: #d8392a;
   --critical-hover: #e5503f;
 
-  --topbar: #0a0a0a;
-  --topbar-hover: #262626;
-  --topbar-foreground: #e3e3e3;
-  --nav: #181818;
-  --nav-hover: #222222;
-  --nav-active: #2a2a2a;
+  --topbar: #0c1719;
+  --topbar-hover: #1b2b2e;
+  --topbar-foreground: #dde7e7;
+  --nav: #181918;
+  --nav-hover: #222322;
+  --nav-active: #2a2b29;
 
-  --success: #92e6b5;
-  --success-subtle: #0c3a2b;
-  --warning: #ffcf87;
-  --warning-subtle: #4a3410;
-  --danger: #ffb4a8;
-  --danger-subtle: #4f1a12;
-  --info: #9bd3ff;
-  --info-subtle: #0d3350;
-  --neutral-subtle: #333333;
+  --success: #97dbaf;
+  --success-subtle: #173626;
+  --warning: #f0c987;
+  --warning-subtle: #40300f;
+  --danger: #f5b3a6;
+  --danger-subtle: #4a1d14;
+  --info: #9bd4df;
+  --info-subtle: #123a42;
+  --neutral-subtle: #313230;
 
-  --chart-1: #338ced;
-  --chart-previous: #5c5c5c;
-  --chart-grid: #2e2e2e;
-  --chart-axis: #474747;
+  --chart-1: #3fa5b3;
+  --chart-previous: #5d5e59;
+  --chart-grid: #2c2d2b;
+  --chart-axis: #474844;
+
+  --paper: #e9e7de;
+  --paper-line: #bdbaad;
+  --paper-muted: #57554c;
 
   --card-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.07);
   --button-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14);
-  --button-primary-shadow: inset 0 -1px 0 0 rgb(0 0 0 / 0.25);
+  --button-primary-shadow: none;
   --overlay-shadow: 0 6px 16px -2px rgb(0 0 0 / 0.6), 0 0 0 1px rgb(255 255 255 / 0.08);
 }
 
 @theme inline {
+  --color-paper: var(--paper);
+  --color-paper-ink: var(--paper-ink);
+  --color-paper-muted: var(--paper-muted);
+  --color-paper-line: var(--paper-line);
   --color-chart-1: var(--chart-1);
   /* Location dots: one fixed colour per place, from themes.css. */
   --color-mark-blue: var(--mark-blue);
@@ -159,16 +181,21 @@
   --color-info-subtle: var(--info-subtle);
   --color-neutral-subtle: var(--neutral-subtle);
 
-  --font-sans: 'Inter Variable', 'Noto Sans Bengali Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans:
+    'Bangla Figures', 'Anek Latin Variable', 'Anek Bangla Variable', ui-sans-serif, system-ui,
+    sans-serif;
 
-  /* Inter is variable: the admin's medium and semibold sit between the usual steps. */
-  --font-weight-medium: 550;
-  --font-weight-semibold: 650;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
 
-  /* Buttons and controls are 13px, like the Shopify admin; badges on icons are 10px. */
-  --text-control: 0.8125rem;
-  --text-control--line-height: 1.25rem;
-  --text-2xs: 0.625rem;
+  /* Buttons, controls and the page itself; badges on icons are 11px. */
+  --text-control: 0.9375rem;
+  --text-control--line-height: 1.375rem;
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.125rem;
+  --text-sm: 1rem;
+  --text-sm--line-height: 1.375rem;
+  --text-2xs: 0.6875rem;
   --text-2xs--line-height: 1rem;
 
   --radius-sm: 4px;
@@ -181,9 +208,10 @@
   --shadow-button-primary: var(--button-primary-shadow);
   --shadow-overlay: var(--overlay-shadow);
 
-  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
 
   --animate-enter: enter 180ms var(--ease-standard) both;
+  --animate-sheet-in: sheet-in 320ms var(--ease-standard) both;
   --animate-overlay-in: overlay-in 140ms var(--ease-standard) both;
   --animate-fade-in: fade-in 160ms var(--ease-standard) both;
   /* Leaving is softer and shorter than arriving. */
@@ -193,6 +221,12 @@
     from {
       opacity: 0;
       transform: translateY(4px);
+    }
+  }
+
+  @keyframes sheet-in {
+    from {
+      transform: translateY(100%);
     }
   }
 
@@ -230,9 +264,9 @@
     background-color: var(--background);
     color: var(--foreground);
     font-family: var(--font-sans);
-    /* 13px at the default text size; rem so the text-size setting scales it. */
-    font-size: 0.8125rem;
-    line-height: 1.54;
+    /* rem, so the text-size setting scales it. */
+    font-size: 0.9375rem;
+    line-height: 1.45;
     font-feature-settings: 'calt' 0;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
@@ -240,13 +274,26 @@
 
   /* Bangla letters carry marks above and below the line and need more room. */
   :lang(bn) body {
-    font-size: 0.875rem;
-    line-height: 1.65;
+    line-height: 1.55;
   }
 
   :focus-visible {
     outline: 2px solid var(--focus);
     outline-offset: 1px;
+  }
+
+  /* One icon weight everywhere. */
+  .lucide {
+    stroke-width: 1.75;
+  }
+
+  /* No grey flash on a tap; the press itself shows. */
+  a,
+  button,
+  label,
+  summary {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
   }
 
   ::selection {
@@ -354,6 +401,126 @@
   }
 }
 
+/* The dashboard: today's slip at its own width, the rest beside it. */
+@utility grid-cols-dashboard {
+  grid-template-columns: 21rem minmax(0, 1fr);
+}
+
+/* Paper torn off a till roll: a toothed foot. The shadow sits on the parent. */
+@utility slip-edge {
+  border-radius: 4px 4px 0 0;
+  mask:
+    linear-gradient(black 0 0) top / 100% calc(100% - 7px) no-repeat,
+    conic-gradient(from -45deg at bottom, black 90deg, transparent 0) bottom / 14px 7px repeat-x;
+}
+@utility slip-shadow {
+  filter: drop-shadow(0 1px 1px rgb(29 28 25 / 0.1)) drop-shadow(0 6px 14px rgb(29 28 25 / 0.08));
+}
+
+/* The outside of a rounded corner, drawn in the frame's colour. */
+@utility frame-corner {
+  mask: radial-gradient(circle at 100% 100%, transparent 1rem, black 1.03rem);
+}
+
+/*
+ * On a phone.
+ *
+ * `filter-row`: the controls above a list. A wrapping row on a computer; on a
+ * phone two even columns, the search box across both.
+ *
+ * `stack-table`: a table whose rows become short entries on a phone: the first
+ * cell is the entry's name, the others sit two to a line, each under its
+ * column's name (`Table` writes those names into the cells).
+ *
+ * `above-tabs`: the foot of something fixed, clear of the tab bar.
+ */
+@utility filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+@utility above-tabs {
+  bottom: 1rem;
+
+  @media (width < 64rem) {
+    bottom: calc(5rem + env(safe-area-inset-bottom));
+  }
+}
+
+@media (width < 48rem) {
+  .filter-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+    gap: 0.625rem;
+  }
+  /* Choosing applies at once and the keyboard sends a search, so the button
+     is only needed where a date is typed. */
+  .filter-row:not(:has(input[type='date'])) > button[type='submit'] {
+    display: none;
+  }
+  .filter-row > *,
+  .filter-row label > *,
+  .filter-row label input {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+  }
+  .filter-row > :has(input[type='search']),
+  .filter-row > [data-wide] {
+    grid-column: 1 / -1;
+  }
+
+  .stack-table,
+  .stack-table > tbody,
+  .stack-table > tfoot {
+    display: block;
+  }
+  .stack-table > thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .stack-table > * > tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.625rem 1rem;
+    padding: 0.875rem 1rem;
+  }
+  .stack-table > * > tr > :is(td, th) {
+    display: block;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    padding: 0;
+    text-align: start;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  /* The entry's name leads; its second line stays quiet. */
+  .stack-table > tbody > tr > td:first-child {
+    font-weight: 500;
+
+    & .text-xs {
+      font-weight: 400;
+    }
+  }
+  .stack-table > * > tr > :is(td, th):empty {
+    display: none;
+  }
+  .stack-table > * > tr > :is(td, th):first-child,
+  .stack-table > * > tr > td[data-plain] {
+    grid-column: 1 / -1;
+  }
+  .stack-table td :is(input:not([type='checkbox'], [type='radio']), select) {
+    width: 100%;
+    text-align: start;
+  }
+}
+
 /*
  * Printing. Something meant for paper renders into a `.print-root` element
  * placed straight in <body>; on paper that is all there is, and on screen it
@@ -364,6 +531,11 @@
 }
 
 @media print {
+  /* Paper is one size for everyone, whatever text size the person reads at. */
+  html {
+    font-size: 100% !important;
+  }
+
   body > *:not(.print-root) {
     display: none !important;
   }

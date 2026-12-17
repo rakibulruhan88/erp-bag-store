@@ -153,7 +153,7 @@ export function FindInStores({ myStores }: { myStores: StockLocation[] }) {
                 min={1}
                 value={wanted}
                 onChange={(event) => setWanted(event.target.value)}
-                className="h-8 w-20 text-right tabular-nums"
+                className="w-20 text-right tabular-nums"
               />
             </label>
           </div>

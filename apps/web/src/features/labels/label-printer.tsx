@@ -244,14 +244,14 @@ export function LabelPrinter({
                               setCopies(item.variantId, readCount(event.target.value) ?? 0)
                             }
                             aria-label={t('labels.copiesOf', { name: label })}
-                            className="ml-auto h-7 w-20 text-right tabular-nums"
+                            className="ml-auto w-20 text-right tabular-nums"
                           />
                         </Td>
                         <Td className="w-0 align-middle">
                           <Button
                             variant="ghost"
                             size="icon"
-                            className="size-7"
+                            className="md:size-7"
                             aria-label={t('labels.remove', { name: label })}
                             onClick={() =>
                               setItems((list) =>

@@ -48,6 +48,9 @@
     "purchaseReport": "Purchase report"
   },
   "shell": {
+    "daily": "Every day",
+    "takeStock": "Count stock",
+    "tabs": { "home": "Home", "sell": "Sell", "menu": "Menu" },
     "toggleSidebar": "Open or close the menu",
     "closeMenu": "Close the menu",
     "language": "Language",
@@ -57,6 +60,11 @@
     "themeSystem": "Match device"
   },
   "dashboard": {
+    "needsYou": "Needs you",
+    "book": "Accounts",
+    "nothingBefore": "No sales in the 30 days before",
+    "returned": "Returned",
+    "onCredit": "Left on credit",
     "title": "Dashboard",
     "emptyTitle": "Nothing to show yet",
     "emptyBody": "Once sales begin, today's sales, profit and stock will appear here.",
@@ -76,7 +84,6 @@
     "trendTitle": "Sales, last 30 days",
     "last30": "Last 30 days",
     "before30": "30 days before",
-    "todayByLocation": "Today by location",
     "noSalesToday": "No sales yet today.",
     "topThisMonth": "Best sellers, 30 days",
     "openReport": "Open the sales report",
@@ -1201,7 +1208,6 @@
     "variantCount": "{count, plural, one {# variant} other {# variants}}"
   },
   "stock": {
-    "totalOf": "Total {count}",
     "title": "Inventory",
     "subtitle": "How many of each item are at each location",
     "allLocations": "All locations",
@@ -2143,6 +2149,7 @@
     "orPin": "Or a manager here types their username and PIN:"
   },
   "receipt": {
+    "pieces": "{count, plural, one {# piece} other {# pieces}}",
     "receiptNo": "Receipt",
     "cashier": "Cashier",
     "thanks": "Thank you",
@@ -2236,6 +2243,9 @@
     "customerDueHint": "As it was when this sale was made. Payments and returns since then are on the customer's page."
   },
   "invoice": {
+    "soldAt": "Sold at",
+    "customerSigns": "Customer’s signature",
+    "shopSigns": "For the shop",
     "title": "Invoice",
     "number": "Invoice no.",
     "date": "Date",
@@ -2842,7 +2852,7 @@
     "themes": {
       "classic": {
         "name": "Classic",
-        "note": "Calm grey, as it is today"
+        "note": "Ink and deep petrol"
       },
       "ocean": {
         "name": "Ocean",

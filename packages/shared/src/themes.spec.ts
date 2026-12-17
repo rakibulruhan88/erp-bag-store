@@ -68,9 +68,9 @@ describe('preset themes', () => {
   });
 
   it('keeps Classic exactly as the app looked before themes', () => {
-    expect(PRESET_THEMES.classic.light.accent).toBe('#303030');
-    expect(PRESET_THEMES.classic.light.topbar).toBe('#1a1a1a');
-    expect(PRESET_THEMES.classic.dark.background).toBe('#121212');
+    expect(PRESET_THEMES.classic.light.accent).toBe('#1f1e1b');
+    expect(PRESET_THEMES.classic.light.topbar).toBe('#10292d');
+    expect(PRESET_THEMES.classic.dark.background).toBe('#121312');
   });
 
   it('settles a recipe that starts out too faint', () => {

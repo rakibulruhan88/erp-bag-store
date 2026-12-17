@@ -164,7 +164,7 @@ export function TakePaymentButton({
                     aria-checked={option === method}
                     onClick={() => setMethod(option)}
                     className={cn(
-                      'h-8 rounded-md px-3 text-control font-medium',
+                      'h-11 rounded-md px-3 text-control md:h-9 font-medium',
                       'transition-colors duration-150 ease-standard',
                       option === method
                         ? 'bg-accent text-accent-foreground'

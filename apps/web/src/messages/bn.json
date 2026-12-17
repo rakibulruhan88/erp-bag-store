@@ -48,6 +48,9 @@
     "purchaseReport": "কেনার report"
   },
   "shell": {
+    "daily": "রোজকার কাজ",
+    "takeStock": "Stock গোনা",
+    "tabs": { "home": "হোম", "sell": "বিক্রি করুন", "menu": "Menu" },
     "toggleSidebar": "মেনু খুলুন বা বন্ধ করুন",
     "closeMenu": "মেনু বন্ধ করুন",
     "language": "ভাষা",
@@ -57,6 +60,11 @@
     "themeSystem": "ডিভাইস অনুযায়ী"
   },
   "dashboard": {
+    "needsYou": "আপনার অপেক্ষায়",
+    "book": "হিসাবের খাতা",
+    "nothingBefore": "আগের ৩০ দিনে বিক্রি ছিল না",
+    "returned": "ফেরত",
+    "onCredit": "বাকিতে",
     "title": "ড্যাশবোর্ড",
     "emptyTitle": "এখনো কোনো হিসাব নেই",
     "emptyBody": "বিক্রি শুরু হলে আজকের বিক্রি, লাভ আর stock-এর হিসাব এখানে দেখা যাবে।",
@@ -76,7 +84,6 @@
     "trendTitle": "গত ৩০ দিনের বিক্রি",
     "last30": "গত ৩০ দিন",
     "before30": "তার আগের ৩০ দিন",
-    "todayByLocation": "আজ জায়গা অনুযায়ী",
     "noSalesToday": "আজ এখনো কোনো বিক্রি হয়নি।",
     "topThisMonth": "৩০ দিনে সবচেয়ে বেশি বিক্রি",
     "openReport": "বিক্রির report খুলুন",
@@ -1201,7 +1208,6 @@
     "variantCount": "{count} টা variant"
   },
   "stock": {
-    "totalOf": "মোট {count}",
     "title": "Inventory",
     "subtitle": "কোন জায়গায় কোন item কয়টা আছে",
     "allLocations": "সব জায়গা",
@@ -2143,6 +2149,7 @@
     "orPin": "অথবা এখানে থাকা manager username আর PIN দিন:"
   },
   "receipt": {
+    "pieces": "{count, number} পিস",
     "receiptNo": "Receipt",
     "cashier": "Cashier",
     "thanks": "ধন্যবাদ",
@@ -2236,11 +2243,14 @@
     "customerDueHint": "এই বিক্রির সময় যেমন ছিল। পরের আদায় আর ফেরত customer-এর পাতায় দেখা যাবে।"
   },
   "invoice": {
+    "soldAt": "যেখান থেকে",
+    "customerSigns": "Customer-এর সই",
+    "shopSigns": "দোকানের পক্ষে",
     "title": "Invoice",
     "number": "Invoice নং",
     "date": "তারিখ",
     "sl": "#",
-    "subtotal": "মোট",
+    "subtotal": "মালের দাম",
     "billTo": "যাঁর কাছে বিক্রি",
     "wholesaleTitle": "Wholesale invoice"
   },
@@ -2842,7 +2852,7 @@
     "themes": {
       "classic": {
         "name": "Classic",
-        "note": "শান্ত ধূসর, এখন যেমন আছে"
+        "note": "কালি-কালো আর গাঢ় petrol"
       },
       "ocean": {
         "name": "Ocean",

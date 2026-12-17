@@ -62,7 +62,7 @@ export default async function PurchaseOrderPage({ params }: { params: Promise<{ 
           {order.number}
         </h1>
         <OrderStatusBadge status={order.status} />
-        <span className="ml-auto flex flex-wrap gap-2">
+        <span className="ml-auto flex flex-wrap items-center gap-2 max-md:w-full max-md:*:grow">
           {order.can.edit ? (
             <ButtonLink href={`/purchases/orders/${order.id}/edit`}>
               <Pencil aria-hidden />

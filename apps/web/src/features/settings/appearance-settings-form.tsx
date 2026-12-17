@@ -152,7 +152,7 @@ export function AppearanceSettingsForm({ settings }: { settings: BusinessAppeara
             aria-label={t('settings.appearance.brandColourPick')}
             value={form.brandColor ?? '#808080'}
             onChange={(event) => typeColour(event.target.value)}
-            className="size-8 cursor-pointer rounded-md border border-border-strong bg-surface p-0.5"
+            className="size-11 cursor-pointer md:size-9 rounded-md border border-border-strong bg-surface p-0.5"
           />
           <Input
             id="brand-colour"

@@ -3,6 +3,7 @@ import { PackageSearch } from 'lucide-react';
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { AccessDenied } from '@/components/ui/access-denied';
+import { FilterForm } from '@/components/ui/filter-form';
 import { Button } from '@/components/ui/button';
 import { Card, CardNotice } from '@/components/ui/card';
 import { PageHeader } from '@/components/ui/page-header';
@@ -46,7 +47,7 @@ export default async function RestockPage({
   return (
     <>
       <PageHeader title={t('restock.title')} subtitle={t('restock.subtitle')} />
-      <form action="/purchases/restock" className="mb-4 flex flex-wrap gap-2">
+      <FilterForm action="/purchases/restock" className="mb-4">
         <Select
           name="locationId"
           defaultValue={locationId}
@@ -73,7 +74,7 @@ export default async function RestockPage({
           ))}
         </Select>
         <Button type="submit">{t('common.filter')}</Button>
-      </form>
+      </FilterForm>
       {data && data.rows.length > 0 ? (
         <RestockTable list={data} supplierId={supplierId} />
       ) : (

@@ -32,7 +32,7 @@ export default async function TwoFactorPage({
 
   return (
     <>
-      <h1 className="mb-3 text-xl font-semibold tracking-tight">{t('title')}</h1>
+      <h1 className="mb-3 text-2xl font-semibold">{t('title')}</h1>
       <TwoFactorSetup required={user.mfa.required} replace={replace} userId={user.id} />
     </>
   );

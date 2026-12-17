@@ -253,7 +253,7 @@ export function CountWorkspace({ initial }: { initial: StockCount }) {
                           <Button
                             variant="ghost"
                             size="icon"
-                            className="size-7"
+                            className="md:size-7"
                             aria-label={t('counts.removeLine', { name: label })}
                             onClick={() => void remove(item.variantId)}
                           >
@@ -429,7 +429,7 @@ function CountedInput({
         }
       }}
       aria-label={label}
-      className="ml-auto h-7 w-20 text-right tabular-nums"
+      className="ml-auto w-20 text-right tabular-nums"
     />
   );
 }

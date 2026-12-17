@@ -94,7 +94,7 @@ export function OpenShift({
           ) : (
             <form onSubmit={open} className="space-y-4" noValidate>
               <div>
-                <h1 className="text-xl font-semibold tracking-tight">{t('pos.openTitle')}</h1>
+                <h1 className="text-2xl font-semibold">{t('pos.openTitle')}</h1>
                 <p className="mt-1 text-muted-foreground">{t('pos.openBody')}</p>
               </div>
               {failure ? <FormError>{failure}</FormError> : null}

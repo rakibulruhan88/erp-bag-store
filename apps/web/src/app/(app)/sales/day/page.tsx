@@ -6,6 +6,7 @@ import { AccessDenied } from '@/components/ui/access-denied';
 import { Button } from '@/components/ui/button';
 import { ButtonLink } from '@/components/ui/button-link';
 import { Card, CardNotice } from '@/components/ui/card';
+import { FilterForm } from '@/components/ui/filter-form';
 import { Input } from '@/components/ui/input';
 import { Table, TableHead, Td, Th, Tr } from '@/components/ui/table';
 import { serverApi } from '@/lib/api';
@@ -91,16 +92,16 @@ export default async function DayPage({
           <ArrowLeft aria-hidden />
         </ButtonLink>
         <div className="mr-auto">
-          <h1 className="text-xl font-semibold tracking-tight">{t('salesList.dayTitle')}</h1>
+          <h1 className="text-2xl font-semibold">{t('salesList.dayTitle')}</h1>
           <p className="text-muted-foreground">{t('salesList.daySubtitle')}</p>
         </div>
-        <form action="/sales/day" className="flex items-end gap-2">
+        <FilterForm action="/sales/day">
           <label className="block space-y-1">
             <span className="block text-xs text-muted-foreground">{t('salesList.day')}</span>
             <Input type="date" name="date" defaultValue={date} className="w-40" />
           </label>
           <Button type="submit">{t('common.filter')}</Button>
-        </form>
+        </FilterForm>
       </div>
 
       {quiet || !day ? (

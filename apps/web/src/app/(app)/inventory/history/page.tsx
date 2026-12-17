@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getFormatter, getLocale, getTranslations } from 'next-intl/server';
 import { AccessDenied } from '@/components/ui/access-denied';
+import { FilterForm } from '@/components/ui/filter-form';
 import { Button } from '@/components/ui/button';
 import { Card, CardNotice } from '@/components/ui/card';
 import { PageHeader } from '@/components/ui/page-header';
@@ -70,7 +71,7 @@ export default async function StockHistoryPage({
       <PageHeader title={t('stockHistory.title')} subtitle={t('stockHistory.subtitle')} />
 
       <Card className="overflow-hidden">
-        <form action="/inventory/history" className="flex flex-wrap items-center gap-2 p-3">
+        <FilterForm action="/inventory/history" className="p-3">
           {variantId ? <input type="hidden" name="variantId" value={variantId} /> : null}
           <Select
             name="locationId"
@@ -107,7 +108,7 @@ export default async function StockHistoryPage({
               </Link>
             </span>
           ) : null}
-        </form>
+        </FilterForm>
 
         {rows.length === 0 ? (
           <div className="border-t border-border">

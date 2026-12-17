@@ -6,18 +6,20 @@ import {
   PERMISSIONS,
   shopToday,
 } from '@bag-erp/shared';
-import { ChartNoAxesColumn, ChevronRight, KeyRound } from 'lucide-react';
-import Link from 'next/link';
+import { ChartNoAxesColumn, ChevronRight } from 'lucide-react';
 import { getFormatter, getLocale, getTranslations } from 'next-intl/server';
-import { RankedBars } from '@/components/charts/ranked-bars';
-import { StatTile } from '@/components/charts/stat-tile';
 import { TrendChart } from '@/components/charts/trend-chart';
-import { ButtonLink } from '@/components/ui/button-link';
 import { formatNumber, formatWholeMoney } from '@/lib/format';
-import { Card, CardNotice } from '@/components/ui/card';
+import { DaySlip } from '@/components/day-slip';
+import { Ledger, LedgerRow } from '@/components/ledger';
+import { CardNotice } from '@/components/ui/card';
 import { PageHeader } from '@/components/ui/page-header';
 import { serverApi } from '@/lib/api';
+import { getBranding } from '@/lib/branding';
 import { requireUser } from '@/lib/session';
+
+/** A change to write under a figure, when there is something to compare with. */
+const against = (value: number | null, label: string) => (value === null ? null : { value, label });
 
 export default async function DashboardPage() {
   const [t, format, locale, me, api] = await Promise.all([
@@ -68,176 +70,165 @@ export default async function DashboardPage() {
       row.requestedBy?.id !== me.id &&
       hasPermission(me, PERMISSIONS.STOCK_APPROVE, row.location.id),
   );
+  const shop = (await getBranding()).name || t('app.name');
+  const change = day ? percentChange(day.figures.net, day.previousFigures.net) : null;
   const pinMissing = pin?.data?.isSet === false;
 
   return (
     <>
       <PageHeader
         title={t('dashboard.title')}
-        subtitle={format.dateTime(new Date(), { dateStyle: 'full' })}
+        subtitle={day ? undefined : format.dateTime(new Date(), { dateStyle: 'full' })}
       />
-      <div className="space-y-4">
-        {day && month ? (
-          <Card className="grid grid-cols-2 *:border-border *:even:border-l md:grid-cols-4 md:*:not-first:border-l max-md:*:nth-3:border-t max-md:*:nth-4:border-t">
-            <StatTile
-              hero
-              label={t('dashboard.salesToday')}
-              value={whole(day.figures.net)}
-              change={percentChange(day.figures.net, day.previousFigures.net)}
-              compareLabel={t('dashboard.vsYesterday')}
-              hint={t('dashboard.nothingYesterday')}
+      <div className={day ? 'grid items-start gap-6 lg:grid-cols-dashboard lg:gap-10' : undefined}>
+        {day ? (
+          <div className="contents space-y-6 lg:block">
+            <DaySlip
+              shop={shop}
+              date={format.dateTime(new Date(), { dateStyle: 'full' })}
+              lines={day.byLocation.map((row) => ({
+                id: row.id,
+                name: row.name,
+                detail: t('reports.salesCount', { count: formatNumber(row.count, locale) }),
+                amount: whole(row.sales),
+              }))}
+              empty={t('dashboard.noSalesToday')}
+              extras={[
+                ...(isZeroMoney(day.figures.returns)
+                  ? []
+                  : [{ label: t('dashboard.returned'), amount: `−${whole(day.figures.returns)}` }]),
+                ...(isZeroMoney(day.figures.credit)
+                  ? []
+                  : [{ label: t('dashboard.onCredit'), amount: whole(day.figures.credit) }]),
+              ]}
+              totalLabel={t('dashboard.salesToday')}
+              total={whole(day.figures.net)}
+              note={
+                change === null
+                  ? t('dashboard.nothingYesterday')
+                  : `${change > 0 ? '+' : change < 0 ? '−' : ''}${formatNumber(Math.abs(change), locale)}% ${t('dashboard.vsYesterday')}`
+              }
             />
-            {day.figures.profit !== undefined ? (
-              <StatTile
-                label={t('dashboard.profitToday')}
-                value={day.figures.profit ? whole(day.figures.profit) : '—'}
-                change={
-                  day.figures.profit && day.previousFigures.profit
-                    ? percentChange(day.figures.profit, day.previousFigures.profit)
-                    : null
-                }
-                compareLabel={t('dashboard.vsYesterday')}
-                hint={
-                  day.figures.profit
-                    ? isZeroMoney(day.previousFigures.net)
-                      ? t('dashboard.nothingYesterday')
-                      : undefined
-                    : t('reports.profitUnknown')
-                }
-              />
-            ) : (
-              <StatTile
-                label={t('dashboard.salesCountToday')}
-                value={formatNumber(day.figures.count, locale)}
-                change={percentChange(String(day.figures.count), String(day.previousFigures.count))}
-                compareLabel={t('dashboard.vsYesterday')}
-              />
-            )}
-            {owed?.data ? (
-              <StatTile
-                label={t('dashboard.customersOwe')}
-                value={whole(owed.data.owedTotal)}
-                hint={t('dashboard.customersOweHint')}
-              />
+            {month ? (
+              <div className="order-last pt-2 lg:pt-4">
+                <Ledger title={t('dashboard.topThisMonth')}>
+                  {month.topProducts.length === 0 ? (
+                    <LedgerRow name={t('reports.none')} />
+                  ) : (
+                    month.topProducts.slice(0, 5).map((row) => (
+                      <LedgerRow
+                        key={row.id}
+                        href={`/products/${row.id}`}
+                        name={row.name}
+                        note={t('reports.piecesAndSales', {
+                          pieces: formatNumber(row.units, locale),
+                          sales: formatNumber(row.count, locale),
+                        })}
+                        figure={whole(row.sales)}
+                      />
+                    ))
+                  )}
+                </Ledger>
+              </div>
             ) : null}
-            {stockValue?.data ? (
-              <StatTile
-                label={t('dashboard.stockAtCost')}
-                value={whole(stockValue.data.totals.costValue)}
-                hint={t('dashboard.stockAtRetail', {
-                  amount: whole(stockValue.data.totals.retailValue),
-                })}
-              />
-            ) : (
-              <StatTile
-                label={t('dashboard.month')}
-                value={whole(month.figures.net)}
-                change={percentChange(month.figures.net, month.previousFigures.net)}
-                compareLabel={t('dashboard.vsMonthBefore')}
-              />
-            )}
-          </Card>
+          </div>
         ) : null}
-        {waiting.length > 0 ? (
-          <Card className="overflow-hidden">
-            <h2 className="p-4 pb-3 text-sm font-semibold">
-              {t('dashboard.waitingTitle', { count: waiting.length })}
-            </h2>
-            <ul className="divide-y divide-border border-t border-border">
+        <div className="min-w-0 space-y-8">
+          {waiting.length > 0 || pinMissing ? (
+            <Ledger title={t('dashboard.needsYou')}>
               {waiting.map((row) => (
-                <li key={row.id}>
-                  <Link
-                    href={`/inventory/adjustments/${row.id}`}
-                    className="flex items-center gap-3 px-4 py-2.5 transition-colors duration-150 ease-standard hover:bg-surface-muted"
-                  >
-                    <span className="min-w-0 flex-1">
+                <LedgerRow
+                  key={row.id}
+                  href={`/inventory/adjustments/${row.id}`}
+                  name={
+                    <>
                       <span className="font-medium whitespace-nowrap tabular-nums">
                         {row.number}
                       </span>{' '}
-                      <span>{t(`adjustments.reasons.${row.reason}`)}</span>
-                      <span className="block text-xs text-muted-foreground">
-                        {row.location.name}, {row.requestedBy?.fullName ?? '—'},{' '}
-                        {format.dateTime(new Date(row.requestedAt), {
-                          dateStyle: 'medium',
-                          timeStyle: 'short',
-                        })}
-                      </span>
-                    </span>
-                    <ChevronRight className="size-4 text-muted-foreground" aria-hidden />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </Card>
-        ) : null}
-        {pinMissing ? (
-          <Card className="flex flex-wrap items-center gap-3 p-4">
-            <KeyRound className="size-4 shrink-0 text-muted-foreground" aria-hidden />
-            <p className="min-w-52 flex-1">{t('dashboard.pinMissing')}</p>
-            <Link href="/account/security" className="font-medium text-link hover:underline">
-              {t('dashboard.setPin')}
-            </Link>
-          </Card>
-        ) : null}
-        {day && month ? (
-          <div className="grid items-start gap-4 lg:grid-cols-main-aside">
-            <Card className="min-w-0 p-4">
-              <TrendChart
-                title={t('dashboard.trendTitle')}
-                points={month.days.map((point) => ({
-                  date: point.date,
-                  value: point.sales,
-                  previous: point.previous,
-                }))}
-                currentLabel={t('dashboard.last30')}
-                previousLabel={t('dashboard.before30')}
-              />
-            </Card>
-            <div className="min-w-0 space-y-4">
-              {day.locations.length > 1 && day.byLocation.length > 0 ? (
-                <Card className="p-4">
-                  <h2 className="mb-3 text-sm font-semibold">{t('dashboard.todayByLocation')}</h2>
-                  <RankedBars
-                    label={t('dashboard.todayByLocation')}
-                    empty={t('dashboard.noSalesToday')}
-                    rows={day.byLocation.map((row) => ({
-                      key: row.id,
-                      name: row.name,
-                      detail: t('reports.salesCount', { count: formatNumber(row.count, locale) }),
-                      value: Number(row.sales),
-                      display: whole(row.sales),
-                    }))}
-                  />
-                </Card>
-              ) : null}
-              <Card className="p-4">
-                <h2 className="mb-3 text-sm font-semibold">{t('dashboard.topThisMonth')}</h2>
-                <RankedBars
-                  label={t('dashboard.topThisMonth')}
-                  empty={t('reports.none')}
-                  rows={month.topProducts.slice(0, 5).map((row) => ({
-                    key: row.id,
-                    name: row.name,
-                    detail: t('reports.piecesAndSales', {
-                      pieces: formatNumber(row.units, locale),
-                      sales: formatNumber(row.count, locale),
-                    }),
-                    value: Number(row.sales),
-                    display: whole(row.sales),
-                    href: `/products/${row.id}`,
-                  }))}
+                      {t(`adjustments.reasons.${row.reason}`)}
+                    </>
+                  }
+                  note={`${row.location.name}, ${row.requestedBy?.fullName ?? '—'}, ${format.dateTime(new Date(row.requestedAt), { dateStyle: 'medium', timeStyle: 'short' })}`}
+                  figure={<ChevronRight className="size-4.5 text-muted-foreground" aria-hidden />}
                 />
-                <ButtonLink href="/reports/sales" size="sm" className="mt-4 w-full">
-                  {t('dashboard.openReport')}
-                </ButtonLink>
-              </Card>
-            </div>
-          </div>
-        ) : (
-          <CardNotice icon={<ChartNoAxesColumn aria-hidden />} title={t('dashboard.emptyTitle')}>
-            {t('dashboard.emptyBody')}
-          </CardNotice>
-        )}
+              ))}
+              {pinMissing ? (
+                <LedgerRow
+                  href="/account/security"
+                  name={t('dashboard.setPin')}
+                  note={t('dashboard.pinMissing')}
+                  figure={<ChevronRight className="size-4.5 text-muted-foreground" aria-hidden />}
+                />
+              ) : null}
+            </Ledger>
+          ) : null}
+          {day && month ? (
+            <Ledger title={t('dashboard.book')}>
+              <LedgerRow
+                href="/reports/sales"
+                name={t('dashboard.month')}
+                note={t('dashboard.nothingBefore')}
+                change={against(
+                  percentChange(month.figures.net, month.previousFigures.net),
+                  t('dashboard.vsMonthBefore'),
+                )}
+                figure={whole(month.figures.net)}
+              />
+              {day.figures.profit !== undefined ? (
+                <LedgerRow
+                  href="/reports/sales"
+                  name={t('dashboard.profitToday')}
+                  note={
+                    day.figures.profit
+                      ? t('dashboard.nothingYesterday')
+                      : t('reports.profitUnknown')
+                  }
+                  change={against(
+                    day.figures.profit && day.previousFigures.profit
+                      ? percentChange(day.figures.profit, day.previousFigures.profit)
+                      : null,
+                    t('dashboard.vsYesterday'),
+                  )}
+                  figure={day.figures.profit ? whole(day.figures.profit) : '—'}
+                />
+              ) : null}
+              {owed?.data ? (
+                <LedgerRow
+                  href="/customers?filter=owing"
+                  name={t('dashboard.customersOwe')}
+                  note={t('dashboard.customersOweHint')}
+                  figure={whole(owed.data.owedTotal)}
+                />
+              ) : null}
+              {stockValue?.data ? (
+                <LedgerRow
+                  href="/inventory/value"
+                  name={t('dashboard.stockAtCost')}
+                  note={t('dashboard.stockAtRetail', {
+                    amount: whole(stockValue.data.totals.retailValue),
+                  })}
+                  figure={whole(stockValue.data.totals.costValue)}
+                />
+              ) : null}
+            </Ledger>
+          ) : null}
+          {month ? (
+            <TrendChart
+              title={t('dashboard.trendTitle')}
+              points={month.days.map((point) => ({
+                date: point.date,
+                value: point.sales,
+                previous: point.previous,
+              }))}
+              currentLabel={t('dashboard.last30')}
+              previousLabel={t('dashboard.before30')}
+            />
+          ) : (
+            <CardNotice icon={<ChartNoAxesColumn aria-hidden />} title={t('dashboard.emptyTitle')}>
+              {t('dashboard.emptyBody')}
+            </CardNotice>
+          )}
+        </div>
       </div>
     </>
   );

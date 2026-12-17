@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getFormatter, getTranslations } from 'next-intl/server';
 import { AccessDenied } from '@/components/ui/access-denied';
+import { FilterForm } from '@/components/ui/filter-form';
 import { Button } from '@/components/ui/button';
 import { ButtonLink } from '@/components/ui/button-link';
 import { Card, CardNotice } from '@/components/ui/card';
@@ -47,10 +48,7 @@ export default async function SmsMessagesPage({
       <PageHeader title={t('sms.title')} subtitle={t('sms.subtitle')} />
       <SmsTabs current="messages" />
       <Card className="overflow-hidden">
-        <form
-          action="/sms"
-          className="flex flex-wrap items-center gap-2 border-b border-border p-3"
-        >
+        <FilterForm action="/sms" className="border-b border-border p-3">
           {customerId ? <input type="hidden" name="customerId" value={customerId} /> : null}
           <Select
             name="status"
@@ -66,7 +64,7 @@ export default async function SmsMessagesPage({
             ))}
           </Select>
           <Button type="submit">{t('common.filter')}</Button>
-        </form>
+        </FilterForm>
         {rows.length === 0 ? (
           <CardNotice
             flat

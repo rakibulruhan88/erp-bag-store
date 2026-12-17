@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { getFormatter, getTranslations } from 'next-intl/server';
 import { Card } from '@/components/ui/card';
 import { PageHeader } from '@/components/ui/page-header';
+import { Table, TableHead, Td, Th, Tr } from '@/components/ui/table';
 import { StatusBadge } from '@/components/ui/status-badge';
 import { ApprovalPinForm } from '@/features/security/approval-pin-form';
 import { SignOutOthersButton, SignOutSessionButton } from '@/features/security/session-actions';
@@ -77,50 +78,40 @@ export default async function SecurityPage() {
             </div>
             {others.length > 0 ? <SignOutOthersButton /> : null}
           </div>
-          <div className="slide-x">
-            <table className="w-full text-left">
-              <thead>
-                <tr className="border-y border-border bg-surface-muted text-xs text-muted-foreground">
-                  <th scope="col" className="px-4 py-2 font-medium">
-                    {t('device')}
-                  </th>
-                  <th scope="col" className="px-4 py-2 font-medium">
-                    {t('address')}
-                  </th>
-                  <th scope="col" className="px-4 py-2 font-medium">
-                    {t('lastActive')}
-                  </th>
-                  <th scope="col" className="px-4 py-2" />
-                </tr>
-              </thead>
-              <tbody>
-                {sessions.map((session) => (
-                  <tr key={session.id} className="border-b border-border last:border-b-0">
-                    <th scope="row" className="px-4 py-2.5 font-medium">
-                      <span className="flex flex-wrap items-center gap-2">
-                        {describeUserAgent(session.userAgent) ?? t('unknownDevice')}
-                        {session.current ? (
-                          <StatusBadge tone="info">{t('thisBrowser')}</StatusBadge>
-                        ) : null}
-                      </span>
-                    </th>
-                    <td lang="en" className="px-4 py-2.5 text-muted-foreground tabular-nums">
-                      {session.ip ?? '—'}
-                    </td>
-                    <td className="px-4 py-2.5 text-muted-foreground tabular-nums">
-                      {format.dateTime(new Date(session.lastActiveAt), {
-                        dateStyle: 'medium',
-                        timeStyle: 'short',
-                      })}
-                    </td>
-                    <td className="px-4 py-2 text-right">
-                      {session.current ? null : <SignOutSessionButton sessionId={session.id} />}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <Table>
+            <TableHead>
+              <Th>{t('device')}</Th>
+              <Th>{t('address')}</Th>
+              <Th>{t('lastActive')}</Th>
+              <Th />
+            </TableHead>
+            <tbody>
+              {sessions.map((session) => (
+                <Tr key={session.id}>
+                  <Td className="font-medium">
+                    <span className="flex flex-wrap items-center gap-2">
+                      {describeUserAgent(session.userAgent) ?? t('unknownDevice')}
+                      {session.current ? (
+                        <StatusBadge tone="info">{t('thisBrowser')}</StatusBadge>
+                      ) : null}
+                    </span>
+                  </Td>
+                  <Td lang="en" className="text-muted-foreground tabular-nums">
+                    {session.ip ?? '—'}
+                  </Td>
+                  <Td className="text-muted-foreground tabular-nums">
+                    {format.dateTime(new Date(session.lastActiveAt), {
+                      dateStyle: 'medium',
+                      timeStyle: 'short',
+                    })}
+                  </Td>
+                  <Td className="text-right">
+                    {session.current ? null : <SignOutSessionButton sessionId={session.id} />}
+                  </Td>
+                </Tr>
+              ))}
+            </tbody>
+          </Table>
         </Card>
       </div>
     </>

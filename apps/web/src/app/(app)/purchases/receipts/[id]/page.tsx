@@ -63,7 +63,7 @@ export default async function GoodsReceiptPage({ params }: { params: Promise<{ i
           {receipt.number}
         </h1>
         <DocumentStatusBadge status={receipt.status} />
-        <span className="ml-auto flex gap-2">
+        <span className="ml-auto flex flex-wrap items-center gap-2 max-md:w-full max-md:*:grow">
           <ButtonLink href={`/labels?receipt=${receipt.id}`}>
             {t('purchasing.printLabels')}
           </ButtonLink>

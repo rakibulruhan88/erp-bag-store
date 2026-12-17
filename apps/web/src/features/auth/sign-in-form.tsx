@@ -103,7 +103,7 @@ export function SignInForm() {
     return (
       <form onSubmit={submitCode} className="space-y-4" noValidate>
         <div className="mb-6">
-          <h1 className="text-xl font-semibold tracking-tight">{t('codeTitle')}</h1>
+          <h1 className="text-2xl font-semibold">{t('codeTitle')}</h1>
           <p className="mt-1 text-muted-foreground">{t('codeSubtitle')}</p>
         </div>
         {failure ? <FormError>{t(failure)}</FormError> : null}
@@ -159,7 +159,7 @@ export function SignInForm() {
   return (
     <form onSubmit={submitPassword} className="space-y-4" noValidate>
       <div className="mb-6">
-        <h1 className="text-xl font-semibold tracking-tight">{t('signInTitle')}</h1>
+        <h1 className="text-2xl font-semibold">{t('signInTitle')}</h1>
         <p className="mt-1 text-muted-foreground">{t('signInSubtitle')}</p>
       </div>
       {failure ? <FormError>{t(failure)}</FormError> : null}

@@ -392,9 +392,29 @@ commit the regenerated files.
 Full version: `docs/DEVELOPMENT-PLAN.md` section 4.8. The product must look
 professionally designed, never AI-generated.
 
-- The look follows the current Shopify admin (without its logo or name): grey
-  page, white cards, black top bar, grey menu rail, dark-grey primary buttons,
-  blue focus and links, Inter for Latin text and Noto Sans Bengali for Bangla.
+- The look is our own (2026-12-16, the owner's decision; it replaced the
+  Shopify-admin brief): a dark petrol frame down the side and across the top
+  with the page set into it, neutral pages, flat ink buttons, one accent
+  (petrol) for links, selection and charts. Type is Anek, one family drawn for
+  Latin and Bangla; Bangla digits come from Noto (`Bangla Figures`), because
+  Anek's are not one width.
+- Two things are the product's own and stay rare: the **hang tag**
+  (`LocationDot`, a place's colour) and the **day slip** (`DaySlip`, today's
+  sales as a till slip; paper in dark too). Do not add other ornaments.
+- Printed papers are built from `features/pos/paper.tsx`: `Roll` for the
+  80 mm roll (it measures the content and sets a real page height; `80mm auto`
+  is not valid CSS), `A4` with `SheetHead` for sheets, `TotalTag` for the total.
+  Black on white only, nothing that needs background printing, and a voided
+  sale always prints its void mark.
+- Figures on the dashboard are ruled lines (`Ledger`), not cards.
+- **Phone first.** Below 1024px there is no side menu: `TabBar` (home, sales,
+  sell, stock, menu) and `MobileMenu`. Below 768px a `<Table>` turns each row
+  into a short entry with its column names (`stack={false}` for a page that
+  folds its own rows), dialogs are sheets from the foot of the screen, fields
+  and buttons are 44px tall with 16px text. Filters above a list use
+  `<FilterForm>`: choosing applies at once. Something fixed to the foot of the
+  screen uses `above-tabs`. Check every screen at 360, 390, 820 and 1024px:
+  nothing may pass the edge.
 - Colours only from the tokens in `apps/web/src/app/globals.css`. Status
   colours are for status only. No glow, glass or decorative gradients.
 - Colour themes (`docs/THEMES.md`): Classic is `:root` / `.dark` in
@@ -414,8 +434,8 @@ professionally designed, never AI-generated.
   keep the place name beside a dot.
 - Content sits on `<Card>` (`shadow-card`, `rounded-lg`). Buttons and inputs are
   `rounded-md`; use the `Button`, `Input`, `Field`, `StatusBadge` components.
-- **Hover changes colour only.** No shadow appears on hover, nothing lifts or
-  scales. The bevel on buttons is their resting shape.
+- Hover changes colour only; a press shrinks a button by 2%. No shadow appears
+  on hover and nothing lifts.
 - `shadow-overlay` is for things that float (menus, dialogs, toasts).
 - Icons from `lucide-react` only. No emoji.
 - Menu sections open and close on a click of their name (`rows-open` /
@@ -453,11 +473,11 @@ professionally designed, never AI-generated.
 Load `frontend-design:frontend-design`, `hzblj-skills:tailwind`,
 `hzblj-skills:ui-interactions`, `hzblj-skills:ui-motion` and
 `hzblj-skills:ui-surfaces` before building or changing a screen. The rules
-above (the Shopify admin brief) win where a skill disagrees. How they apply here:
+above win where a skill disagrees. How they apply here:
 
 - No arbitrary Tailwind values (`[13px]`, `[550]`, `[-1px]`). Use the named
-  tokens in `globals.css`: `font-medium` (550) and `font-semibold` (650),
-  `text-control` (13px) and `text-2xs` (10px), `grid-cols-main-aside` for a
+  tokens in `globals.css`: `font-medium` (500) and `font-semibold` (600),
+  `text-control` (15px) and `text-2xs` (11px), `grid-cols-main-aside` for a
   page with a side column, on-scale steps (`size-4.5`, `-mb-px`). A new font
   size token must also be added to `src/lib/cn.ts`, or tailwind-merge drops
   a text colour next to it (a test guards this).
@@ -468,8 +488,6 @@ above (the Shopify admin brief) win where a skill disagrees. How they apply here
 - No entrance animation on page changes. Motion answers an action: dialogs,
   menus, notices and the save bar. Something that leaves plays the shorter
   `animate-leave` before it is removed.
-- Press feedback is a colour change, not a scale (the Shopify brief wins over
-  the skill's 0.96 scale).
 - A small close or icon button that floats on its own gets a 40px hit area
   (`after:size-10`); the top bar keeps its 32px buttons, which sit too close
   together for that.

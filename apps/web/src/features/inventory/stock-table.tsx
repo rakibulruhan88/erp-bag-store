@@ -60,6 +60,7 @@ export function StockTable({
       key={key}
       className={cn(
         'text-right align-middle tabular-nums',
+        !location && 'max-md:hidden',
         strong && 'font-medium',
         qty === 0 && !low && 'text-muted-foreground',
         low && 'font-medium',
@@ -82,11 +83,36 @@ export function StockTable({
     </Td>
   );
 
-  /** On a phone the Total column is out of sight, so the sum sits under the name. */
-  const phoneTotal = (total: number) =>
+  /** On a phone the places fold in under the name: each with stock, or short of it. */
+  const phonePlaces = (quantities: Record<string, number>, low: (id: string) => boolean) =>
     location ? null : (
-      <span className="block text-xs font-medium tabular-nums md:hidden">
-        {t('stock.totalOf', { count: n(total) })}
+      <span className="mt-1.5 flex flex-wrap gap-x-3.5 gap-y-1 md:hidden">
+        {locations
+          .filter((item) => (quantities[item.id] ?? 0) > 0 || low(item.id))
+          .map((item) => {
+            const qty = quantities[item.id] ?? 0;
+            return (
+              <span
+                key={item.id}
+                className={cn(
+                  'inline-flex items-center gap-1.5 tabular-nums',
+                  low(item.id) && (qty === 0 ? 'text-danger' : 'text-warning'),
+                )}
+              >
+                <LocationDot locationId={item.id} />
+                <span title={item.name}>{item.code}</span>
+                <span className="font-medium">{n(qty)}</span>
+                {low(item.id) ? (
+                  <>
+                    <TriangleAlert className="size-3.5" aria-hidden />
+                    <span className="sr-only">
+                      {qty === 0 ? t('stock.badgeOut') : t('stock.badgeLow')}
+                    </span>
+                  </>
+                ) : null}
+              </span>
+            );
+          })}
       </span>
     );
 
@@ -122,7 +148,7 @@ export function StockTable({
               {row.sku}
             </Link>
           </span>
-          {phoneTotal(row.total)}
+          {phonePlaces(row.quantities, (id) => isLow(row, id))}
         </Td>
         {location ? (
           <>
@@ -148,7 +174,7 @@ export function StockTable({
             {locations.map((item) =>
               quantityCell(row.quantities[item.id] ?? 0, isLow(row, item.id), item.id),
             )}
-            <Td className="text-right align-middle font-medium tabular-nums max-md:hidden">
+            <Td className="text-right align-middle text-base font-semibold tabular-nums">
               {n(row.total)}
             </Td>
           </>
@@ -183,7 +209,6 @@ export function StockTable({
                 <span className="block text-xs text-muted-foreground">
                   {t('stock.variantCount', { count: group.variants.length })}
                 </span>
-                {phoneTotal(total)}
               </span>
             </button>
             <Link
@@ -195,6 +220,7 @@ export function StockTable({
               <ArrowUpRight className="size-4" aria-hidden />
             </Link>
           </div>
+          <div className="pl-5">{phonePlaces(group.quantities, (id) => group.lowAt.has(id))}</div>
         </Td>
         {location ? (
           <>
@@ -217,7 +243,7 @@ export function StockTable({
             {locations.map((item) =>
               quantityCell(group.quantities[item.id] ?? 0, group.lowAt.has(item.id), item.id),
             )}
-            <Td className="text-right align-middle font-medium tabular-nums max-md:hidden">
+            <Td className="text-right align-middle text-base font-semibold tabular-nums">
               {n(total)}
             </Td>
           </>
@@ -227,7 +253,7 @@ export function StockTable({
   };
 
   return (
-    <Table>
+    <Table stack={location !== null}>
       <TableHead>
         <Th>{t('stock.item')}</Th>
         {location ? (
@@ -239,14 +265,14 @@ export function StockTable({
         ) : (
           <>
             {locations.map((item) => (
-              <Th key={item.id} className="text-right" title={item.name}>
+              <Th key={item.id} className="text-right max-md:hidden" title={item.name}>
                 <span className="inline-flex items-center gap-1.5">
                   <LocationDot locationId={item.id} />
                   {item.code}
                 </span>
               </Th>
             ))}
-            <Th className="text-right max-md:hidden">{t('stock.total')}</Th>
+            <Th className="text-right">{t('stock.total')}</Th>
           </>
         )}
       </TableHead>

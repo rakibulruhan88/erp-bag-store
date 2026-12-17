@@ -38,7 +38,7 @@ describe('rootFontSize', () => {
 
 describe('browserBarColors', () => {
   it("takes the theme's top bar, and Classic's for Custom", () => {
-    expect(browserBarColors('classic')).toEqual({ light: '#1a1a1a', dark: '#0a0a0a' });
+    expect(browserBarColors('classic')).toEqual({ light: '#10292d', dark: '#0c1719' });
     expect(browserBarColors('custom')).toEqual(browserBarColors('classic'));
     expect(browserBarColors('ocean').light).not.toBe('#1a1a1a');
   });

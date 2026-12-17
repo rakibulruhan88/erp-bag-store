@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { AccessDenied } from '@/components/ui/access-denied';
+import { FilterForm } from '@/components/ui/filter-form';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { PageHeader } from '@/components/ui/page-header';
@@ -65,7 +66,7 @@ export default async function StockValuePage({
     <>
       <PageHeader title={t('stockValue.title')} subtitle={t('stockValue.subtitle')} />
 
-      <form action="/inventory/value" className="mb-4 flex gap-2">
+      <FilterForm action="/inventory/value" className="mb-4">
         <Select
           name="locationId"
           defaultValue={locationId ?? ''}
@@ -80,7 +81,7 @@ export default async function StockValuePage({
           ))}
         </Select>
         <Button type="submit">{t('common.filter')}</Button>
-      </form>
+      </FilterForm>
 
       {data ? (
         <div className="space-y-4">

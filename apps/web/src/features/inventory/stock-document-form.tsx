@@ -288,7 +288,7 @@ export function StockDocumentForm({
                               ? t('opening.quantityOf', { name: label })
                               : t('adjustments.changeOf', { name: label })
                           }
-                          className="ml-auto h-7 w-20 text-right tabular-nums"
+                          className="ml-auto w-20 text-right tabular-nums"
                         />
                       </Td>
                       {opening ? (
@@ -300,7 +300,7 @@ export function StockDocumentForm({
                               patch(line.variantId, { unitCost: event.target.value })
                             }
                             aria-label={t('opening.unitCostOf', { name: label })}
-                            className="ml-auto h-7 w-24 text-right tabular-nums"
+                            className="ml-auto w-24 text-right tabular-nums"
                           />
                         </Td>
                       ) : null}
@@ -316,7 +316,7 @@ export function StockDocumentForm({
                         <Button
                           variant="ghost"
                           size="icon"
-                          className="size-7"
+                          className="md:size-7"
                           aria-label={t('adjustments.remove', { name: label })}
                           onClick={() =>
                             setLines((list) =>

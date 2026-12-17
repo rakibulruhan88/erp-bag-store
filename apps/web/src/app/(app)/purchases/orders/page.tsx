@@ -9,6 +9,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getFormatter, getLocale, getTranslations } from 'next-intl/server';
 import { AccessDenied } from '@/components/ui/access-denied';
+import { FilterForm } from '@/components/ui/filter-form';
 import { Button } from '@/components/ui/button';
 import { ButtonLink } from '@/components/ui/button-link';
 import { Card, CardNotice } from '@/components/ui/card';
@@ -78,7 +79,7 @@ export default async function PurchaseOrdersPage({
         }
       />
       <Card className="overflow-hidden">
-        <form action="/purchases/orders" className="flex gap-2 p-3">
+        <FilterForm action="/purchases/orders" className="p-3">
           {supplierId ? <input type="hidden" name="supplierId" value={supplierId} /> : null}
           <Select
             name="status"
@@ -94,7 +95,7 @@ export default async function PurchaseOrdersPage({
             ))}
           </Select>
           <Button type="submit">{t('common.filter')}</Button>
-        </form>
+        </FilterForm>
         {rows.length === 0 ? (
           <div className="border-t border-border">
             <CardNotice flat icon={<ClipboardList aria-hidden />} title={t('purchasing.noOrders')}>
